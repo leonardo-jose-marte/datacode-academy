@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import CourseCard from '../../components/CourseCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const groupedCourses = [...new Map(courses.map((course) => [course.data.categorySlug, course.data.category])).entries()]
+  .map(([slug, name]) => ({ slug, name, courses: courses.filter((course) => course.data.categorySlug === slug) }));
+---
+
+<SiteLayout title="Cursos — Cuaderno" description="Explora cursos y guías abiertas de programación, desarrollo web y análisis de datos.">
+  <section class="catalog-hero">
+    <div class="container catalog-hero__inner">
+      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span> CURSOS</p>
+      <div class="catalog-hero__content">
+        <div>
+          <h1>Un buen lugar<br />para <span>empezar.</span></h1>
+          <p>Explora rutas de aprendizaje hechas para acompañar tus clases, ordenar las ideas y ayudarte a volver a lo importante.</p>
+        </div>
+        <div class="catalog-count"><span>{courses.length.toString().padStart(2, '0')}</span><span>rutas abiertas<br />para explorar</span></div>
+      </div>
+      <nav class="category-nav" aria-label="Filtrar por tema">
+        <span>IR A UN TEMA</span>
+        {groupedCourses.map((group) => <a href={`#${group.slug}`}>{group.name}<span aria-hidden="true">↓</span></a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="catalog-content container" id="temas">
+    {groupedCourses.map((group, index) => (
+      <section class="catalog-group" id={group.slug} aria-labelledby={`${group.slug}-heading`}>
+        <div class="catalog-group__heading">
+          <span class="catalog-group__number">0{index + 1}</span>
+          <div><p class="eyebrow">TEMA</p><h2 id={`${group.slug}-heading`}>{group.name}<span class="heading-period">.</span></h2></div>
+          <span class="catalog-group__total">{group.courses.length.toString().padStart(2, '0')} {group.courses.length === 1 ? 'curso' : 'cursos'}</span>
+        </div>
+        <div class="course-grid">
+          {group.courses.map((course) => <CourseCard course={course} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

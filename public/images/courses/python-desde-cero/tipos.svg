@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Tres tipos de datos básicos en Python</title>
+  <desc id="desc">Un ejemplo de texto, número entero y valor verdadero o falso.</desc>
+  <rect width="960" height="400" fill="#edf0e7"/>
+  <text x="78" y="78" fill="#718078" font-family="monospace" font-size="15" letter-spacing="3">PYTHON / TIPOS DE DATOS</text>
+  <text x="78" y="143" fill="#30483b" font-family="Arial, sans-serif" font-size="36" font-weight="700">Cada valor tiene su tipo.</text>
+  <g font-family="monospace">
+    <rect x="78" y="186" width="245" height="134" rx="8" fill="#fffefa" stroke="#d7ddd2"/>
+    <text x="105" y="222" fill="#718078" font-size="13">TEXTO / str</text><text x="105" y="273" fill="#b67a46" font-size="19">"Hola"</text>
+    <rect x="356" y="186" width="245" height="134" rx="8" fill="#fffefa" stroke="#d7ddd2"/>
+    <text x="383" y="222" fill="#718078" font-size="13">ENTERO / int</text><text x="383" y="273" fill="#53715a" font-size="19">42</text>
+    <rect x="634" y="186" width="245" height="134" rx="8" fill="#fffefa" stroke="#d7ddd2"/>
+    <text x="661" y="222" fill="#718078" font-size="13">LÓGICO / bool</text><text x="661" y="273" fill="#d47958" font-size="19">True</text>
+  </g>
+</svg>

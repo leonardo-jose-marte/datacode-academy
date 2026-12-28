@@ -1,0 +1,29 @@
+---
+const { course } = Astro.props;
+const { title, description, category, level, duration, slug, accent, icon } = course.data;
+const iconLabel = { code: '</>', web: '{ }', data: '∿' }[icon];
+---
+
+<article class={`course-card course-card--${accent}`}>
+  <a class="course-card__link" href={`/cursos/${slug}/`} aria-label={`Ver curso: ${title}`}>
+    <div class="course-card__art" aria-hidden="true">
+      <span class="course-card__art-icon">{iconLabel}</span>
+      <span class="course-card__art-orbit course-card__art-orbit--one"></span>
+      <span class="course-card__art-orbit course-card__art-orbit--two"></span>
+      <span class="course-card__art-dot"></span>
+      <span class="course-card__art-label">CUADERNO DE ESTUDIO</span>
+    </div>
+    <div class="course-card__body">
+      <div class="course-card__eyebrow">
+        <span>{category}</span>
+        <span class="course-card__level">{level}</span>
+      </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div class="course-card__bottom">
+        <span>{duration}</span>
+        <span class="course-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </a>
+</article>

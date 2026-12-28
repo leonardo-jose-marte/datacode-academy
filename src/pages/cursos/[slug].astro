@@ -1,0 +1,102 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getOrderedCourseModules } from '../../utils/course-modules.js';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses.map((course) => ({ params: { slug: course.data.slug }, props: { course } }));
+}
+
+const { course } = Astro.props;
+const { Content } = await render(course);
+const modules = getOrderedCourseModules(course);
+const lessons = (await getCollection('lessons', (lesson) => lesson.data.courseSlug === course.data.slug))
+  .sort((a, b) => a.data.order - b.data.order);
+const firstModule = modules[0];
+const firstLesson = lessons[0];
+const { title, description, category, level, duration, accent } = course.data;
+---
+
+<SiteLayout title={`${title} — Cuaderno`} description={description}>
+  <section class={`course-hero course-hero--${accent}`}>
+    <div class="container course-hero__inner">
+      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span><a href="/cursos/">CURSOS</a><span aria-hidden="true"> / </span>{category.toUpperCase()}</p>
+      <a class="back-link" href="/cursos/"><span aria-hidden="true">←</span> Todos los cursos</a>
+      <div class="course-hero__content">
+        <div>
+          <span class="course-pill">{category} <span aria-hidden="true">·</span> {level}</span>
+          <h1>{title}<span class="heading-period">.</span></h1>
+          <p class="course-hero__description">{description}</p>
+          <div class="course-hero__meta"><span><i aria-hidden="true">◷</i> {duration}</span><span><i aria-hidden="true">◉</i> Acceso abierto</span></div>
+        </div>
+        <div class="course-hero__symbol" aria-hidden="true"><span>{course.data.icon === 'code' ? '</>' : course.data.icon === 'web' ? '{ }' : '∿'}</span><i></i><b></b></div>
+      </div>
+    </div>
+  </section>
+
+  {(modules.length > 0 || lessons.length > 0) && (
+    <section class="course-lesson-index" aria-labelledby="lesson-index-heading">
+      <div class="container">
+        <div class="course-lesson-index__heading">
+          <div><p class="eyebrow">AVANZA PASO A PASO</p><h2 id="lesson-index-heading">Contenido de la ruta<span class="heading-period">.</span></h2></div>
+          <span>{(modules.length || lessons.length).toString().padStart(2, '0')} {modules.length ? 'módulos' : 'lecciones'}</span>
+        </div>
+        <ol class="course-lesson-list">
+          {modules.length ? modules.map((module) => (
+            <li>
+              <a href={`/cursos/${course.data.slug}/modulos/${module.slug}/`}>
+                <span class="course-lesson-list__number">{module.order.toString().padStart(2, '0')}</span>
+                <span class="course-lesson-list__copy"><strong>{module.title}{module.optional ? ' · Opcional' : ''}</strong><small>{module.part} — {module.summary}</small></span>
+                <span class="course-lesson-list__duration">{module.duration}</span>
+                <span class="course-lesson-list__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )) : lessons.map((lesson) => (
+            <li>
+              <a href={`/cursos/${course.data.slug}/lecciones/${lesson.data.slug}/`}>
+                <span class="course-lesson-list__number">{lesson.data.order.toString().padStart(2, '0')}</span>
+                <span class="course-lesson-list__copy"><strong>{lesson.data.title}</strong><small>{lesson.data.summary}</small></span>
+                <span class="course-lesson-list__duration">{lesson.data.duration}</span>
+                <span class="course-lesson-list__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="course-overview container">
+    <div class="course-overview__main">
+      <p class="eyebrow">SOBRE ESTA RUTA</p>
+      <h2>Aprende con calma.<br /><span>Vuelve cuando quieras.</span></h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <aside class="course-overview__aside">
+      <span class="course-overview__aside-icon" aria-hidden="true">✳</span>
+      {firstModule ? (
+        <>
+          <p class="eyebrow">EMPIEZA POR AQUÍ</p>
+          <h3>{firstModule.title}</h3>
+          <p>{firstModule.summary}</p>
+          <a class="button button--primary course-overview__button" href={`/cursos/${course.data.slug}/modulos/${firstModule.slug}/`}>Abrir módulo 01 <span aria-hidden="true">↗</span></a>
+        </>
+      ) : firstLesson ? (
+        <>
+          <p class="eyebrow">EMPIEZA POR AQUÍ</p>
+          <h3>{firstLesson.data.title}</h3>
+          <p>{firstLesson.data.summary}</p>
+          <a class="button button--primary course-overview__button" href={`/cursos/${course.data.slug}/lecciones/${firstLesson.data.slug}/`}>Leer la lección <span aria-hidden="true">↗</span></a>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow">TU ESPACIO DE ESTUDIO</p>
+          <h3>Una idea a la vez.</h3>
+          <p>Las guías de esta ruta se están preparando. Pronto podrás leer cada tema, consultar ejemplos y continuar desde donde lo dejaste.</p>
+          <a class="text-link" href="/cursos/">Explorar otros temas <span aria-hidden="true">↗</span></a>
+        </>
+      )}
+    </aside>
+  </section>
+</SiteLayout>

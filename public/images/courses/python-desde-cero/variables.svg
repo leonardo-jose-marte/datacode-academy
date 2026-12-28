@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Una variable guarda un valor con un nombre</title>
+  <desc id="desc">La variable nombre contiene el texto Ada.</desc>
+  <rect width="960" height="400" fill="#edf0e7"/>
+  <circle cx="746" cy="112" r="92" fill="#e2e8dd"/>
+  <circle cx="188" cy="321" r="76" fill="#e3e9df"/>
+  <text x="78" y="78" fill="#718078" font-family="monospace" font-size="15" letter-spacing="3">PYTHON / FUNDAMENTOS</text>
+  <text x="78" y="143" fill="#30483b" font-family="Arial, sans-serif" font-size="36" font-weight="700">Dale un nombre</text>
+  <text x="78" y="187" fill="#30483b" font-family="Arial, sans-serif" font-size="36" font-weight="700">al dato que guardas.</text>
+  <rect x="79" y="230" width="505" height="85" rx="8" fill="#fffefa" stroke="#d7ddd2"/>
+  <text x="111" y="282" fill="#53715a" font-family="monospace" font-size="24">nombre</text>
+  <text x="223" y="282" fill="#d47958" font-family="monospace" font-size="24">=</text>
+  <text x="265" y="282" fill="#b67a46" font-family="monospace" font-size="24">"Ada"</text>
+  <path d="M620 272h82m-14-14 14 14-14 14" fill="none" stroke="#d47958" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="731" y="226" width="148" height="92" rx="46" fill="#fffefa" stroke="#cfd9cd" stroke-width="2"/>
+  <text x="805" y="282" fill="#405f49" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">Ada</text>
+</svg>

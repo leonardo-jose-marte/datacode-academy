@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { getCourseModulePaths, getOrderedCourseModules } from '../../../../utils/course-modules.js';
+
+export async function getStaticPaths() {
+  return getCourseModulePaths(await getCollection('courses'));
+}
+
+const { course, module, previousModule, nextModule } = Astro.props;
+const modules = getOrderedCourseModules(course);
+const { title, category } = course.data;
+const modulePart = course.data.parts?.find(({ title: partTitle }) => partTitle === module.part);
+const practice = module.practice ?? modulePart?.practice;
+---
+
+<SiteLayout title={`${module.title} — ${title} — Cuaderno`} description={module.summary}>
+  <section class={`lesson-hero module-hero module-hero--${(module.order - 1) % 4}`}>
+    <div class="container lesson-hero__inner">
+      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span><a href="/cursos/">CURSOS</a><span aria-hidden="true"> / </span><a href={`/cursos/${course.data.slug}/`}>{category.toUpperCase()}</a><span aria-hidden="true"> / </span>MÓDULO {module.order.toString().padStart(2, '0')}</p>
+      <a class="back-link" href={`/cursos/${course.data.slug}/`}><span aria-hidden="true">←</span> Volver al curso</a>
+      <div class="lesson-hero__content">
+        <div>
+          <span class="course-pill">{module.part}{module.duration && <><span aria-hidden="true"> · </span>{module.duration}</>}{module.optional ? ' · Opcional' : ''}</span>
+          <h1>{module.title}<span class="heading-period">.</span></h1>
+          <p class="lesson-hero__summary">{module.summary}</p>
+          <span class="lesson-hero__duration">Módulo {module.order.toString().padStart(2, '0')} de {modules.length}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="lesson-layout module-layout container">
+    <div class="lesson-main">
+      <section class="module-outline" aria-labelledby="module-outline-heading">
+        <p class="eyebrow">EN ESTE MÓDULO</p>
+        <h2 id="module-outline-heading">Temario<span class="heading-period">.</span></h2>
+        <ol class="module-topic-list">
+          {module.topics.map((topic) => <li>{topic}</li>)}
+        </ol>
+      </section>
+
+      {(practice || module.deliverable || modulePart?.duration) && (
+        <section class="module-practice" aria-labelledby="module-practice-heading">
+          <p class="eyebrow">{modulePart?.practice ? 'RITMO Y PRÁCTICA DE LA PARTE' : 'PRÁCTICA SUGERIDA'}</p>
+          <h2 id="module-practice-heading">{modulePart?.practice ? 'Propuesta de estudio' : 'Llévalo a la práctica'}<span class="heading-period">.</span></h2>
+          {modulePart?.duration && <p class="module-practice__deliverable"><strong>Ritmo sugerido</strong><span>{modulePart.duration}</span></p>}
+          {practice && <p>{practice}</p>}
+          {module.deliverable && <p class="module-practice__deliverable"><strong>Entregable</strong><span>{module.deliverable}</span></p>}
+        </section>
+      )}
+
+      <nav class="lesson-pagination" aria-label="Navegación de módulos">
+        {previousModule ? (
+          <a class="lesson-pagination__link lesson-pagination__link--previous" href={`/cursos/${course.data.slug}/modulos/${previousModule.slug}/`}>
+            <span>← Módulo anterior</span><strong>{previousModule.title}</strong>
+          </a>
+        ) : <span class="lesson-pagination__empty">Este es el primer módulo</span>}
+        {nextModule ? (
+          <a class="lesson-pagination__link lesson-pagination__link--next" href={`/cursos/${course.data.slug}/modulos/${nextModule.slug}/`}>
+            <span>Módulo siguiente →</span><strong>{nextModule.title}</strong>
+          </a>
+        ) : <span class="lesson-pagination__empty lesson-pagination__empty--next">Llegaste al final de la ruta</span>}
+      </nav>
+    </div>
+
+    <aside class="lesson-aside module-aside" aria-labelledby="module-index-heading">
+      <p class="eyebrow">EN ESTA RUTA</p>
+      <h2 id="module-index-heading">{title}</h2>
+      <ol class="lesson-aside__list">
+        {modules.map((entry) => (
+          <li>
+            <a class:list={['lesson-aside__item', { 'lesson-aside__item--current': entry.slug === module.slug }]} href={`/cursos/${course.data.slug}/modulos/${entry.slug}/`} aria-current={entry.slug === module.slug ? 'page' : undefined}>
+              <span>{entry.order.toString().padStart(2, '0')}</span>{entry.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="text-link" href={`/cursos/${course.data.slug}/`}>Ver página del curso <span aria-hidden="true">↗</span></a>
+    </aside>
+  </article>
+</SiteLayout>
