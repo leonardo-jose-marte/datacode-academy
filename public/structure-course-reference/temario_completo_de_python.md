@@ -227,7 +227,7 @@
 
 ---
 
-## 3. Análisis de Tiempos, Prácticas y Tareas
+<!--## 3. Análisis de Tiempos, Prácticas y Tareas
 
 El núcleo de *Learning Python (6th Edition)* (Unidades I–VIII) suma **25 semanas**. Al integrar la **Unidad IX** (expansión del roadmap moderno) con ritmo autoguiado (~5–8 h/semana entre lectura y práctica), la ruta completa cubre **~28–29 semanas**.
 
@@ -261,4 +261,4 @@ Para que tu audiencia **no se sienta sola** y pueda practicar tipo *W3Schools* s
 4. **Rúbricas y checklist descargables para proyectos:**
    * Para los entregables de cada unidad (CLI, paquete modular, sistema POO y Proyecto Final), incluye una **lista de verificación (rubric)** para que el estudiante valide su propio código.
 5. **Comunidad opcional a costo $0:**
-   * Puedes incrustar **Giscus** (comentarios basados en *GitHub Discussions*) al final de cada lección para que los alumnos compartan sus scripts, dudas y soluciones sin que tú mantengas una base de datos.
+   * Puedes incrustar **Giscus** (comentarios basados en *GitHub Discussions*) al final de cada lección para que los alumnos compartan sus scripts, dudas y soluciones sin que tú mantengas una base de datos.-->

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getCourseModulePaths } from '../src/utils/course-modules.js';
+import { getCourseContentGroups, getCourseModulePaths } from '../src/utils/course-modules.js';
 
 test('genera rutas de módulos ordenadas con navegación anterior y siguiente', () => {
   const course = {
@@ -31,4 +31,27 @@ test('omite cursos sin módulos y conserva el slug de curso en las rutas', () =>
 
   assert.equal(paths.length, 1);
   assert.deepEqual(paths[0].params, { courseSlug: 'con-modulos', slug: 'tema' });
+});
+
+test('agrupa los módulos ordenados por parte y añade las lecciones del curso', () => {
+  const groups = getCourseContentGroups(
+    [
+      { slug: 'segundo', order: 2, part: 'Fundamentos', title: 'Segundo' },
+      { slug: 'tercero', order: 3, part: 'Práctica', title: 'Tercero' },
+      { slug: 'primero', order: 1, part: 'Fundamentos', title: 'Primero' },
+    ],
+    [
+      { slug: 'leccion-2', order: 2, title: 'Lección dos' },
+      { data: { slug: 'leccion-1', order: 1, title: 'Lección uno' } },
+    ],
+  );
+
+  assert.deepEqual(groups.map(({ title }) => title), ['Fundamentos', 'Práctica', 'Lecciones']);
+  assert.deepEqual(groups[0].items.map(({ slug }) => slug), ['primero', 'segundo']);
+  assert.deepEqual(groups[2].items.map(({ slug }) => slug), ['leccion-1', 'leccion-2']);
+  assert.equal(groups[2].items[0].type, 'lesson');
+});
+
+test('mantiene disponible un curso sin módulos ni lecciones sin crear grupos vacíos', () => {
+  assert.deepEqual(getCourseContentGroups(), []);
 });

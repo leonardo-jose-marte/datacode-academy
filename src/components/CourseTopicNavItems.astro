@@ -1,0 +1,25 @@
+---
+const { items, currentSlug } = Astro.props;
+const hasCurrentTopic = (item) => item.slug === currentSlug || item.children.some(hasCurrentTopic);
+---
+
+<ol class="course-sidebar__topic-list">
+  {items.map((item) => (
+    <li>
+      <a
+        class:list={['course-sidebar__item', { 'course-sidebar__item--current': item.slug === currentSlug, 'course-sidebar__item--unnumbered': !item.number }]}
+        href={item.href}
+        aria-current={item.slug === currentSlug ? 'page' : undefined}
+      >
+        {item.number && <span class="course-sidebar__item-number">{item.number}</span>}
+        <span>{item.title}</span>
+      </a>
+      {item.children.length > 0 && (
+        <details class="course-sidebar__subtopics" open={hasCurrentTopic(item)}>
+          <summary class="course-sidebar__subtopics-toggle">Subtemas ({item.children.length})</summary>
+          <Astro.self items={item.children} currentSlug={currentSlug} />
+        </details>
+      )}
+    </li>
+  ))}
+</ol>

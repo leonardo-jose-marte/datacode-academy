@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import CourseContentsNav from '../../../../components/CourseContentsNav.astro';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { getCourseTopicDataBySlug, getCourseTopicPaths } from '../../../../utils/course-topics.js';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  const topicDataBySlug = getCourseTopicDataBySlug(courses);
+
+  return getCourseTopicPaths(courses, topicDataBySlug);
+}
+
+const { course, modules, topic, module, previousTopic, nextTopic, topicOrder, topicCount } = Astro.props;
+const { technologyIcons, category } = course.data;
+const technology = technologyIcons[0];
+const moduleIndex = modules.findIndex(({ slug }) => slug === module.slug);
+const moduleNumber = (moduleIndex + 1).toString().padStart(2, '0');
+const parentTopics = topic.ancestors.slice(0, -1);
+---
+
+<SiteLayout title={`${topic.title} — ${course.data.title} — Cuaderno`} description={`${topic.title}. ${module.summary}`}>
+  <div class="course-reading-layout container">
+    <CourseContentsNav
+      course={course}
+      modules={modules}
+      currentType="topic"
+      currentSlug={topic.slug}
+      currentModuleSlug={module.slug}
+    />
+    <div class="course-reader-content">
+      <header class={`lesson-hero course-reading-header topic-reader-header module-hero--${moduleIndex % 4}`}>
+        <div class="lesson-hero__inner">
+          <nav class="course-breadcrumb" aria-label="Ruta de navegación">
+            <ol>
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/cursos/">Cursos</a></li>
+              <li><a href={`/cursos/${course.data.slug}/`}>{course.data.title}</a></li>
+              <li>{module.title}</li>
+              <li aria-current="page">{topic.title}</li>
+            </ol>
+          </nav>
+          <div class="topic-reader-heading">
+            <div class="topic-reader-icon">
+              <img src={`/icon-cards/neobrutalist/${technology.file}.${technology.extension}`} alt={`Icono de ${technology.name}`} width="104" height="104" decoding="async" />
+            </div>
+            <div class="topic-reader-copy">
+              <p class="eyebrow">MÓDULO {moduleNumber} · {category.toUpperCase()}</p>
+              <span class="course-pill">{topic.number ? `SUBTEMA ${topic.number}` : `TEMA ${topicOrder} DE ${topicCount}`}</span>
+              <h1>{topic.title}<span class="heading-period">.</span></h1>
+              {parentTopics.length > 0 && <p class="lesson-hero__summary">{parentTopics.join(' / ')}</p>}
+              <p class="lesson-hero__duration">{module.part}{module.duration && <> · {module.duration}</>}</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="course-reading-body topic-reading-body">
+        <section class="topic-reading-context" aria-labelledby="topic-context-heading">
+          <p class="eyebrow">SUBTEMA SELECCIONADO</p>
+          <h2 id="topic-context-heading">{topic.number && <span>{topic.number} · </span>}{topic.title}</h2>
+          <p>{module.summary}</p>
+        </section>
+
+        {(module.practice || module.deliverable) && (
+          <section class="module-practice topic-module-practice" aria-labelledby="topic-practice-heading">
+            <p class="eyebrow">PRÁCTICA DEL MÓDULO</p>
+            <h2 id="topic-practice-heading">Llévalo a la práctica<span class="heading-period">.</span></h2>
+            {module.practice && <p>{module.practice}</p>}
+            {module.deliverable && <p class="module-practice__deliverable"><strong>Entregable</strong><span>{module.deliverable}</span></p>}
+          </section>
+        )}
+
+        <nav class="lesson-pagination" aria-label="Navegación de temas">
+          {previousTopic ? (
+            <a class="lesson-pagination__link lesson-pagination__link--previous" href={previousTopic.topic.href}>
+              <span>← Tema anterior</span><strong>{previousTopic.topic.title}</strong>
+            </a>
+          ) : <span class="lesson-pagination__empty">Este es el primer tema</span>}
+          {nextTopic ? (
+            <a class="lesson-pagination__link lesson-pagination__link--next" href={nextTopic.topic.href}>
+              <span>Tema siguiente →</span><strong>{nextTopic.topic.title}</strong>
+            </a>
+          ) : <span class="lesson-pagination__empty lesson-pagination__empty--next">Llegaste al final del temario</span>}
+        </nav>
+      </article>
+    </div>
+  </div>
+</SiteLayout>

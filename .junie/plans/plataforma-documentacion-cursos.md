@@ -120,3 +120,12 @@ El proyecto queda inicializado localmente en Git; la conexión remota y el commi
 - Verificar si el directorio ya pertenece a un repositorio antes de inicializarlo.
 - Inicializar Git solo si todavía no existe un repositorio, preservando todos los archivos y cambios.
 - No configurar un remoto ni crear commits hasta recibir la información correspondiente del usuario.
+
+### ! Step 9: Adoptar navegación editorial con temario lateral
+Las páginas de cursos, módulos, subtemas y lecciones comparten una navegación persistente y jerárquica: cada subtema del temario tiene su propia página, y el panel principal muestra el contenido de la selección activa, no el listado completo del módulo.
+- Inspeccionar en ego-browser la organización y el comportamiento de navegación de la página de referencia indicada.
+- Revisar las plantillas y generar rutas estáticas independientes para todos los subtemas y niveles anidados del Markdown, preservando títulos, numeración y orden fuente.
+- Adaptar el panel lateral para expandir partes, módulos y subtemas, marcar la página activa y mantener el icono de tecnología del curso junto al encabezado del contenido actual.
+- Evitar presentar el índice completo de un módulo en el panel principal; mostrar allí únicamente el tema o subtema seleccionado y el material editorial disponible para él.
+- Conservar navegación semántica y accesible por teclado, selección activa y adaptación a pantallas pequeñas.
+- Validar los cursos con módulos y lecciones, las pruebas disponibles y la compilación.

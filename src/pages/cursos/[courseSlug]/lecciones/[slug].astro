@@ -1,12 +1,15 @@
 ---
 import { getCollection, render } from 'astro:content';
 import CodeCopyControls from '../../../../components/CodeCopyControls.astro';
+import CourseContentsNav from '../../../../components/CourseContentsNav.astro';
 import LessonImage from '../../../../components/LessonImage.astro';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import YouTubePlayer from '../../../../components/YouTubePlayer.astro';
+import { getCourseTopicDataBySlug } from '../../../../utils/course-topics.js';
 
 export async function getStaticPaths() {
   const [lessons, courses] = await Promise.all([getCollection('lessons'), getCollection('courses')]);
+  const topicDataBySlug = getCourseTopicDataBySlug(courses);
 
   return lessons.map((lesson) => {
     const course = courses.find((entry) => entry.data.slug === lesson.data.courseSlug);
@@ -19,6 +22,7 @@ export async function getStaticPaths() {
       .filter((entry) => entry.data.courseSlug === course.data.slug)
       .sort((a, b) => a.data.order - b.data.order);
     const lessonIndex = courseLessons.findIndex((entry) => entry.data.slug === lesson.data.slug);
+    const courseModules = topicDataBySlug.get(course.data.slug).modules;
 
     return {
       params: { courseSlug: course.data.slug, slug: lesson.data.slug },
@@ -26,6 +30,7 @@ export async function getStaticPaths() {
         lesson,
         course,
         courseLessons,
+        modules: courseModules,
         previousLesson: courseLessons[lessonIndex - 1],
         nextLesson: courseLessons[lessonIndex + 1],
       },
@@ -33,29 +38,30 @@ export async function getStaticPaths() {
   });
 }
 
-const { lesson, course, courseLessons, previousLesson, nextLesson } = Astro.props;
+const { lesson, course, courseLessons, modules, previousLesson, nextLesson } = Astro.props;
 const { Content } = await render(lesson);
 const { title, summary, duration, heroImage, heroImageAlt, heroImageCaption, videoId, videoTitle } = lesson.data;
 ---
 
 <SiteLayout title={`${title} — ${course.data.title} — Cuaderno`} description={summary}>
-  <section class="lesson-hero">
-    <div class="container lesson-hero__inner">
-      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span><a href={`/cursos/${course.data.slug}/`}>{course.data.title.toUpperCase()}</a><span aria-hidden="true"> / </span>LECCIÓN</p>
-      <a class="back-link" href={`/cursos/${course.data.slug}/`}><span aria-hidden="true">←</span> Volver al curso</a>
-      <div class="lesson-hero__content">
-        <div>
-          <span class="course-pill">{course.data.category} <span aria-hidden="true">·</span> Lección {lesson.data.order.toString().padStart(2, '0')}</span>
-          <h1>{title}<span class="heading-period">.</span></h1>
-          <p class="lesson-hero__summary">{summary}</p>
-          <span class="lesson-hero__duration">◷ &nbsp;{duration} de lectura</span>
+  <div class="course-reading-layout container">
+    <CourseContentsNav course={course} modules={modules} lessons={courseLessons} currentType="lesson" currentSlug={lesson.data.slug} />
+    <div class="course-reader-content">
+      <header class="lesson-hero course-reading-header lesson-reader-header">
+        <div class="lesson-hero__inner">
+          <nav class="course-breadcrumb" aria-label="Ruta de navegación">
+            <ol><li><a href="/">Inicio</a></li><li><a href="/cursos/">Cursos</a></li><li><a href={`/cursos/${course.data.slug}/`}>{course.data.title}</a></li><li aria-current="page">Lección {lesson.data.order.toString().padStart(2, '0')}</li></ol>
+          </nav>
+          <div class="lesson-hero__content">
+            <span class="course-pill">{course.data.category} <span aria-hidden="true">·</span> Lección {lesson.data.order.toString().padStart(2, '0')}</span>
+            <h1>{title}<span class="heading-period">.</span></h1>
+            <p class="lesson-hero__summary">{summary}</p>
+            <span class="lesson-hero__duration">◷ &nbsp;{duration} de lectura</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </header>
 
-  <article class="lesson-layout container">
-    <div class="lesson-main">
+      <article class="lesson-main course-reading-body">
       <LessonImage src={heroImage} alt={heroImageAlt} caption={heroImageCaption} />
       <div class="lesson-content prose" data-copy-code>
         <Content />
@@ -83,20 +89,7 @@ const { title, summary, duration, heroImage, heroImageAlt, heroImageCaption, vid
           </a>
         ) : <span class="lesson-pagination__empty lesson-pagination__empty--next">Llegaste al final de la ruta</span>}
       </nav>
+      </article>
     </div>
-    <aside class="lesson-aside">
-      <p class="eyebrow">EN ESTA RUTA</p>
-      <h2>{course.data.title}</h2>
-      <ol class="lesson-aside__list">
-        {courseLessons.map((entry) => (
-          <li>
-            <a class:list={['lesson-aside__item', { 'lesson-aside__item--current': entry.data.slug === lesson.data.slug }]} href={`/cursos/${course.data.slug}/lecciones/${entry.data.slug}/`} aria-current={entry.data.slug === lesson.data.slug ? 'page' : undefined}>
-              <span>{entry.data.order.toString().padStart(2, '0')}</span>{entry.data.title}
-            </a>
-          </li>
-        ))}
-      </ol>
-      <a class="text-link" href={`/cursos/${course.data.slug}/`}>Ver página del curso <span aria-hidden="true">↗</span></a>
-    </aside>
-  </article>
+  </div>
 </SiteLayout>

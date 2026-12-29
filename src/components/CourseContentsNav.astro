@@ -1,0 +1,105 @@
+---
+import { getCourseContentGroups } from '../utils/course-modules.js';
+import CourseTopicNavItems from './CourseTopicNavItems.astro';
+
+const {
+  course,
+  modules = course.data.modules ?? [],
+  lessons = [],
+  currentType = 'course',
+  currentSlug = null,
+  currentModuleSlug = null,
+} = Astro.props;
+const { slug: courseSlug, title } = course.data;
+const groups = getCourseContentGroups(modules, lessons);
+const countTopicPages = (items = []) => items.reduce((count, item) => count + 1 + countTopicPages(item.children), 0);
+const topicPageCount = modules.reduce((count, module) => count + countTopicPages(module.outline), 0);
+const itemCount = topicPageCount + lessons.length;
+const countLabel = itemCount === 1 ? 'página' : 'páginas';
+const hasCurrentTopic = (items = []) => items.some((item) => item.slug === currentSlug || hasCurrentTopic(item.children));
+---
+
+<aside class="course-reader-sidebar" aria-label={`Temario de ${title}`}>
+  <details class="course-sidebar" open>
+    <summary class="course-sidebar__summary">
+      <span class="eyebrow">RUTA DE APRENDIZAJE</span>
+      <strong>{title}</strong>
+      <span class="course-sidebar__count">{itemCount.toString().padStart(2, '0')} {countLabel}</span>
+    </summary>
+
+    <nav class="course-sidebar__nav" aria-label={`Secciones de ${title}`}>
+      <a
+        class:list={['course-sidebar__overview', { 'course-sidebar__overview--current': currentType === 'course' }]}
+        href={`/cursos/${courseSlug}/`}
+        aria-current={currentType === 'course' ? 'page' : undefined}
+      >
+        <span aria-hidden="true">↗</span> Resumen del curso
+      </a>
+
+      {groups.length > 0 ? groups.map((group, groupIndex) => {
+        const containsCurrentPage = group.type === 'modules'
+          ? group.items.some((module) => module.slug === currentModuleSlug || hasCurrentTopic(module.outline))
+          : group.items.some((item) => item.type === currentType && item.slug === currentSlug);
+        const isFirstGroupOnOverview = currentType === 'course' && groupIndex === 0;
+        const groupCount = group.type === 'modules'
+          ? group.items.reduce((count, module) => count + countTopicPages(module.outline), 0)
+          : group.items.length;
+
+        return (
+          <details class="course-sidebar__group" open={containsCurrentPage || isFirstGroupOnOverview}>
+            <summary class="course-sidebar__group-summary">
+              <span class="course-sidebar__group-number">{(groupIndex + 1).toString().padStart(2, '0')}</span>
+              <strong>{group.title}</strong>
+              <span class="course-sidebar__group-count">{groupCount.toString().padStart(2, '0')}</span>
+            </summary>
+            {group.type === 'modules' ? (
+              <ol class="course-sidebar__modules">
+                {group.items.map((module, moduleIndex) => {
+                  const moduleContainsCurrentPage = module.slug === currentModuleSlug || hasCurrentTopic(module.outline);
+                  const openFirstModule = isFirstGroupOnOverview && moduleIndex === 0;
+                  const moduleCount = countTopicPages(module.outline);
+
+                  return (
+                    <li>
+                      <details class="course-sidebar__module" open={moduleContainsCurrentPage || openFirstModule}>
+                        <summary class="course-sidebar__module-summary">
+                          <span class="course-sidebar__module-number">{module.order.toString().padStart(2, '0')}</span>
+                          <strong>{module.title}</strong>
+                          <span class="course-sidebar__module-count">{moduleCount.toString().padStart(2, '0')}</span>
+                        </summary>
+                        {module.outline.length > 0 ? (
+                          <CourseTopicNavItems items={module.outline} currentSlug={currentType === 'topic' ? currentSlug : null} />
+                        ) : <p class="course-sidebar__empty">Los subtemas de este módulo se están preparando.</p>}
+                      </details>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <ol class="course-sidebar__items">
+                {group.items.map((item) => {
+                  const isCurrentPage = item.type === currentType && item.slug === currentSlug;
+
+                  return (
+                    <li>
+                      <a
+                        class:list={['course-sidebar__item', { 'course-sidebar__item--current': isCurrentPage }]}
+                        href={`/cursos/${courseSlug}/lecciones/${item.slug}/`}
+                        aria-current={isCurrentPage ? 'page' : undefined}
+                      >
+                        <span class="course-sidebar__item-number">{item.order.toString().padStart(2, '0')}</span>
+                        <span>{item.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </details>
+        );
+      }) : (
+        <p class="course-sidebar__empty">El temario de esta ruta se está preparando.</p>
+      )}
+    </nav>
+  </details>
+</aside>
