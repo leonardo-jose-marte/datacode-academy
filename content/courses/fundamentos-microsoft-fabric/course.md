@@ -1,5 +1,6 @@
 ---
 slug: fundamentos-microsoft-fabric
+referenceFile: temario_fundamentos_microsoft_fabric.md
 title: "Fundamentos de Microsoft Fabric"
 description: "Una ruta de fundamentos a producción para analítica de extremo a extremo con OneLake, ingeniería de datos, Power BI y gobierno en Fabric."
 category: Datos
@@ -9,6 +10,9 @@ duration: "≈18 semanas · 5–8 h/semana"
 order: 7
 accent: green
 icon: data
+technologyIcons:
+  - name: Microsoft Fabric
+    file: fabric
 parts:
   - title: "Parte I · La base de Fabric"
     duration: 2 semanas
@@ -26,6 +30,14 @@ parts:
     duration: 4 semanas
     practice: "Escribir una guía de decisión propia para un caso: qué motor, qué modo de ingesta y qué seguridad."
 modules:
+  - slug: 00-material-preliminar
+    order: 0
+    part: Material preliminar
+    title: Material preliminar
+    summary: Incluye el prólogo y el prefacio enumerados en la referencia.
+    topics:
+      - "Prólogo: la visión de Fabric en tres pilares (plataforma de datos de extremo a extremo, arquitectura abierta basada en data lake, y análisis con IA para todo usuario de negocio)"
+      - "Prefacio: propósito del libro, a quién va dirigido, cómo está organizado en tres partes y convenciones tipográficas"
   - slug: 01-que-es-microsoft-fabric
     order: 1
     part: "Parte I · La base de Fabric"

@@ -5,6 +5,7 @@ const courses = defineCollection({
   loader: glob({ pattern: '**/course.md', base: './content/courses' }),
   schema: z.object({
     slug: z.string(),
+    referenceFile: z.string().regex(/^[a-z0-9_-]+\.md$/).optional(),
     title: z.string(),
     description: z.string(),
     category: z.string(),
@@ -14,6 +15,11 @@ const courses = defineCollection({
     order: z.number(),
     accent: z.string(),
     icon: z.enum(['code', 'web', 'data']),
+    technologyIcons: z.array(z.object({
+      name: z.string(),
+      file: z.enum(['css', 'data-analysis-bi', 'data-architecture', 'databricks', 'excel', 'fabric', 'html', 'js', 'pbi', 'programing', 'python', 'python-data-analysis', 'sql', 'sql-da']),
+      extension: z.enum(['jpeg', 'svg']).default('jpeg'),
+    })).min(1),
     parts: z.array(z.object({
       title: z.string(),
       duration: z.string(),

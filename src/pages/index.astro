@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import CourseCard from '../components/CourseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { compareCourses } from '../utils/course-order.js';
 
-const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const courses = (await getCollection('courses')).sort(compareCourses);
 const categories = [...new Map(courses.map((course) => [course.data.categorySlug, course.data.category])).entries()];
 ---
 

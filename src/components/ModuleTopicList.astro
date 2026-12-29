@@ -1,0 +1,15 @@
+---
+const { items, nested = false } = Astro.props;
+---
+
+<ol class:list={['module-topic-list', { 'module-topic-list--nested': nested }]}>
+  {items.map((item) => (
+    <li>
+      <div class="module-topic-list__entry">
+        {item.number && <span class="module-topic-list__source-number">{item.number}</span>}
+        <span>{item.title}</span>
+      </div>
+      {item.children.length > 0 && <Astro.self items={item.children} nested />}
+    </li>
+  ))}
+</ol>

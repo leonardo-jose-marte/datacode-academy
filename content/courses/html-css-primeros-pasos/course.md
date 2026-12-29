@@ -9,6 +9,11 @@ duration: Ruta guiada
 order: 2
 accent: orange
 icon: web
+technologyIcons:
+  - name: HTML
+    file: html
+  - name: CSS
+    file: css
 ---
 
 Una introducción práctica a los bloques con los que se construye la web. La ruta recorre la estructura semántica de HTML y las herramientas básicas de CSS para organizar y presentar contenido.

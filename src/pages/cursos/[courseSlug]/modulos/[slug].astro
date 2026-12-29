@@ -1,30 +1,67 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection } from 'astro:content';
+import ModuleTopicList from '../../../../components/ModuleTopicList.astro';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import { getCourseModulePaths, getOrderedCourseModules } from '../../../../utils/course-modules.js';
+import { parseCourseReference } from '../../../../utils/course-reference.js';
 
 export async function getStaticPaths() {
-  return getCourseModulePaths(await getCollection('courses'));
+  const courses = await getCollection('courses');
+  const referenceModulesByCourse = new Map(courses
+    .filter(({ data }) => data.referenceFile)
+    .map(({ data }) => {
+      const sourcePath = join(process.cwd(), 'public', 'structure-course-reference', data.referenceFile);
+      const referenceModules = parseCourseReference(readFileSync(sourcePath, 'utf8'));
+      const course = courses.find(({ data: courseData }) => courseData.slug === data.slug);
+
+      if (referenceModules.length !== (course?.data.modules?.length ?? 0)) {
+        throw new Error(`El índice fuente de ${data.slug} no coincide con sus módulos`);
+      }
+
+      return [data.slug, referenceModules];
+    }));
+
+  return getCourseModulePaths(courses).map((path) => {
+    const { course, module } = path.props;
+    const referenceModules = referenceModulesByCourse.get(course.data.slug);
+
+    if (!referenceModules) return path;
+
+    const moduleIndex = getOrderedCourseModules(course).findIndex(({ slug }) => slug === module.slug);
+
+    return {
+      ...path,
+      props: {
+        ...path.props,
+        module: { ...module, outline: referenceModules[moduleIndex].topics },
+      },
+    };
+  });
 }
 
 const { course, module, previousModule, nextModule } = Astro.props;
 const modules = getOrderedCourseModules(course);
+const moduleIndex = modules.findIndex(({ slug }) => slug === module.slug);
+const moduleNumber = (moduleIndex + 1).toString().padStart(2, '0');
 const { title, category } = course.data;
 const modulePart = course.data.parts?.find(({ title: partTitle }) => partTitle === module.part);
 const practice = module.practice ?? modulePart?.practice;
+const outline = module.outline ?? module.topics.map((topic) => ({ number: '', title: topic, children: [] }));
 ---
 
 <SiteLayout title={`${module.title} — ${title} — Cuaderno`} description={module.summary}>
-  <section class={`lesson-hero module-hero module-hero--${(module.order - 1) % 4}`}>
+  <section class={`lesson-hero module-hero module-hero--${moduleIndex % 4}`}>
     <div class="container lesson-hero__inner">
-      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span><a href="/cursos/">CURSOS</a><span aria-hidden="true"> / </span><a href={`/cursos/${course.data.slug}/`}>{category.toUpperCase()}</a><span aria-hidden="true"> / </span>MÓDULO {module.order.toString().padStart(2, '0')}</p>
+      <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span><a href="/cursos/">CURSOS</a><span aria-hidden="true"> / </span><a href={`/cursos/${course.data.slug}/`}>{category.toUpperCase()}</a><span aria-hidden="true"> / </span>MÓDULO {moduleNumber}</p>
       <a class="back-link" href={`/cursos/${course.data.slug}/`}><span aria-hidden="true">←</span> Volver al curso</a>
       <div class="lesson-hero__content">
         <div>
           <span class="course-pill">{module.part}{module.duration && <><span aria-hidden="true"> · </span>{module.duration}</>}{module.optional ? ' · Opcional' : ''}</span>
           <h1>{module.title}<span class="heading-period">.</span></h1>
           <p class="lesson-hero__summary">{module.summary}</p>
-          <span class="lesson-hero__duration">Módulo {module.order.toString().padStart(2, '0')} de {modules.length}</span>
+          <span class="lesson-hero__duration">Módulo {moduleNumber} de {modules.length}</span>
         </div>
       </div>
     </div>
@@ -35,9 +72,7 @@ const practice = module.practice ?? modulePart?.practice;
       <section class="module-outline" aria-labelledby="module-outline-heading">
         <p class="eyebrow">EN ESTE MÓDULO</p>
         <h2 id="module-outline-heading">Temario<span class="heading-period">.</span></h2>
-        <ol class="module-topic-list">
-          {module.topics.map((topic) => <li>{topic}</li>)}
-        </ol>
+        <ModuleTopicList items={outline} />
       </section>
 
       {(practice || module.deliverable || modulePart?.duration) && (
@@ -68,10 +103,10 @@ const practice = module.practice ?? modulePart?.practice;
       <p class="eyebrow">EN ESTA RUTA</p>
       <h2 id="module-index-heading">{title}</h2>
       <ol class="lesson-aside__list">
-        {modules.map((entry) => (
+        {modules.map((entry, index) => (
           <li>
             <a class:list={['lesson-aside__item', { 'lesson-aside__item--current': entry.slug === module.slug }]} href={`/cursos/${course.data.slug}/modulos/${entry.slug}/`} aria-current={entry.slug === module.slug ? 'page' : undefined}>
-              <span>{entry.order.toString().padStart(2, '0')}</span>{entry.title}
+              <span>{(index + 1).toString().padStart(2, '0')}</span>{entry.title}
             </a>
           </li>
         ))}

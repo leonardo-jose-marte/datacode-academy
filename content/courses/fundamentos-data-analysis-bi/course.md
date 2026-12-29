@@ -1,5 +1,6 @@
 ---
 slug: fundamentos-data-analysis-bi
+referenceFile: roadmap_definitivo_data_analysis_y_bi.md
 title: "Fundamentos de Data Analysis y Business Intelligence"
 description: "Una ruta secuencial de análisis de datos y BI: primero criterio, después herramientas y aplicación práctica."
 category: Datos
@@ -9,6 +10,10 @@ duration: "~60 semanas · ~62 con Deep Learning opcional"
 order: 4
 accent: green
 icon: data
+technologyIcons:
+  - name: Analítica de datos y BI
+    file: data-analysis-bi
+    extension: svg
 modules:
   - slug: 01-introduccion-analitica-bi
     order: 1

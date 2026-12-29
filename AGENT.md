@@ -1,6 +1,6 @@
 # Datacode Academy — memoria del proyecto y guía para agentes
 
-Este documento conserva el contexto de producto, arquitectura, trabajo realizado y pendientes conocidos para continuar el proyecto sin tener que reconstruir su historia desde cero. Se revisó el estado del repositorio y sus archivos el 28 de diciembre de 2026; actualiza esta guía cuando cambien decisiones, cursos o validaciones.
+Este documento conserva el contexto de producto, arquitectura, trabajo realizado y pendientes conocidos para continuar el proyecto sin tener que reconstruir su historia desde cero. Se revisó el estado del repositorio y sus archivos el 29 de diciembre de 2026; actualiza esta guía cuando cambien decisiones, cursos o validaciones.
 
 ## 1. Objetivo y alcance
 
@@ -20,11 +20,11 @@ Decisiones de producto vigentes:
 - Aplicación implementada con Astro 7 y JavaScript/TypeScript donde corresponde a Astro.
 - Catálogo público organizado por categorías, fichas de curso, páginas de módulos y páginas de lección.
 - Estilo neo-brutalista/editorial desarrollado para el catálogo y las páginas de datos, con diseño adaptable, foco visible y acceso por teclado.
-- Siete fichas de curso en `content/courses/`, repartidas entre Programación, Desarrollo web y Datos.
-- Cuatro temarios de Datos están modelados como índices de módulos: en conjunto contienen 78 módulos. Estos índices conservan títulos, temas y prácticas del material fuente, pero no equivalen a 78 lecciones narrativas completas.
+- Trece fichas de curso en `content/courses/`, repartidas entre Programación, Desarrollo web y Datos.
+- Doce cursos tienen temarios modelados como índices: 183 módulos en total (148 de Datos, 17 de Programación y 18 de Desarrollo web). Cada módulo muestra los temas y subtemas de su referencia con la jerarquía original; siguen siendo índices y no lecciones narrativas completas.
 - El único conjunto de lecciones Markdown completas actualmente está en Python desde cero: tres lecciones de muestra con imagen, código y video de referencia.
 - Hay un favicon SVG (`public/favicon.svg`) y `SiteLayout.astro` ya lo enlaza. Aún no se ha acordado ni aplicado una versión oficial y uniforme de identidad/favicon.
-- El último resultado registrado para el proyecto fue `npm test` aprobado (4/4) y `npm run build` exitoso con 90 páginas generadas. No se repitieron esas pruebas al escribir esta documentación.
+- Validación más reciente: `npm test` aprobado (8/8) y `npm run build` exitoso con 201 páginas estáticas.
 - Git está en la rama `master`, con el commit inicial local `fd364d8` (`Initial commit: Datacode Academy`) y `origin` en `https://github.com/leonardo-jose-marte/datacode-academy.git`. No consta un `push`; el estado del remoto debe comprobarse antes de publicarlo.
 
 ## 3. Historial de trabajo del proyecto
@@ -38,6 +38,9 @@ Decisiones de producto vigentes:
 7. Se incorporaron «Databricks Data Intelligence Platform» (19 módulos) y «Fundamentos de Microsoft Fabric» (18 módulos) a Datos.
 8. Se inicializó Git localmente, se configuró el remoto indicado y se creó el commit inicial `fd364d8`, con Junie como coautor. No se hizo push.
 9. Se agregó el skill local de navegador `ego-browser` bajo `.agents/skills/ego-browser/` y se preparó ego lite para las revisiones del prototipo. Es tooling auxiliar y no una dependencia de ejecución de la aplicación.
+10. Se integraron los índices de «Lógica de programación con PSeInt» (8 módulos) y «Microsoft Power BI: de los datos al insight» (12 módulos) a partir de sus referencias en `public/structure-course-reference/`.
+11. Se completaron las referencias restantes: Python desde cero (9), Python para análisis de datos (12), Excel (18), bases de datos y SQL (14), SQL para análisis de datos (10) y JavaScript (18). Se fijó el orden de categorías en Programación, Desarrollo web y Datos, y la ficha de Python mantiene accesibles sus tres lecciones de muestra junto a los módulos.
+12. Se conectaron las doce fichas con sus índices fuente completos y se muestran sus temas/subtemas en listas jerárquicas. Se agregaron los grupos preliminares que faltaban en Arquitecturas (17 módulos), Databricks (20), Fabric (19) y Power BI (13); los índices de consulta y cierres editoriales no se tratan como módulos.
 
 Las referencias de temarios que existen en el repositorio están en `public/structure-course-reference/`. Algunos materiales de origen advierten sobre derechos de autor; verifica permisos y atribuciones antes de publicar contenido derivado.
 
@@ -45,24 +48,32 @@ Las referencias de temarios que existen en el repositorio están en `public/stru
 
 | Categoría | Curso | Slug | Contenido disponible |
 | --- | --- | --- | --- |
-| Programación | Python desde cero | `python-desde-cero` | 3 lecciones Markdown de muestra. |
+| Programación | Lógica de programación con PSeInt | `logica-de-programacion-pseint` | Índice de 8 módulos basado en el manual de Ricardo Saucedo (2015), CC BY-NC-SA 4.0; revisar atribución y condiciones de uso. |
+| Programación | Python desde cero | `python-desde-cero` | Índice de 9 unidades y 3 lecciones Markdown de muestra. |
 | Desarrollo web | HTML y CSS: primeros pasos | `html-css-primeros-pasos` | Ficha de curso; aún no tiene módulos ni lecciones propias. |
-| Datos | Análisis de datos con Python | `analisis-de-datos-python` | Ficha de curso; aún no tiene módulos ni lecciones propias. |
+| Desarrollo web | JavaScript: la guía definitiva | `javascript-guia-definitiva` | Índice de material preliminar y 17 capítulos basado en Flanagan (O’Reilly, 2020); revisar permisos antes de publicar material derivado. |
+| Datos | Análisis de datos con Python | `analisis-de-datos-python` | Índice de prefacio y 11 capítulos basado en *Python for Data Analysis*; revisar permisos y atribución. |
 | Datos | Fundamentos de Data Analysis y Business Intelligence | `fundamentos-data-analysis-bi` | Índice de 25 módulos y temas. |
-| Datos | Arquitecturas de Datos | `arquitecturas-de-datos` | Índice de 16 módulos y temas. |
-| Datos | Databricks Data Intelligence Platform: Impulsando la Era Agéntica | `databricks-data-intelligence-platform` | Índice de 19 módulos y temas. |
-| Datos | Fundamentos de Microsoft Fabric | `fundamentos-microsoft-fabric` | Índice de 18 módulos y temas. |
+| Datos | Arquitecturas de Datos | `arquitecturas-de-datos` | Índice jerárquico de 17 módulos, incluido el material preliminar. |
+| Datos | Databricks Data Intelligence Platform: Impulsando la Era Agéntica | `databricks-data-intelligence-platform` | Índice jerárquico de 20 módulos, incluido el material preliminar. |
+| Datos | Fundamentos de Microsoft Fabric | `fundamentos-microsoft-fabric` | Índice jerárquico de 19 módulos, incluido el material preliminar. |
+| Datos | Microsoft Power BI: de los datos al insight | `microsoft-power-bi` | Índice jerárquico de 13 módulos, incluido el prefacio, basado en *Learning Microsoft Power BI* (O'Reilly Early Release, 2022); permisos por revisar antes de publicar material derivado. |
+| Datos | Excel: del análisis a la automatización | `excel-completo` | Índice de 18 capítulos basado en *Excel Cookbook* (O’Reilly, 2024); revisar permisos y vigencia de funciones por versión. |
+| Datos | Bases de datos y SQL: fundamentos y práctica | `bases-de-datos-y-sql` | Índice de 14 unidades; incluye NoSQL como unidad dentro del recorrido general. |
+| Datos | SQL para análisis de datos | `sql-para-analisis-de-datos` | Índice de prefacio y 9 capítulos basado en Tanimura (O’Reilly, 2021); revisar permisos antes de publicar material derivado. |
 
-Las cuatro rutas con módulos suman 78. Los módulos muestran su temario y, cuando hay datos, duración, práctica y entregable; son páginas de índice didáctico, no páginas de lección redactadas con video y código.
+Las doce rutas con módulos suman 183. El índice decimal de cada referencia se lee al compilar y se muestra completo en la página de cada módulo, respetando los niveles de temas y subtemas; Python desde cero conserva además sus tres lecciones de muestra. Los módulos son páginas de índice didáctico, no lecciones redactadas con video y código.
 
 ## 5. Arquitectura y archivos importantes
 
 ```text
 content/courses/<slug>/course.md             # Metadatos, descripción y módulos del curso
 content/courses/<slug>/lessons/<slug>.md     # Lecciones completas en Markdown
+public/icon-cards/neobrutalist/               # Iconos de cursos (JPEG de tecnología y SVG conceptuales)
 public/favicon.svg                           # Favicon actual, pendiente de estandarizar
 public/images/courses/<slug>/                # Imágenes locales de lecciones
 public/structure-course-reference/            # Markdown de temarios fuente
+src/components/ModuleTopicList.astro          # Presentación recursiva de temas y subtemas
 src/content.config.ts                        # Esquemas de contenido de Astro
 src/pages/index.astro                        # Portada
 src/pages/cursos/index.astro                 # Catálogo agrupado por categoría
@@ -77,9 +88,13 @@ src/components/LessonImage.astro             # Imagen y pie de lección
 src/components/YouTubePlayer.astro           # Iframe adaptable de YouTube
 src/scripts/code-copy.js                     # Botón de copiar con Clipboard API
 src/utils/course-modules.js                  # Orden de módulos y rutas anterior/siguiente
+src/utils/course-reference.js                # Lectura jerárquica de los índices fuente
+src/utils/course-order.js                    # Orden estable de categorías y cursos
 src/layouts/SiteLayout.astro                 # Metadatos, favicon, navegación y estilos globales
 src/styles/global.css                        # Sistema visual, responsive y estados de interacción
 test/course-modules.test.js                  # Pruebas de rutas/orden de módulos
+test/course-order.test.js                    # Pruebas del orden del catálogo
+test/course-reference-coverage.test.js       # Cobertura de temarios, módulos e iconos
 ```
 
 Rutas estáticas principales:
@@ -102,9 +117,10 @@ Cada `content/courses/<slug>/course.md` debe incluir frontmatter con:
 - `category` y `categorySlug` (la etiqueta visible y su identificador de navegación).
 - `level`, `duration`, `order`, `accent`.
 - `icon`, limitado ahora mismo a `code`, `web` o `data` por el esquema.
-- `parts` y/o `modules` cuando el curso tenga partes o un temario. Los módulos ordenados usan `slug`, `order`, `part`, `title`, `summary` y al menos un elemento en `topics`; `duration`, `practice`, `deliverable` y `optional` son opcionales según el esquema.
+- `parts` y/o `modules` cuando el curso tenga partes o un temario. Los módulos usan `slug`, `order`, `part`, `title`, `summary` y al menos un elemento en `topics`; `duration`, `practice`, `deliverable` y `optional` son opcionales según el esquema.
+- `referenceFile` cuando el curso corresponda a un archivo de `public/structure-course-reference/`. Durante la generación estática, `course-reference.js` lee todos sus grupos y entradas decimales, conserva cada nivel anidado y los asocia en orden con los módulos. Un módulo preliminar puede usar `order: 0`; la interfaz muestra la posición secuencial de la ruta sin cambiar los slugs existentes.
 
-Mantén el `slug` de la carpeta y el del frontmatter alineados, el orden editorial fuente y los slugs estables. El catálogo construye categorías a partir de `categorySlug`/`category` y ordena cursos con `order`.
+Mantén el `slug` de la carpeta y el del frontmatter alineados, el orden editorial fuente y los slugs estables. `course-order.js` fija las categorías Programación, Desarrollo web y Datos; dentro de cada categoría se ordena por `order` y título.
 
 ### Lección
 
@@ -115,7 +131,7 @@ No inventes identificadores de YouTube, imágenes, promesas de contenido ni resu
 ## 7. Interfaz, accesibilidad y límites conocidos
 
 - La identidad actual usa el nombre visual «Cuaderno» en navegación y metadatos de sitio, aunque el repositorio se llama `datacode-academy`.
-- `CourseCard.astro` toma `icon` del curso, pero actualmente traduce los tres valores a glifos genéricos (`</>`, `{ }`, `∿`) y los combina con arte decorativo CSS; todavía no hay un sistema de iconos oficiales por curso.
+- `CourseCard.astro` usa el primer elemento de `technologyIcons` y las fichas muestran el conjunto correspondiente a cada curso. Cada imagen se asigna a un solo curso; las rutas conceptuales de BI, arquitectura y análisis de datos con Python tienen SVG editoriales propios para no reutilizar iconos de tecnologías específicas. El set sigue pendiente de confirmación como iconografía oficial de marca.
 - `SiteLayout.astro` carga `/favicon.svg`; que exista ese SVG no significa que la identidad oficial o los formatos/tamaños de favicon estén ya estandarizados.
 - Se incorporaron enlace de salto al contenido, estructura semántica, foco visible y adaptación móvil. Una revisión anterior informó que no hubo overflow horizontal a 375 px y que el escaneo de contraste no detectó fallos AA; no se hizo una prueba con lector de pantalla.
 - El reproductor usa `youtube-nocookie.com`, carga diferida y título accesible; revisa privacidad, proporción responsive y video real al escribir lecciones.
@@ -129,23 +145,25 @@ Estas tareas fueron solicitadas pero **no están implementadas** salvo donde se 
 ### Identidad visual
 
 - [ ] Definir/recibir los recursos y especificaciones oficiales de marca y estandarizar el favicon a partir de ellos. El SVG actual es provisional/no confirmado como oficial; comprobar variantes, tamaños y metadatos en todas las páginas.
-- [ ] Diseñar e implementar un sistema consistente de iconos oficiales para tarjetas y páginas de cursos. Reemplazar los glifos genéricos de `CourseCard.astro` y los símbolos repetidos en páginas, sin depender solo del color para comunicar categoría.
-- [ ] Actualizar el esquema de iconos de `src/content.config.ts` y las representaciones visuales donde corresponda cuando se haya decidido el set definitivo. Mantener fallback accesible y nombres alternativos adecuados.
+- [x] Integrar iconos por tecnología en tarjetas y páginas de cursos, reemplazando los glifos genéricos y usando textos alternativos procedentes de `technologyIcons`.
+- [ ] Confirmar si los recursos neobrutalistas actuales serán el set oficial; cuando se definan los recursos de marca, revisar el esquema de iconos y el fallback accesible.
 
 ### Nuevos cursos solicitados
 
-Añadir los siguientes cursos a las categorías adecuadas, usando temarios fuente autorizados, estructura editorial coherente, slugs únicos y contenido no inventado:
+Se integraron como índices todas las referencias presentes en `public/structure-course-reference/`. La categoría se ordena explícitamente como Programación, Desarrollo web y Datos.
 
-- [ ] Python: crear o completar la ruta solicitada, diferenciándola del curso semilla `Python desde cero` que hoy solo tiene tres lecciones de muestra; acordar si se amplía esa ruta o se crea una ruta especializada antes de duplicar contenido.
-- [ ] Excel.
-- [ ] Bases de datos (fundamentos generales).
-- [ ] SQL.
-- [ ] NoSQL.
-- [ ] JavaScript.
+- [x] Mostrar cada entrada y subentrada numerada de las doce referencias en su módulo correspondiente, conservando el anidamiento y los grupos preliminares; el archivo fuente sigue siendo la referencia de verdad.
+
+- [x] Python: se completó el índice de nueve unidades en `Python desde cero`; el temario para análisis de datos completa la ficha existente de esa especialidad sin crear un segundo curso Python genérico.
+- [x] Excel.
+- [x] Bases de datos y SQL general; la fuente incluye una unidad NoSQL dentro de esa ruta.
+- [x] SQL para análisis de datos, como ruta separada por su fuente y alcance analítico.
+- [x] JavaScript.
+- [ ] NoSQL como curso independiente: no existe un temario fuente separado en la carpeta; no se inventó otra ruta.
 - [ ] TypeScript.
 - [ ] Java.
 
-Para cada curso: confirmar temario/alcance y categoría con el usuario, crear `course.md`, decidir si las páginas son módulos de índice o lecciones redactadas, conservar orden editorial, aportar imágenes/video solo si se suministran o autorizan, añadirlo al catálogo de forma automática mediante metadatos y validar rutas/build. No reutilizar la misma ruta ni duplicar el curso Python existente sin una decisión editorial explícita.
+TypeScript y Java siguen pendientes porque no hay referencias para ellos en la carpeta. Las fichas integradas son índices de los temarios disponibles; las lecciones narrativas, videos e imágenes deben prepararse por separado y con permisos verificados. Cada imagen se asigna a un solo curso; las rutas generales usan ilustraciones conceptuales propias y no duplican iconos de una tecnología concreta.
 
 ### Publicación y calidad
 
@@ -174,7 +192,7 @@ npm run preview
 - Remoto configurado: `origin` → `https://github.com/leonardo-jose-marte/datacode-academy.git`.
 - Commit inicial observado: `fd364d81378e0582718a8b1721b142ff1b9ff353` (`Initial commit: Datacode Academy`). Incluye a Junie como coautor.
 - No hacer commits ni `push` sin instrucción explícita del usuario. Antes de cualquier operación Git, inspecciona el estado actual y preserva cambios existentes.
-- El último estado observado durante esta actualización estaba limpio. La documentación nueva de este cambio debe revisarse y confirmarse por separado si el usuario solicita un commit.
+- El árbol de trabajo contiene cambios locales de contenido, interfaz, iconos, pruebas y documentación; no se hizo commit ni push.
 
 ## 11. Referencias y recursos del proyecto
 

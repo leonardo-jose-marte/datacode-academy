@@ -1,5 +1,6 @@
 ---
 slug: databricks-data-intelligence-platform
+referenceFile: temario_databricks_data_intelligence_platform.md
 title: "Databricks Data Intelligence Platform: Impulsando la Era Agéntica"
 description: "Un recorrido por la plataforma Databricks, desde lakehouse y GenAI hasta ingeniería, gobierno, analítica SQL y un caso integrador."
 category: Datos
@@ -9,6 +10,9 @@ duration: "≈22 semanas · 5–8 h/semana"
 order: 6
 accent: green
 icon: data
+technologyIcons:
+  - name: Databricks
+    file: databricks
 parts:
   - title: "Parte A · Panorama"
     duration: 1 semana
@@ -29,6 +33,13 @@ parts:
     duration: 1 semana
     practice: Documentar el caso como un diagrama de arquitectura y explicar cada decisión.
 modules:
+  - slug: 00-material-preliminar
+    order: 0
+    part: Material preliminar
+    title: Material preliminar
+    summary: Registra la introducción preliminar que figura en el índice de la referencia.
+    topics:
+      - "Introducción (pág. xxvii del libro; sin leer, solo figura en el índice)"
   - slug: 01-plataforma-databricks
     order: 1
     part: "Parte A · Panorama"

@@ -1,5 +1,6 @@
 ---
 slug: arquitecturas-de-datos
+referenceFile: temario_arquitecturas_de_datos.md
 title: "Arquitecturas de Datos: Data Warehouse Moderno, Data Fabric, Data Lakehouse y Data Mesh"
 description: "Un recorrido avanzado por los fundamentos, conceptos comunes, arquitecturas modernas y decisiones sobre personas, procesos y tecnología."
 category: Datos
@@ -9,6 +10,10 @@ duration: "≈12 semanas · 5–8 h/semana"
 order: 5
 accent: green
 icon: data
+technologyIcons:
+  - name: Arquitectura de datos
+    file: data-architecture
+    extension: svg
 parts:
   - title: "Parte I · Fundamentos"
     duration: 2 semanas
@@ -23,6 +28,14 @@ parts:
     duration: 2 semanas
     practice: Elaborar una lista de verificación de riesgos del proyecto a partir de las 15 trampas.
 modules:
+  - slug: 00-material-preliminar
+    order: 0
+    part: Material preliminar
+    title: Material preliminar
+    summary: Incluye el prólogo y el prefacio enumerados en la referencia.
+    topics:
+      - "Prólogo: por qué la arquitectura de datos importa para la adaptabilidad y el orden de los equipos"
+      - "Prefacio: propósito del libro, público objetivo, enfoque neutral respecto a proveedores y cómo leerlo según tu experiencia"
   - slug: 01-big-data
     order: 1
     part: "Parte I · Fundamentos"

@@ -1,17 +1,17 @@
 ---
 const { course } = Astro.props;
-const { title, description, category, level, duration, slug, accent, icon } = course.data;
-const iconLabel = { code: '</>', web: '{ }', data: '∿' }[icon];
+const { title, description, category, level, duration, slug, accent, technologyIcons } = course.data;
+const primaryTechnology = technologyIcons[0];
 ---
 
 <article class={`course-card course-card--${accent}`}>
   <a class="course-card__link" href={`/cursos/${slug}/`} aria-label={`Ver curso: ${title}`}>
     <div class="course-card__art" aria-hidden="true">
-      <span class="course-card__art-icon">{iconLabel}</span>
+      <img class="course-card__art-icon" src={`/icon-cards/neobrutalist/${primaryTechnology.file}.${primaryTechnology.extension}`} alt="" loading="lazy" decoding="async" />
       <span class="course-card__art-orbit course-card__art-orbit--one"></span>
       <span class="course-card__art-orbit course-card__art-orbit--two"></span>
       <span class="course-card__art-dot"></span>
-      <span class="course-card__art-label">CUADERNO DE ESTUDIO</span>
+      <span class="course-card__art-label">Cuaderno de estudio</span>
     </div>
     <div class="course-card__body">
       <div class="course-card__eyebrow">

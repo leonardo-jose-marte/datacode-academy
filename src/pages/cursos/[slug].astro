@@ -15,7 +15,8 @@ const lessons = (await getCollection('lessons', (lesson) => lesson.data.courseSl
   .sort((a, b) => a.data.order - b.data.order);
 const firstModule = modules[0];
 const firstLesson = lessons[0];
-const { title, description, category, level, duration, accent } = course.data;
+const contentCount = modules.length + lessons.length;
+const { title, description, category, level, duration, accent, technologyIcons } = course.data;
 ---
 
 <SiteLayout title={`${title} — Cuaderno`} description={description}>
@@ -30,7 +31,12 @@ const { title, description, category, level, duration, accent } = course.data;
           <p class="course-hero__description">{description}</p>
           <div class="course-hero__meta"><span><i aria-hidden="true">◷</i> {duration}</span><span><i aria-hidden="true">◉</i> Acceso abierto</span></div>
         </div>
-        <div class="course-hero__symbol" aria-hidden="true"><span>{course.data.icon === 'code' ? '</>' : course.data.icon === 'web' ? '{ }' : '∿'}</span><i></i><b></b></div>
+        <div class="course-hero__symbol" role="group" aria-label={`Tecnologías del curso: ${technologyIcons.map(({ name }) => name).join(', ')}`}>
+          <div class:list={['course-hero__technologies', { 'course-hero__technologies--single': technologyIcons.length === 1 }]}>
+            {technologyIcons.map(({ name, file, extension }) => <img src={`/icon-cards/neobrutalist/${file}.${extension}`} alt={name} width="144" height="144" decoding="async" />)}
+          </div>
+          <i aria-hidden="true"></i><b aria-hidden="true"></b>
+        </div>
       </div>
     </div>
   </section>
@@ -40,19 +46,21 @@ const { title, description, category, level, duration, accent } = course.data;
       <div class="container">
         <div class="course-lesson-index__heading">
           <div><p class="eyebrow">AVANZA PASO A PASO</p><h2 id="lesson-index-heading">Contenido de la ruta<span class="heading-period">.</span></h2></div>
-          <span>{(modules.length || lessons.length).toString().padStart(2, '0')} {modules.length ? 'módulos' : 'lecciones'}</span>
+          <span>{contentCount.toString().padStart(2, '0')} {modules.length && lessons.length ? 'elementos' : modules.length ? 'módulos' : 'lecciones'}</span>
         </div>
         <ol class="course-lesson-list">
-          {modules.length ? modules.map((module) => (
+          {modules.length ? modules.map((module, index) => (
             <li>
               <a href={`/cursos/${course.data.slug}/modulos/${module.slug}/`}>
-                <span class="course-lesson-list__number">{module.order.toString().padStart(2, '0')}</span>
+                <span class="course-lesson-list__number">{(index + 1).toString().padStart(2, '0')}</span>
                 <span class="course-lesson-list__copy"><strong>{module.title}{module.optional ? ' · Opcional' : ''}</strong><small>{module.part} — {module.summary}</small></span>
                 <span class="course-lesson-list__duration">{module.duration}</span>
                 <span class="course-lesson-list__arrow" aria-hidden="true">↗</span>
               </a>
             </li>
-          )) : lessons.map((lesson) => (
+          )) : null}
+          {modules.length > 0 && lessons.length > 0 && <li class="course-lesson-list__divider">Lecciones disponibles</li>}
+          {lessons.map((lesson) => (
             <li>
               <a href={`/cursos/${course.data.slug}/lecciones/${lesson.data.slug}/`}>
                 <span class="course-lesson-list__number">{lesson.data.order.toString().padStart(2, '0')}</span>
