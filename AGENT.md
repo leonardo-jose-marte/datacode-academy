@@ -27,7 +27,7 @@ Decisiones de producto vigentes:
 - El único conjunto de lecciones Markdown completas actualmente está en Python desde cero: tres lecciones de muestra con imagen, código y video de referencia.
 - Hay un favicon SVG (`public/favicon.svg`) y `SiteLayout.astro` ya lo enlaza. Aún no se ha acordado ni aplicado una versión oficial y uniforme de identidad/favicon.
 - Validación más reciente (29 de diciembre de 2026): `npm test` aprobado (13/13), `npm run build` exitoso con 3.072 páginas y `git diff --check` correcto. La comparación de la referencia y la revisión visual con ego-browser siguen pendientes por el bloqueo del relay elevado; la implementación se validó con pruebas y compilación.
-- Antes del cierre de esta sesión, `master` y `origin/master` estaban alineados en `60c3f49` (`feat(courses): add complete referenced curricula`) y los cambios de navegación aún no estaban comprometidos. El resultado final del commit/push solicitado debe anotarse aquí y en la memoria fechada después de verificarlo.
+- El commit de navegación `afaeedb28339a97d031128b550b0b89ed704cbe5` se publicó en `origin/master`; `git ls-remote` confirmó que el remoto apunta al mismo hash. Después de esa publicación se actualizó esta guía y la memoria fechada para registrar el resultado, y esa actualización se publica como commit documental de cierre.
 
 ## 3. Historial de trabajo del proyecto
 
@@ -202,7 +202,7 @@ npm run preview
 - Remoto configurado: `origin` → `https://github.com/leonardo-jose-marte/datacode-academy.git`.
 - Commit inicial observado: `fd364d81378e0582718a8b1721b142ff1b9ff353` (`Initial commit: Datacode Academy`). Incluye a Junie como coautor.
 - No hacer commits ni `push` sin instrucción explícita del usuario. Antes de cualquier operación Git, inspecciona el estado actual y preserva cambios existentes.
-- En esta sesión el usuario solicitó explícitamente commit y push. Estado inicial auditado: `master` y `origin/master` apuntaban a `60c3f49`; el árbol contenía las modificaciones de navegación editorial, una actualización del plan y documentación. Actualizar este apartado con el hash y resultado final tras publicar.
+- En esta sesión el usuario solicitó explícitamente commit y push. El commit de implementación `afaeedb28339a97d031128b550b0b89ed704cbe5` (`feat(courses): add individual topic pages and navigation`) se publicó correctamente; la punta remota se verificó con ese hash. Esta entrada y `.agent/memory/2026-12-29_14-19.md` registran también el cierre documental posterior; consulta `git log` para la punta más reciente.
 
 ## 11. Referencias y recursos del proyecto
 
