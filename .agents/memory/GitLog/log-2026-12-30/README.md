@@ -10,7 +10,7 @@
 - `sessionHistory`: resumen de cada sesión registrada en el día, HEAD final comprobado, verificaciones y aclaración de si hubo commit o `push`.
 - `evidenceAndLimits`: fuentes consultadas y datos que no se pueden afirmar con certeza.
 
-Las fechas de commit proceden de metadatos Git; las horas de operaciones usan la fecha del reflog local o el horario anotado para la sesión. Cuando no existe evidencia de una hora o un `push`, el registro no la inventa. El HEAD local se comprobó en `50e1690`; esta sesión no creó commits ni publicó cambios.
+Las fechas de commit proceden de metadatos Git; las horas de operaciones usan el reflog local. El commit `d6663ea6deb69d72970e91e5e3c8fdfca1199331` se publicó a `origin/master`; el reflog registró el `push` a las 16:45:19 -04:00 y `git ls-remote` confirmó el mismo hash.
 
 La sesión registrada a las 14:53 reordenó los cursos de Datos y verificó la secuencia con una prueba dirigida y la compilación. No creó commit ni hizo `push`; se conservó el estado de trabajo local existente.
 
@@ -18,4 +18,4 @@ La sesión registrada a las 15:46 migró todos los iconos asignados a cursos a P
 
 La sesión registrada a las 16:34 añadió a `AGENT.md` el seguimiento de la auditoría UX: queda aplazada la revisión visual final de la Fase 1 hasta que el usuario vuelva a casa, y las fases de Comprensión, Facilidad de uso y Feedback seguirán después en orden. No se modificó la interfaz ni se hizo commit o `push`.
 
-El registro de las 16:36 consolida los trabajos del día y la auditoría estática de Diseño visual. La revisión en navegador sigue pendiente; los cambios funcionales, `AGENT.md` y la memoria de cierre se publicarán después de validar el alcance, y el hash/evento de publicación se añadirán al JSON una vez comprobados.
+El registro de las 16:36 consolida los trabajos del día y la auditoría estática de Diseño visual. La revisión en navegador sigue pendiente. El commit y el `push` principal del día están registrados en `log.json`; la posterior publicación que contiene esta actualización documental no puede incluir su propio hash dentro del mismo log y se consulta directamente en el historial Git.

@@ -27,7 +27,7 @@ Decisiones de producto vigentes:
 - El único conjunto de lecciones Markdown completas actualmente está en Python desde cero: tres lecciones de muestra con imagen, código y video de referencia.
 - Hay un favicon SVG (`public/favicon.svg`) y `SiteLayout.astro` ya lo enlaza. Aún no se ha acordado ni aplicado una versión oficial y uniforme de identidad/favicon.
 - Validaciones del 30 de diciembre de 2026: pruebas enfocadas de tema 3/3, categoría 2/2, orden de cursos 3/3 e iconos 1/1; las compilaciones de las sesiones correspondientes generaron 3.072 páginas. Las 14 imágenes PNG asignadas existen, tienen firma válida y están en `dist`; no quedan `.jpg`/`.jpeg` en `public/icon-cards/neobrutalist`. `git diff --check` terminó con código 0, con avisos de conversión LF/CRLF en `SiteNav.astro` y `SiteLayout.astro`. La última suite completa conocida tuvo 16 aprobadas y una falla de cobertura por los temarios Java y TypeScript locales todavía no integrados; no se repitió en el cierre. La inspección visual con ego-browser sigue pendiente por el bloqueo del relay elevado.
-- Antes del cierre de los cambios locales del 30 de diciembre, `master` y `origin/master` estaban en `50e16907d6a84158831a908cea2d722a37d0813f`, confirmado con `git ls-remote`. El commit y el `push` solicitados al cierre se documentarán en el GitLog diario una vez verificados.
+- Los cambios del día se consolidaron en `d6663ea6deb69d72970e91e5e3c8fdfca1199331` (`feat: update theme, catalog, and icons`) y se publicaron a `origin/master`. El reflog registra el push a las 16:45:19 -04:00; `git ls-remote` confirmó ese hash. El GitLog contiene el commit y el push; la actualización que publica el propio log queda como cierre documental separado.
 
 ## 3. Historial de trabajo del proyecto
 
@@ -221,7 +221,7 @@ npm run preview
 - Remoto configurado: `origin` → `https://github.com/leonardo-jose-marte/datacode-academy.git`.
 - Commit inicial observado: `fd364d81378e0582718a8b1721b142ff1b9ff353` (`Initial commit: Datacode Academy`). Incluye a Junie como coautor.
 - No hacer commits ni `push` sin instrucción explícita del usuario. Antes de cualquier operación Git, inspecciona el estado actual y preserva cambios existentes.
-- El historial conocido hasta el 30 de diciembre de 2026, incluido el hash inicial reemplazado por `amend`, los tres `push` y el `pull` de `60c3f49`, está documentado en `.agents/memory/GitLog/log-2026-12-30/log.json`; su `README.md` explica el esquema y los límites de evidencia. En la verificación actual, `origin/master` apunta a `50e16907d6a84158831a908cea2d722a37d0813f`.
+- El historial conocido hasta el 30 de diciembre de 2026, incluido el hash inicial reemplazado por `amend`, los cuatro `push` y el `pull` de `60c3f49`, está documentado en `.agents/memory/GitLog/log-2026-12-30/log.json`; su `README.md` explica el esquema y los límites de evidencia. El push de cierre publicado allí apunta a `d6663ea6deb69d72970e91e5e3c8fdfca1199331`; consulta `git log` y `git ls-remote` para verificar cualquier commit documental posterior.
 
 ### Registro diario de commits y pushes
 
