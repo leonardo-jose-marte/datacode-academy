@@ -7,12 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial a avanzado
 duration: "≈18.5 semanas · prefacio y 9 capítulos"
-order: 11
+order: 4
 accent: green
 icon: data
 technologyIcons:
   - name: SQL para análisis
     file: sql-da
+    extension: png
 modules:
   - slug: 00-prefacio
     order: 1

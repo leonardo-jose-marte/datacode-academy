@@ -7,12 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial a avanzado
 duration: "≈19.5 semanas, incluido el prefacio"
-order: 8
+order: 5
 accent: green
 icon: data
 technologyIcons:
   - name: Power BI
     file: pbi
+    extension: png
 modules:
   - slug: 00-prefacio
     order: 0

@@ -13,6 +13,7 @@ icon: code
 technologyIcons:
   - name: Programación con PSeInt
     file: programing
+    extension: png
 modules:
   - slug: 01-presentacion-y-pseint
     order: 1

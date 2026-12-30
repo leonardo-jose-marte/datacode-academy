@@ -7,12 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial a avanzado
 duration: "≈31–32 semanas · 14 unidades"
-order: 10
+order: 2
 accent: green
 icon: data
 technologyIcons:
   - name: SQL
     file: sql
+    extension: png
 modules:
   - slug: 01-conceptos-de-bases-de-datos
     order: 1

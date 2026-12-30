@@ -1,6 +1,6 @@
 # Datacode Academy — memoria del proyecto y guía para agentes
 
-Este documento conserva el contexto de producto, arquitectura, trabajo realizado y pendientes conocidos para continuar el proyecto sin tener que reconstruir su historia desde cero. Se revisó el estado del repositorio y sus archivos el 29 de diciembre de 2026; actualiza esta guía cuando cambien decisiones, cursos o validaciones.
+Este documento conserva el contexto de producto, arquitectura, trabajo realizado y pendientes conocidos para continuar el proyecto sin tener que reconstruir su historia desde cero. Se verificó el estado de Git y se actualizó esta guía el 30 de diciembre de 2026; actualízala cuando cambien decisiones, cursos, validaciones o el flujo de Git.
 
 ## 1. Objetivo y alcance
 
@@ -21,13 +21,13 @@ Decisiones de producto vigentes:
 - Catálogo público organizado por categorías, fichas de curso, páginas de módulo, páginas individuales para cada tema/subtema y páginas de lección.
 - Estilo neo-brutalista/editorial desarrollado para el catálogo y las páginas de datos, con diseño adaptable, foco visible y acceso por teclado.
 - Las fichas, módulos, temas/subtemas y lecciones comparten `CourseContentsNav.astro`: un temario lateral plegable y jerárquico, agrupado por parte y módulo, con enlaces individuales y estado activo; en móvil se apila sobre el contenido.
-- Trece fichas de curso en `content/courses/`, repartidas entre Programación, Desarrollo web y Datos.
-- Doce cursos tienen temarios modelados como índices: 183 módulos en total (148 de Datos, 17 de Programación y 18 de Desarrollo web). Cada módulo muestra los temas y subtemas de su referencia con la jerarquía original; siguen siendo índices y no lecciones narrativas completas.
+- Trece fichas de curso en `content/courses/`, repartidas entre Programación (2), Desarrollo web (2), Datos (6) e Ingeniería de datos y cloud (3).
+- Doce cursos tienen temarios modelados como índices: 183 módulos en total (92 de Datos, 56 de Ingeniería de datos y cloud, 17 de Programación y 18 de Desarrollo web). Cada módulo muestra los temas y subtemas de su referencia con la jerarquía original; siguen siendo índices y no lecciones narrativas completas.
 - La compilación actual genera una ruta por cada tema/subtema (2.871 páginas de tema según el índice cargado), además de fichas, módulos, lecciones y páginas generales; el build más reciente generó 3.072 páginas.
 - El único conjunto de lecciones Markdown completas actualmente está en Python desde cero: tres lecciones de muestra con imagen, código y video de referencia.
 - Hay un favicon SVG (`public/favicon.svg`) y `SiteLayout.astro` ya lo enlaza. Aún no se ha acordado ni aplicado una versión oficial y uniforme de identidad/favicon.
-- Validación más reciente (29 de diciembre de 2026): `npm test` aprobado (13/13), `npm run build` exitoso con 3.072 páginas y `git diff --check` correcto. La comparación de la referencia y la revisión visual con ego-browser siguen pendientes por el bloqueo del relay elevado; la implementación se validó con pruebas y compilación.
-- El commit de navegación `afaeedb28339a97d031128b550b0b89ed704cbe5` se publicó en `origin/master`; `git ls-remote` confirmó que el remoto apunta al mismo hash. Después de esa publicación se actualizó esta guía y la memoria fechada para registrar el resultado, y esa actualización se publica como commit documental de cierre.
+- Validaciones del 30 de diciembre de 2026: pruebas enfocadas de tema 3/3, categoría 2/2, orden de cursos 3/3 e iconos 1/1; las compilaciones de las sesiones correspondientes generaron 3.072 páginas. Las 14 imágenes PNG asignadas existen, tienen firma válida y están en `dist`; no quedan `.jpg`/`.jpeg` en `public/icon-cards/neobrutalist`. `git diff --check` terminó con código 0, con avisos de conversión LF/CRLF en `SiteNav.astro` y `SiteLayout.astro`. La última suite completa conocida tuvo 16 aprobadas y una falla de cobertura por los temarios Java y TypeScript locales todavía no integrados; no se repitió en el cierre. La inspección visual con ego-browser sigue pendiente por el bloqueo del relay elevado.
+- Antes del cierre de los cambios locales del 30 de diciembre, `master` y `origin/master` estaban en `50e16907d6a84158831a908cea2d722a37d0813f`, confirmado con `git ls-remote`. El commit y el `push` solicitados al cierre se documentarán en el GitLog diario una vez verificados.
 
 ## 3. Historial de trabajo del proyecto
 
@@ -45,6 +45,11 @@ Decisiones de producto vigentes:
 12. Se conectaron las doce fichas con sus índices fuente completos y se muestran sus temas/subtemas en listas jerárquicas. Se agregaron los grupos preliminares que faltaban en Arquitecturas (17 módulos), Databricks (20), Fabric (19) y Power BI (13); los índices de consulta y cierres editoriales no se tratan como módulos.
 13. Se adoptó la navegación editorial lateral en fichas, módulos y lecciones: los módulos se ordenan y agrupan por parte, las lecciones aparecen en su propia sección y cada enlace conduce a su página. El grupo actual se expande y el enlace seleccionado lleva `aria-current="page"`.
 14. Se extendió la navegación a todos los temas y subtemas de los índices fuente. `course-topics.js` conserva numeración, texto, orden y niveles anidados, crea slugs/rutas estables y genera una página estática por entrada; el panel principal del módulo ya no repite el índice completo. Las páginas de tema muestran el icono del curso, contexto del módulo, práctica disponible y enlaces anterior/siguiente. La navegación recursiva usa `details`/`summary`, enlaces activos y estilos adaptables; las pruebas llegaron a 13/13 y el build a 3.072 páginas. La revisión visual con ego-browser sigue pendiente.
+15. Se añadió un switch accesible para alternar el sitio entre modo claro y oscuro. La selección manual se conserva en `localStorage`; mientras no exista, la interfaz adopta y sigue la preferencia del sistema. Los tokens CSS ajustan fondos, texto, bordes y acentos para mantener legibilidad.
+16. Se creó la categoría «Ingeniería de datos y cloud» y se trasladaron allí «Arquitecturas de Datos», «Databricks Data Intelligence Platform» y «Fundamentos de Microsoft Fabric». El catálogo agrupa y ordena la nueva sección después de Datos.
+17. Se reordenaron los cursos de Datos: Fundamentos de Data Analysis y Business Intelligence, Bases de datos y SQL, Excel, SQL para análisis de datos y Microsoft Power BI; Análisis de datos con Python queda en la sexta posición. Una prueba lee los metadatos de las fichas y protege la secuencia completa.
+18. Se cambiaron las 14 asignaciones de iconos de los 13 cursos a archivos PNG, se restringió el esquema de contenido a esa extensión y se retiraron los 53 archivos JPEG de `public/icon-cards/neobrutalist`. La prueba de cobertura ahora exige PNG existente por asignación y ausencia de JPG/JPEG en la carpeta.
+19. Se realizó una auditoría estática inicial de Diseño visual basada en el manifiesto de habilidades: se señalaron el contraste secundario sobre el encabezado naranja (2,83:1), la densidad del temario móvil, el recorte de títulos, los tamaños de textos secundarios y las capas de estilos superpuestas. No se modificó la interfaz; la inspección renderizada en escritorio/móvil, temas claro/oscuro y zoom 200 % queda pendiente hasta que ego-browser esté disponible y el usuario vuelva a casa. Comprensión, Facilidad de uso y Feedback se harán después, en orden.
 
 Las referencias de temarios que existen en el repositorio están en `public/structure-course-reference/`. Algunos materiales de origen advierten sobre derechos de autor; verifica permisos y atribuciones antes de publicar contenido derivado.
 
@@ -58,22 +63,24 @@ Las referencias de temarios que existen en el repositorio están en `public/stru
 | Desarrollo web | JavaScript: la guía definitiva | `javascript-guia-definitiva` | Índice de material preliminar y 17 capítulos basado en Flanagan (O’Reilly, 2020); revisar permisos antes de publicar material derivado. |
 | Datos | Análisis de datos con Python | `analisis-de-datos-python` | Índice de prefacio y 11 capítulos basado en *Python for Data Analysis*; revisar permisos y atribución. |
 | Datos | Fundamentos de Data Analysis y Business Intelligence | `fundamentos-data-analysis-bi` | Índice de 25 módulos y temas. |
-| Datos | Arquitecturas de Datos | `arquitecturas-de-datos` | Índice jerárquico de 17 módulos, incluido el material preliminar. |
-| Datos | Databricks Data Intelligence Platform: Impulsando la Era Agéntica | `databricks-data-intelligence-platform` | Índice jerárquico de 20 módulos, incluido el material preliminar. |
-| Datos | Fundamentos de Microsoft Fabric | `fundamentos-microsoft-fabric` | Índice jerárquico de 19 módulos, incluido el material preliminar. |
+| Ingeniería de datos y cloud | Arquitecturas de Datos | `arquitecturas-de-datos` | Índice jerárquico de 17 módulos, incluido el material preliminar. |
+| Ingeniería de datos y cloud | Databricks Data Intelligence Platform: Impulsando la Era Agéntica | `databricks-data-intelligence-platform` | Índice jerárquico de 20 módulos, incluido el material preliminar. |
+| Ingeniería de datos y cloud | Fundamentos de Microsoft Fabric | `fundamentos-microsoft-fabric` | Índice jerárquico de 19 módulos, incluido el material preliminar. |
 | Datos | Microsoft Power BI: de los datos al insight | `microsoft-power-bi` | Índice jerárquico de 13 módulos, incluido el prefacio, basado en *Learning Microsoft Power BI* (O'Reilly Early Release, 2022); permisos por revisar antes de publicar material derivado. |
 | Datos | Excel: del análisis a la automatización | `excel-completo` | Índice de 18 capítulos basado en *Excel Cookbook* (O’Reilly, 2024); revisar permisos y vigencia de funciones por versión. |
 | Datos | Bases de datos y SQL: fundamentos y práctica | `bases-de-datos-y-sql` | Índice de 14 unidades; incluye NoSQL como unidad dentro del recorrido general. |
 | Datos | SQL para análisis de datos | `sql-para-analisis-de-datos` | Índice de prefacio y 9 capítulos basado en Tanimura (O’Reilly, 2021); revisar permisos antes de publicar material derivado. |
 
-Las doce rutas con módulos suman 183. Cada referencia se lee al compilar, conserva los niveles y el orden de temas/subtemas y genera una ruta por entrada; el temario completo permanece disponible en la navegación lateral y la página del módulo no repite ese índice. Python desde cero conserva además sus tres lecciones de muestra. Los módulos y las páginas de tema son índices didácticos, no lecciones redactadas con video y código.
+Orden editorial de la categoría Datos: Fundamentos de Data Analysis y Business Intelligence, Bases de datos y SQL, Excel, SQL para análisis de datos y Microsoft Power BI; Análisis de datos con Python aparece a continuación.
+
+Las doce rutas con módulos suman 183: 92 en Datos y 56 en Ingeniería de datos y cloud, además de 17 en Programación y 18 en Desarrollo web. Cada referencia se lee al compilar, conserva los niveles y el orden de temas/subtemas y genera una ruta por entrada; el temario completo permanece disponible en la navegación lateral y la página del módulo no repite ese índice. Python desde cero conserva además sus tres lecciones de muestra. Los módulos y las páginas de tema son índices didácticos, no lecciones redactadas con video y código.
 
 ## 5. Arquitectura y archivos importantes
 
 ```text
 content/courses/<slug>/course.md             # Metadatos, descripción y módulos del curso
 content/courses/<slug>/lessons/<slug>.md     # Lecciones completas en Markdown
-public/icon-cards/neobrutalist/               # Iconos de cursos (JPEG de tecnología y SVG conceptuales)
+public/icon-cards/neobrutalist/               # Iconos PNG de tecnologías y cursos
 public/favicon.svg                           # Favicon actual, pendiente de estandarizar
 public/images/courses/<slug>/                # Imágenes locales de lecciones
 public/structure-course-reference/            # Markdown de temarios fuente
@@ -88,12 +95,13 @@ src/pages/cursos/[courseSlug]/temas/[slug].astro    # Página individual de cada
 src/pages/cursos/[courseSlug]/lecciones/[slug].astro # Página de lección
 src/components/CourseCard.astro              # Tarjeta del catálogo
 src/components/CourseContentsNav.astro       # Temario lateral para cursos, módulos, temas/subtemas y lecciones
-src/components/SiteNav.astro                 # Navegación superior
+src/components/SiteNav.astro                 # Navegación superior y selector de tema
 src/components/SiteFooter.astro              # Pie de sitio
 src/components/CodeCopyControls.astro        # Carga los controles para copiar código
 src/components/LessonImage.astro             # Imagen y pie de lección
 src/components/YouTubePlayer.astro           # Iframe adaptable de YouTube
 src/scripts/code-copy.js                     # Botón de copiar con Clipboard API
+src/scripts/theme-toggle.js                  # Preferencia de tema, persistencia y alternancia
 src/utils/course-modules.js                  # Orden, rutas y agrupación del temario
 src/utils/course-topics.js                   # Rutas, jerarquía y orden de páginas de tema
 src/utils/course-reference.js                # Lectura jerárquica de los índices fuente
@@ -104,6 +112,7 @@ test/course-modules.test.js                  # Pruebas de rutas/orden de módulo
 test/course-topics.test.js                   # Pruebas de estructura y rutas de temas/subtemas
 test/course-order.test.js                    # Pruebas del orden del catálogo
 test/course-reference-coverage.test.js       # Cobertura de temarios, módulos e iconos
+test/theme-toggle.test.js                    # Pruebas de selección y persistencia de tema
 ```
 
 Rutas estáticas principales:
@@ -130,7 +139,7 @@ Cada `content/courses/<slug>/course.md` debe incluir frontmatter con:
 - `parts` y/o `modules` cuando el curso tenga partes o un temario. Los módulos usan `slug`, `order`, `part`, `title`, `summary` y al menos un elemento en `topics`; `duration`, `practice`, `deliverable` y `optional` son opcionales según el esquema.
 - `referenceFile` cuando el curso corresponda a un archivo de `public/structure-course-reference/`. Durante la generación estática, `course-reference.js` lee todos sus grupos y entradas decimales, conserva cada nivel anidado y los asocia en orden con los módulos. Un módulo preliminar puede usar `order: 0`; la interfaz muestra la posición secuencial de la ruta sin cambiar los slugs existentes.
 
-Mantén el `slug` de la carpeta y el del frontmatter alineados, el orden editorial fuente y los slugs estables. `course-order.js` fija las categorías Programación, Desarrollo web y Datos; dentro de cada categoría se ordena por `order` y título.
+Mantén el `slug` de la carpeta y el del frontmatter alineados, el orden editorial fuente y los slugs estables. `course-order.js` fija las categorías Programación, Desarrollo web, Datos e Ingeniería de datos y cloud; dentro de cada categoría se ordena por `order` y título.
 
 ### Lección
 
@@ -141,8 +150,9 @@ No inventes identificadores de YouTube, imágenes, promesas de contenido ni resu
 ## 7. Interfaz, accesibilidad y límites conocidos
 
 - La identidad actual usa el nombre visual «Cuaderno» en navegación y metadatos de sitio, aunque el repositorio se llama `datacode-academy`.
-- `CourseCard.astro` usa el primer elemento de `technologyIcons` y las fichas muestran el conjunto correspondiente a cada curso. Cada imagen se asigna a un solo curso; las rutas conceptuales de BI, arquitectura y análisis de datos con Python tienen SVG editoriales propios para no reutilizar iconos de tecnologías específicas. El set sigue pendiente de confirmación como iconografía oficial de marca.
+- `CourseCard.astro` usa el primer elemento de `technologyIcons` y las fichas muestran el conjunto correspondiente a cada curso. Las 14 asignaciones de los 13 cursos usan PNG distintos; BI, arquitectura y análisis de datos con Python tienen ilustraciones dedicadas. La carpeta no conserva JPEG. El set sigue pendiente de confirmación como iconografía oficial de marca.
 - `SiteLayout.astro` carga `/favicon.svg`; que exista ese SVG no significa que la identidad oficial o los formatos/tamaños de favicon estén ya estandarizados.
+- La navegación incluye un switch accesible para modo oscuro; respeta la preferencia del sistema hasta una selección manual y guarda la elección en `localStorage`. Los temas claro/oscuro usan tokens CSS separados y el script temprano aplica el tema antes del primer render.
 - Se incorporaron enlace de salto al contenido, estructura semántica, foco visible y adaptación móvil. La navegación usa `<details>`/`<summary>` y `aria-current="page"`; su CSS cambia a una columna en pantallas pequeñas. No se pudo inspeccionar con ego-browser ni la página de referencia ni las páginas locales; la generación estática y las pruebas sí verificaron la creación de páginas individuales y navegación de temas. Una revisión anterior informó que no hubo overflow horizontal a 375 px ni fallos AA en contraste; no se hizo una prueba con lector de pantalla.
 - El reproductor usa `youtube-nocookie.com`, carga diferida y título accesible; revisa privacidad, proporción responsive y video real al escribir lecciones.
 - El portapapeles usa `navigator.clipboard`; su disponibilidad depende del contexto seguro/navegador y el script muestra un estado de error cuando no puede copiar.
@@ -155,14 +165,14 @@ Estas tareas fueron solicitadas pero **no están implementadas** salvo donde se 
 ### Identidad visual
 
 - [ ] Definir/recibir los recursos y especificaciones oficiales de marca y estandarizar el favicon a partir de ellos. El SVG actual es provisional/no confirmado como oficial; comprobar variantes, tamaños y metadatos en todas las páginas.
-- [x] Integrar iconos por tecnología en tarjetas y páginas de cursos, reemplazando los glifos genéricos y usando textos alternativos procedentes de `technologyIcons`.
+- [x] Integrar iconos PNG por tecnología en tarjetas y páginas de cursos, reemplazando los glifos genéricos, usando textos alternativos de `technologyIcons` y eliminando las variantes JPG/JPEG.
 - [ ] Confirmar si los recursos neobrutalistas actuales serán el set oficial; cuando se definan los recursos de marca, revisar el esquema de iconos y el fallback accesible.
 
 ### Nuevos cursos solicitados
 
-Se integraron como índices todas las referencias presentes en `public/structure-course-reference/`. La categoría se ordena explícitamente como Programación, Desarrollo web y Datos.
+Se integraron como índices doce referencias en `public/structure-course-reference/`. Las categorías se ordenan explícitamente como Programación, Desarrollo web, Datos e Ingeniería de datos y cloud.
 
-- [x] Mostrar cada entrada y subentrada numerada de las doce referencias en su módulo correspondiente, conservando el anidamiento y los grupos preliminares; el archivo fuente sigue siendo la referencia de verdad.
+- [x] Mostrar cada entrada y subentrada numerada de las doce referencias integradas en su módulo correspondiente, conservando el anidamiento y los grupos preliminares; el archivo fuente sigue siendo la referencia de verdad.
 
 - [x] Python: se completó el índice de nueve unidades en `Python desde cero`; el temario para análisis de datos completa la ficha existente de esa especialidad sin crear un segundo curso Python genérico.
 - [x] Excel.
@@ -173,7 +183,7 @@ Se integraron como índices todas las referencias presentes en `public/structure
 - [ ] TypeScript.
 - [ ] Java.
 
-TypeScript y Java siguen pendientes porque no hay referencias para ellos en la carpeta. Las fichas integradas son índices de los temarios disponibles; las lecciones narrativas, videos e imágenes deben prepararse por separado y con permisos verificados. Cada imagen se asigna a un solo curso; las rutas generales usan ilustraciones conceptuales propias y no duplican iconos de una tecnología concreta.
+TypeScript y Java siguen pendientes de integración como cursos. Sus archivos `temario_learning_typescript.md` y `temario_learning_java.md` están presentes localmente, pero todavía no tienen fichas; por eso la prueba de cobertura que espera las doce referencias integradas falla mientras esos archivos estén en la carpeta. Las fichas integradas son índices de los temarios disponibles; las lecciones narrativas, videos e imágenes deben prepararse por separado y con permisos verificados. Cada icono PNG se asigna a un solo curso y las ilustraciones de BI, arquitectura y análisis de datos con Python son específicas de esas rutas.
 
 ### Publicación y calidad
 
@@ -181,6 +191,15 @@ TypeScript y Java siguen pendientes porque no hay referencias para ellos en la c
 - [ ] Completar pruebas de accesibilidad con teclado y lector de pantalla cuando sea posible; repetir pruebas responsive y contraste tras cambios de favicon/iconografía.
 - [ ] Verificar permisos/licencias y atribuciones del material derivado de los temarios fuente.
 - [ ] Revisar visualmente escritorio/móvil y la referencia de LuisLlamas.es cuando ego-browser pueda abrir las páginas sin el bloqueo del relay; el paso 9 del plan permanece incompleto por esta limitación.
+
+### Auditoría de interfaz por fases
+
+- [ ] **Fase 1 — Diseño visual (pendiente de cierre):** cuando el usuario vuelva a casa, completar la revisión renderizada en escritorio y móvil, en temas claro y oscuro, y con zoom al 200 %. Comprobar el contraste del texto secundario sobre el encabezado naranja (medición estática conocida: 2,83:1), la densidad del temario móvil, el recorte de títulos y la legibilidad de textos secundarios; después acordar y aplicar las correcciones visuales necesarias.
+- [ ] **Fase 2 — Comprensión:** iniciar después de cerrar la Fase 1.
+- [ ] **Fase 3 — Facilidad de uso:** iniciar después de completar la Fase 2.
+- [ ] **Fase 4 — Feedback:** iniciar después de completar la Fase 3.
+
+La revisión estática inicial de Diseño visual ya se realizó; no se han aplicado cambios de interfaz a partir de ella. La revisión de navegador, tamaños reales y zoom 200 % queda expresamente aplazada hasta que el usuario vuelva a casa; las fases siguientes también quedan pendientes.
 
 ## 9. Comandos de desarrollo y validación
 
@@ -194,7 +213,7 @@ npm run build
 npm run preview
 ```
 
-`npm run dev` inicia Astro. Durante una validación anterior, la instancia preexistente en `http://127.0.0.1:4321/` respondió HTTP 200 y se dejó intacta. Usa `npm test` para las pruebas de Node y `npm run build` para comprobar generación estática. Tras cambiar contenido, revisa páginas de catálogo, ficha, módulo, tema/subtema y lección; verifica enlaces, imágenes, navegación anterior/siguiente y salida de build. El 29 de diciembre de 2026 se ejecutaron `npm test` (13/13), `npm run build` (3.072 páginas) y `git diff --check`.
+`npm run dev` inicia Astro. Durante una validación anterior, la instancia preexistente en `http://127.0.0.1:4321/` respondió HTTP 200 y se dejó intacta. Usa `npm test` para las pruebas de Node y `npm run build` para comprobar generación estática. Tras cambiar contenido, revisa páginas de catálogo, ficha, módulo, tema/subtema y lección; verifica enlaces, imágenes, navegación anterior/siguiente y salida de build. El 29 de diciembre de 2026 se ejecutaron `npm test` (13/13), `npm run build` (3.072 páginas) y `git diff --check`. El 30 de diciembre de 2026 el selector de tema pasó 3/3, las pruebas específicas de categoría pasaron 2/2 y 3/3; la prueba enfocada de iconos pasó 1/1, comprobó PNG presentes y ausencia de JPEG, y la build más reciente generó 3.072 páginas. No se repitió `npm test` completo; la última ejecución tuvo 16 aprobadas y una falla de cobertura por los dos archivos de temario Java/TypeScript locales aún no integrados.
 
 ## 10. Git y colaboración
 
@@ -202,12 +221,20 @@ npm run preview
 - Remoto configurado: `origin` → `https://github.com/leonardo-jose-marte/datacode-academy.git`.
 - Commit inicial observado: `fd364d81378e0582718a8b1721b142ff1b9ff353` (`Initial commit: Datacode Academy`). Incluye a Junie como coautor.
 - No hacer commits ni `push` sin instrucción explícita del usuario. Antes de cualquier operación Git, inspecciona el estado actual y preserva cambios existentes.
-- En esta sesión el usuario solicitó explícitamente commit y push. El commit de implementación `afaeedb28339a97d031128b550b0b89ed704cbe5` (`feat(courses): add individual topic pages and navigation`) se publicó correctamente; la punta remota se verificó con ese hash. Esta entrada y `.agent/memory/2026-12-29_14-19.md` registran también el cierre documental posterior; consulta `git log` para la punta más reciente.
+- El historial conocido hasta el 30 de diciembre de 2026, incluido el hash inicial reemplazado por `amend`, los tres `push` y el `pull` de `60c3f49`, está documentado en `.agents/memory/GitLog/log-2026-12-30/log.json`; su `README.md` explica el esquema y los límites de evidencia. En la verificación actual, `origin/master` apunta a `50e16907d6a84158831a908cea2d722a37d0813f`.
+
+### Registro diario de commits y pushes
+
+- Al cierre de cada sesión, después de actualizar `AGENT.md` y crear el registro de trabajo en `.agents/memory/YYYY-MM-DD_HH-mm.md`, crea o actualiza `.agents/memory/GitLog/log-YYYY-MM-DD/log.json` y su `README.md` contextual.
+- Registra los commits de la sesión con hash completo, fecha/autor, asunto, motivo y estado; indica cuál es el último commit conocido de la sesión. Registra cada `push` como evento separado, con fecha verificable, remoto, rama, hash publicado y motivo. Anota también `pull`/fast-forward cuando ayude a explicar cómo llegó un commit al checkout.
+- Si la sesión no creó commits o no hizo `push`, déjalo explícito y conserva como último commit el HEAD comprobado; no inventes hashes, motivos ni horas. Distingue los commits reescritos del historial vigente y marca los datos no verificables.
+- No hagas un commit ni un `push` solo para completar el registro: siguen requiriendo instrucción explícita del usuario. Conserva los logs anteriores y no alteres el estado de trabajo preexistente.
 
 ## 11. Referencias y recursos del proyecto
 
 - Temarios fuente: `public/structure-course-reference/`.
-- Registro cronológico de trabajo: `.agent/memory/`, con archivos Markdown nombrados `YYYY-MM-DD_HH-mm.md`; revisar el registro más reciente junto con esta guía.
+- Registro cronológico de trabajo: `.agents/memory/`, con archivos Markdown nombrados `YYYY-MM-DD_HH-mm.md`; revisar el registro más reciente junto con esta guía.
+- Historial diario de Git: `.agents/memory/GitLog/log-YYYY-MM-DD/`, con un `log.json` y un `README.md` explicativo por día.
 - Skill de navegador guardado en el repositorio: `.agents/skills/ego-browser/SKILL.md` y sus referencias. Úsalo solo cuando sea apropiado para la inspección; no forma parte del bundle de Astro.
 - El diseño debe seguir siendo original aunque se consulte LuisLlamas.es para jerarquía editorial o neubrutalism.com para inspiración visual.
 - Mantén `AGENT.md` actualizado cuando agregues cursos, cambies el esquema, reemplaces el favicon/iconos o ejecutes validaciones que cambien el estado conocido.

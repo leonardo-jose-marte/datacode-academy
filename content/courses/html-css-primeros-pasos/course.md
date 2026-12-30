@@ -12,8 +12,10 @@ icon: web
 technologyIcons:
   - name: HTML
     file: html
+    extension: png
   - name: CSS
     file: css
+    extension: png
 ---
 
 Una introducción práctica a los bloques con los que se construye la web. La ruta recorre la estructura semántica de HTML y las herramientas básicas de CSS para organizar y presentar contenido.

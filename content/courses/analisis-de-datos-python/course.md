@@ -7,13 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial
 duration: "≈26.5 semanas · prefacio y 11 capítulos"
-order: 3
+order: 6
 accent: green
 icon: data
 technologyIcons:
   - name: Análisis de datos con Python
     file: python-data-analysis
-    extension: svg
+    extension: png
 modules:
   - slug: 00-prefacio
     order: 1

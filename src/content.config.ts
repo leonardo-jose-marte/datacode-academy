@@ -18,7 +18,7 @@ const courses = defineCollection({
     technologyIcons: z.array(z.object({
       name: z.string(),
       file: z.enum(['css', 'data-analysis-bi', 'data-architecture', 'databricks', 'excel', 'fabric', 'html', 'js', 'pbi', 'programing', 'python', 'python-data-analysis', 'sql', 'sql-da']),
-      extension: z.enum(['jpeg', 'svg']).default('jpeg'),
+      extension: z.literal('png'),
     })).min(1),
     parts: z.array(z.object({
       title: z.string(),

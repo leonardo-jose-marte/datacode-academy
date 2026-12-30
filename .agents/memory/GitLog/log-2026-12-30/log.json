@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "logDate": "2026-12-30",
+  "recordedAtLocal": "2026-12-30 12:18",
+  "repository": {
+    "name": "datacode-academy",
+    "branch": "master",
+    "remote": {
+      "name": "origin",
+      "url": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headAtCapture": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "verifiedAt": "2026-12-30",
+      "verification": "git ls-remote --heads origin devolvió este hash para refs/heads/master."
+    }
+  },
+  "sessionAtCapture": {
+    "date": "2026-12-30",
+    "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+    "commitCreatedThisSession": false,
+    "pushPerformedThisSession": false,
+    "note": "Esta sesión crea documentación de seguimiento; no se solicitó ni se hizo commit o push. Había cambios locales preexistentes y se conservaron sin modificarlos."
+  },
+  "sessionHistory": [
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 13:56",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se añadió el switch accesible para alternar entre modo claro y oscuro, con preferencia del sistema, persistencia local y paleta adaptada.",
+      "verification": {
+        "themeToggleTests": "3/3 aprobadas",
+        "fullTestSuite": "15 aprobadas y 1 falla de cobertura por temario_learning_java.md y temario_learning_typescript.md presentes localmente y aún sin integrar",
+        "build": "Exitosa; 3.072 páginas estáticas generadas",
+        "contrast": "Pares principales de texto/fondo medidos entre 5.17:1 y 16.94:1 en tema claro y entre 7.16:1 y 15.60:1 en tema oscuro",
+        "diffCheck": "Correcto en los archivos funcionales revisados"
+      },
+      "note": "No se creó commit ni se hizo push. Se conservaron los cambios locales preexistentes; la falla de cobertura no pertenece al cambio de tema."
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 14:22",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se creó la categoría Ingeniería de datos y cloud y se trasladaron allí Arquitecturas de Datos, Databricks y Microsoft Fabric.",
+      "verification": {
+        "targetedTests": "2/2 aprobadas: orden del catálogo y asignación de categorías",
+        "fullTestSuite": "16 aprobadas y 1 falla conocida porque los temarios locales Java y TypeScript todavía no tienen fichas integradas",
+        "build": "Exitosa; 3.072 páginas estáticas generadas",
+        "staticCatalog": "La sección ingeniería-datos-cloud contiene los tres cursos solicitados"
+      },
+      "note": "No se creó commit ni se hizo push. Se preservaron los cambios locales preexistentes ajenos a esta reorganización; HEAD local se comprobó en 50e1690 y no se volvió a verificar el remoto."
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 14:53",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se ordenaron los cursos de la categoría Datos: Data Analysis y BI, Bases de datos y SQL, Excel, SQL para análisis de datos y Power BI; Análisis de datos con Python queda después.",
+      "verification": {
+        "targetedTests": "3/3 aprobadas en test/course-order.test.js; la prueba nueva lee los metadatos reales de los cursos",
+        "fullTestSuite": "No se volvió a ejecutar en esta sesión; la última ejecución previa tuvo 16 aprobadas y 1 falla conocida por los temarios Java y TypeScript aún no integrados",
+        "build": "Exitosa; 3.072 páginas estáticas generadas",
+        "staticCatalog": "El HTML generado confirma el orden editorial solicitado",
+        "diffCheck": "Correcto en la prueba y las seis fichas de curso revisadas"
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local comprobado en 50e16907d6a84158831a908cea2d722a37d0813f; se conservaron las demás modificaciones, eliminaciones y archivos sin seguimiento preexistentes."
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 15:46",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se migraron las 14 asignaciones de iconos de curso a PNG y se eliminaron los 53 archivos JPEG de la carpeta de iconos.",
+      "verification": {
+        "targetedTests": "1/1 aprobada en la prueba de iconos de test/course-reference-coverage.test.js",
+        "fullTestSuite": "No ejecutada; la última ejecución conocida tuvo 16 aprobadas y 1 falla por referencias Java y TypeScript aún no integradas",
+        "build": "Exitosa; 3.072 páginas estáticas generadas",
+        "pngAssets": "14/14 firmas PNG válidas y recursos presentes en dist",
+        "jpegCleanup": "La enumeración física no encontró archivos JPG/JPEG en public/icon-cards/neobrutalist; la búsqueda inicial confirmó que todos estaban en esa carpeta",
+        "diffCheck": "Código 0; solo avisos de conversión LF/CRLF en dos archivos ajenos al cambio"
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local comprobado en 50e16907d6a84158831a908cea2d722a37d0813f; se conservaron los demás cambios locales preexistentes."
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 16:34",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se dejó registrada la revisión visual pendiente de la Fase 1 de auditoría y el orden de las fases posteriores.",
+      "verification": {
+        "scope": "Cambio documental en AGENT.md; no hubo modificaciones funcionales",
+        "visualReview": "Pendiente hasta que el usuario vuelva a casa: escritorio, móvil, temas claro/oscuro y zoom al 200 %",
+        "nextPhases": "Comprensión, Facilidad de uso y Feedback quedan pendientes y se harán en orden",
+        "tests": "No ejecutadas; no aplican a este cambio documental"
+      },
+      "note": "No se creó commit ni se hizo push. El último HEAD conocido es 50e16907d6a84158831a908cea2d722a37d0813f, comprobado en la sesión previa; se conservaron los cambios locales existentes."
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAtLocal": "2026-12-30 16:36",
+      "lastKnownCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se consolidó la documentación de las tareas del día y la auditoría estática de Diseño visual; se prepara el commit y push solicitados.",
+      "verification": {
+        "targetedTests": "Tema 3/3, categorías 2/2, orden de cursos 3/3 e iconos 1/1, según los registros de cada tarea",
+        "build": "Las compilaciones de las sesiones correspondientes generaron 3.072 páginas",
+        "fullTestSuite": "Última ejecución conocida: 16 aprobadas y 1 falla por referencias Java y TypeScript locales aún no integradas; no se repitió en este cierre",
+        "visualAudit": "Revisión estática solamente; revisión renderizada pendiente por bloqueo de ego-browser",
+        "diffCheck": "Código 0; avisos de conversión LF/CRLF en SiteNav.astro y SiteLayout.astro"
+      },
+      "note": "Antes del cierre, master y origin/master coincidían en 50e16907d6a84158831a908cea2d722a37d0813f. El commit y el push explícitos se verificarán y registrarán en esta entrada después de publicarlos."
+    }
+  ],
+  "commits": [
+    {
+      "hash": "fd364d81378e0582718a8b1721b142ff1b9ff353",
+      "shortHash": "fd364d8",
+      "committedAt": "2026-12-28T16:20:41-04:00",
+      "author": "Leonardo-José-Marte",
+      "subject": "Initial commit: Datacode Academy",
+      "coAuthors": ["Junie <junie@jetbrains.com>"],
+      "status": "En la historia vigente de master; commit inicial enmendado desde d47b281.",
+      "reason": "Establecer el proyecto y su aplicación inicial en Git como base de trabajo local.",
+      "publishedByPush": "6f0562ee56e29c8c6b1af3e639fe30fbe1d59940"
+    },
+    {
+      "hash": "6f0562ee56e29c8c6b1af3e639fe30fbe1d59940",
+      "shortHash": "6f0562e",
+      "committedAt": "2026-12-28T16:30:15-04:00",
+      "author": "Leonardo-José-Marte",
+      "subject": "docs: add project handoff guide",
+      "coAuthors": ["Junie <junie@jetbrains.com>"],
+      "status": "En la historia vigente de master y publicado a origin/master.",
+      "reason": "Añadir AGENT.md como guía de transferencia con el contexto, arquitectura, estado y pendientes del proyecto.",
+      "publishedByPush": "6f0562ee56e29c8c6b1af3e639fe30fbe1d59940"
+    },
+    {
+      "hash": "60c3f49d9dda520302bb038c25ba513da759a065",
+      "shortHash": "60c3f49",
+      "committedAt": "2026-12-29T00:24:46-04:00",
+      "author": "leonardo-jose-marte",
+      "subject": "feat(courses): add complete referenced curricula",
+      "coAuthors": ["Junie <junie@jetbrains.com>"],
+      "status": "En la historia vigente de master; llegó a este checkout por pull --ff-only desde origin/master.",
+      "reason": "Completar los temarios referenciados de los cursos y reflejar sus currículos en el catálogo, según el cambio recibido desde el trabajo realizado en casa.",
+      "pushFromThisCheckoutRecorded": false
+    },
+    {
+      "hash": "afaeedb28339a97d031128b550b0b89ed704cbe5",
+      "shortHash": "afaeedb",
+      "committedAt": "2026-12-29T14:31:04-04:00",
+      "author": "Leonardo-José-Marte",
+      "subject": "feat(courses): add individual topic pages and navigation",
+      "coAuthors": ["Junie <junie@jetbrains.com>"],
+      "status": "En la historia vigente de master y publicado a origin/master.",
+      "reason": "Dar a cada tema y subtema una página estática propia, conservar el temario jerárquico en el panel izquierdo y mostrar en el panel principal solo el contenido de la selección actual.",
+      "publishedByPush": "afaeedb28339a97d031128b550b0b89ed704cbe5"
+    },
+    {
+      "hash": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "shortHash": "50e1690",
+      "committedAt": "2026-12-29T14:33:33-04:00",
+      "author": "Leonardo-José-Marte",
+      "subject": "docs: record session memory and published state",
+      "coAuthors": ["Junie <junie@jetbrains.com>"],
+      "status": "HEAD local y origin/master verificado el 2026-12-30.",
+      "reason": "Actualizar la memoria de trabajo y AGENT.md para documentar la navegación editorial, la validación y la publicación de la sesión.",
+      "publishedByPush": "50e16907d6a84158831a908cea2d722a37d0813f"
+    }
+  ],
+  "rewrittenCommits": [
+    {
+      "hash": "d47b2811b415d6e545be7f60a41e894634b66e1b",
+      "shortHash": "d47b281",
+      "committedAt": "2026-12-28T16:19:16-04:00",
+      "author": "Leonardo-José-Marte",
+      "subject": "Initial commit: Datacode Academy",
+      "status": "Commit inicial registrado en el reflog y luego reemplazado por fd364d8 mediante amend; no pertenece a la historia vigente de master.",
+      "reason": "Versión anterior del commit inicial del repositorio; se conserva aquí para dejar constancia de la reescritura observada."
+    }
+  ],
+  "pushes": [
+    {
+      "pushedAt": "2026-12-28T16:30:15-04:00",
+      "remote": "origin",
+      "remoteUrl": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headCommit": "6f0562ee56e29c8c6b1af3e639fe30fbe1d59940",
+      "commitsPublished": [
+        "fd364d81378e0582718a8b1721b142ff1b9ff353",
+        "6f0562ee56e29c8c6b1af3e639fe30fbe1d59940"
+      ],
+      "reason": "Publicar en GitHub la guía AGENT.md y el historial local acumulado, incluido el commit inicial.",
+      "evidence": "Entrada update by push en el reflog local; el historial de la sesión confirma push a origin/master."
+    },
+    {
+      "pushedAt": "2026-12-29T14:31:04-04:00",
+      "remote": "origin",
+      "remoteUrl": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headCommit": "afaeedb28339a97d031128b550b0b89ed704cbe5",
+      "commitsPublished": [
+        "afaeedb28339a97d031128b550b0b89ed704cbe5"
+      ],
+      "reason": "Publicar la implementación de páginas individuales para temas/subtemas y su navegación lateral.",
+      "evidence": "Entrada update by push en el reflog local; la punta anterior 60c3f49 ya se había recibido por fast-forward desde origin."
+    },
+    {
+      "pushedAt": "2026-12-29T14:33:33-04:00",
+      "remote": "origin",
+      "remoteUrl": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headCommit": "50e16907d6a84158831a908cea2d722a37d0813f",
+      "commitsPublished": [
+        "50e16907d6a84158831a908cea2d722a37d0813f"
+      ],
+      "reason": "Publicar el cierre documental con la memoria de sesión y el estado final actualizado en AGENT.md.",
+      "evidence": "Entrada update by push en el reflog local; git ls-remote confirmó origin/master en este hash al 2026-12-30."
+    }
+  ],
+  "pulls": [
+    {
+      "pulledAt": "2026-12-29T00:24:46-04:00",
+      "remote": "origin",
+      "branch": "master",
+      "resultingHead": "60c3f49d9dda520302bb038c25ba513da759a065",
+      "operation": "git pull --ff-only origin master",
+      "reason": "Traer los cambios de currículos realizados desde casa; fue una actualización fast-forward y no un push originado desde este checkout.",
+      "evidence": "Reflog local y registro de la sesión de sincronización."
+    }
+  ],
+  "evidenceAndLimits": [
+    "Las fechas de commit se tomaron de los metadatos Git y las horas de push/pull de las entradas disponibles en el reflog local; no se infieren fechas no registradas.",
+    "El reflog local muestra tres eventos update by push y un pull fast-forward en el historial disponible.",
+    "No se registra un evento de push desde este checkout para 60c3f49; el reflog muestra que se recibió por pull. No se afirma quién hizo el push remoto original.",
+    "El estado de trabajo ya contenía cambios locales pendientes al iniciar esta tarea. No se atribuyen al commit más reciente ni se modificaron como parte de este registro."
+  ]
+}

@@ -3,8 +3,8 @@ slug: arquitecturas-de-datos
 referenceFile: temario_arquitecturas_de_datos.md
 title: "Arquitecturas de Datos: Data Warehouse Moderno, Data Fabric, Data Lakehouse y Data Mesh"
 description: "Un recorrido avanzado por los fundamentos, conceptos comunes, arquitecturas modernas y decisiones sobre personas, procesos y tecnología."
-category: Datos
-categorySlug: datos
+category: Ingeniería de datos y cloud
+categorySlug: ingenieria-datos-cloud
 level: Avanzado
 duration: "≈12 semanas · 5–8 h/semana"
 order: 5
@@ -13,7 +13,7 @@ icon: data
 technologyIcons:
   - name: Arquitectura de datos
     file: data-architecture
-    extension: svg
+    extension: png
 parts:
   - title: "Parte I · Fundamentos"
     duration: 2 semanas

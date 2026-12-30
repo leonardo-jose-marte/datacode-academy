@@ -75,14 +75,33 @@ test('cada temario de referencia tiene una ficha y todos sus módulos', () => {
   }
 });
 
+test('Arquitecturas de Datos, Databricks y Fabric pertenecen a Ingeniería de datos y cloud', () => {
+  const courseSlugs = [
+    'arquitecturas-de-datos',
+    'databricks-data-intelligence-platform',
+    'fundamentos-microsoft-fabric',
+  ];
+
+  for (const slug of courseSlugs) {
+    const course = readFileSync(join(coursesDirectory, slug, 'course.md'), 'utf8');
+
+    assert.match(course, /^category: Ingeniería de datos y cloud$/m, `${slug} debe mostrar la categoría nueva`);
+    assert.match(course, /^categorySlug: ingenieria-datos-cloud$/m, `${slug} debe usar el identificador de la categoría nueva`);
+  }
+});
+
 test('todos los iconos asignados a cursos tienen su recurso correspondiente', () => {
   const assignments = new Map();
 
   for (const entry of readdirSync(coursesDirectory, { withFileTypes: true }).filter((item) => item.isDirectory())) {
     const course = readFileSync(join(coursesDirectory, entry.name, 'course.md'), 'utf8');
-    const iconFiles = [...course.matchAll(/^  - name: .+\r?\n    file: ([a-z0-9-]+)(?:\r?\n    extension: (jpeg|svg))?/gm)]
-      .map(([, file, extension]) => `${file}.${extension ?? 'jpeg'}`);
+    const iconAssignments = [...course.matchAll(/^  - name: .+\r?\n    file: ([a-z0-9-]+)\r?\n    extension: ([a-z]+)$/gm)];
+    const iconFiles = iconAssignments.map(([, file, extension]) => {
+      assert.equal(extension, 'png', `El icono de ${entry.name} debe usar PNG`);
+      return `${file}.${extension}`;
+    });
 
+    assert.equal(iconFiles.length, [...course.matchAll(/^  - name:/gm)].length, `El curso ${entry.name} debe declarar PNG para cada icono`);
     assert.ok(iconFiles.length > 0, `El curso ${entry.name} no declara iconos`);
     for (const iconFile of iconFiles) {
       assert.ok(existsSync(join(iconDirectory, iconFile)), `Falta el icono ${iconFile} en ${entry.name}`);
@@ -90,4 +109,10 @@ test('todos los iconos asignados a cursos tienen su recurso correspondiente', ()
       assignments.set(iconFile, entry.name);
     }
   }
+
+  assert.deepEqual(
+    readdirSync(iconDirectory).filter((file) => /\.(?:jpe?g)$/i.test(file)),
+    [],
+    'La carpeta de iconos no debe conservar archivos JPG o JPEG',
+  );
 });

@@ -7,12 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial a avanzado
 duration: "≈31 semanas · 18 capítulos"
-order: 9
+order: 3
 accent: green
 icon: data
 technologyIcons:
   - name: Microsoft Excel
     file: excel
+    extension: png
 modules:
   - slug: 01-fundamentos-y-productividad
     order: 1

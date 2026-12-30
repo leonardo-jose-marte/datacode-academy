@@ -13,6 +13,7 @@ icon: web
 technologyIcons:
   - name: JavaScript
     file: js
+    extension: png
 modules:
   - slug: 00-material-preliminar
     order: 1

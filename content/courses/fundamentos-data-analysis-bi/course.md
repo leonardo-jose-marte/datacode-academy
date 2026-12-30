@@ -7,13 +7,13 @@ category: Datos
 categorySlug: datos
 level: Inicial a avanzado
 duration: "~60 semanas · ~62 con Deep Learning opcional"
-order: 4
+order: 1
 accent: green
 icon: data
 technologyIcons:
   - name: Analítica de datos y BI
     file: data-analysis-bi
-    extension: svg
+    extension: png
 modules:
   - slug: 01-introduccion-analitica-bi
     order: 1

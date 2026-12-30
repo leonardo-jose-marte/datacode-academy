@@ -3,8 +3,8 @@ slug: fundamentos-microsoft-fabric
 referenceFile: temario_fundamentos_microsoft_fabric.md
 title: "Fundamentos de Microsoft Fabric"
 description: "Una ruta de fundamentos a producción para analítica de extremo a extremo con OneLake, ingeniería de datos, Power BI y gobierno en Fabric."
-category: Datos
-categorySlug: datos
+category: Ingeniería de datos y cloud
+categorySlug: ingenieria-datos-cloud
 level: Intermedio a avanzado
 duration: "≈18 semanas · 5–8 h/semana"
 order: 7
@@ -13,6 +13,7 @@ icon: data
 technologyIcons:
   - name: Microsoft Fabric
     file: fabric
+    extension: png
 parts:
   - title: "Parte I · La base de Fabric"
     duration: 2 semanas

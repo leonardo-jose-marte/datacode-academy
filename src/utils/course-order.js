@@ -1,4 +1,4 @@
-const categoryOrder = ['programacion', 'desarrollo-web', 'datos'];
+const categoryOrder = ['programacion', 'desarrollo-web', 'datos', 'ingenieria-datos-cloud'];
 
 export function compareCourses(first, second) {
   const firstCategory = categoryOrder.indexOf(first.data.categorySlug);

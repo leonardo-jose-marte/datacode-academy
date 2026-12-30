@@ -9,7 +9,7 @@ const groupedCourses = [...new Map(courses.map((course) => [course.data.category
   .map(([slug, name]) => ({ slug, name, courses: courses.filter((course) => course.data.categorySlug === slug) }));
 ---
 
-<SiteLayout title="Cursos — Cuaderno" description="Explora cursos y guías abiertas de programación, desarrollo web y análisis de datos.">
+<SiteLayout title="Cursos — Cuaderno" description="Explora cursos y guías abiertas de programación, desarrollo web, análisis de datos e ingeniería de datos y cloud.">
   <section class="catalog-hero">
     <div class="container catalog-hero__inner">
       <p class="eyebrow"><a href="/">INICIO</a><span aria-hidden="true"> / </span> CURSOS</p>

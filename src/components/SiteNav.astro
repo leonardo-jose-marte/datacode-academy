@@ -1,3 +1,9 @@
+<script>
+  import { initializeThemeToggle } from '../scripts/theme-toggle.js';
+
+  initializeThemeToggle();
+</script>
+
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="Cuaderno, inicio">
@@ -7,6 +13,10 @@
     <nav class="site-nav" aria-label="Navegación principal">
       <a href="/cursos/">Cursos</a>
       <a href="/cursos/#temas">Temas</a>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Modo oscuro" aria-checked="false" data-theme-toggle>
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" /></svg>
+        <span class="theme-toggle__label">Oscuro</span>
+      </button>
       <a class="site-nav__cta" href="/cursos/">Explorar cursos <span aria-hidden="true">↗</span></a>
     </nav>
   </div>

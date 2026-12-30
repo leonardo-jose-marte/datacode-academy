@@ -13,6 +13,7 @@ icon: code
 technologyIcons:
   - name: Python
     file: python
+    extension: png
 modules:
   - slug: 01-empezando-con-python
     order: 1
