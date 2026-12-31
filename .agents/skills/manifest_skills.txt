@@ -1,0 +1,56 @@
+DISEÑO VISUAL
+
+PROBLEMA: PROHIBIDO QUE LOS MODELOS DE AI DESTAQUEN TODO POR IGUAL. 
+
+SKILLS PARA RESOLVERLO:
+
+REFACTORING UI
+Para la creación de jerarquía visual, respetando e implementando principios de diseño como tamaño contraste y espacio, para centrar el foco de los usuarios en lo importante
+
+WEB-TYPOGRAPHY
+Para mejorar la legibilidad ajustando el interlineado y longitud de cada línea
+
+---------------------
+COMPRENSIÓN
+
+PROBLEMA: PROHIBIDO DAR POR HECHO QUE LOS USUARIOS ENTENDERAN MI WEB NA DAMAS ENTRAR.
+
+SKILLS PARA RESOLVERLO:
+
+UX-HEURISTICS
+Para verificar si los usuarios realmente se orientan y encuentran lo que buscan.
+
+DESING-EVERYDAY-THINGS
+Para que puedas anticiparte a que hace cada elemento interactivo para que los usuarios no se pierdan y abandonen el sitio.
+
+---------------------
+FACILIDAD DE USO
+
+PROBLEMA: PROHIBIDO AÑADIR PASO Y REALIZAR TOMA DE DECISIONES O ACCIONES INNECESARIOS.
+
+SKILLS PARA RESOLVERLO:
+
+UX-DESING-PRINCIPLES
+Para reducir el esfuerzo mental que los usuarios necesitan para utilizar mi sitio web y entenderlo.
+
+accessibility-compliance-accessibility-audit
+PARA INTEGRAR MECANICA O ELEMENTOS DE ACCESIBILIDAD PARA PERSONAS CON DALTONISMO O CUALQUIER POSIBLE DISCAPACIDAD  CON EL OBJETIVO DE HACER MAS FACIL DE QUE PUEDAN CONSUMIR MI SITIO.
+
+---------------------
+FEEDBACK
+
+PROBLEMA: PROHIBIDO QUE CUALQUIER MODELO DE AI SE OLVIDE DE COMUNICAR AL USUARIO LO QUE OCURRE AL CLICKAR UN BOTON O EQUIVOCARSE EN UN FORMULARIO.
+
+MICROINTERACTIONS: PARA DEFINIR COMO COMUNICAR SI UNA ACCIÓN SIGUE EN CURSO, HA TERMINADO O HA FALLADO.
+
+---------------------
+VALIDACIÓN
+
+PROBLEMA: TODOS LOS MODELOS DE AI TIENEN PROHIBIDO LLAMAR MEJORA A UN CAMBIO INNECESARIO Y OLVIDAR MEJORAR LO QUE REALMENTE FALLA.
+
+SKILLS PARA RESOLVERLO:
+
+LEARN-UX
+Para simplificar formularios y evitar errores.
+
+
