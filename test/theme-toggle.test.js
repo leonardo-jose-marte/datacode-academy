@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { initializeThemeToggle } from '../src/scripts/theme-toggle.js';
 
-function createThemeHarness({ savedTheme = null, prefersDark = false, storageFails = false } = {}) {
+function createThemeHarness({ savedTheme = null, prefersDark = false, storageFails = false, includeButton = true } = {}) {
   const root = { dataset: {}, style: {} };
   const attributes = new Map();
   const handlers = {};
@@ -31,11 +31,12 @@ function createThemeHarness({ savedTheme = null, prefersDark = false, storageFai
     },
   };
 
-  initializeThemeToggle({ root, button, storage, mediaQuery });
+  const toggleButton = includeButton ? button : null;
+  initializeThemeToggle({ root, button: toggleButton, storage, mediaQuery });
 
   return {
     attributes,
-    button,
+    button: toggleButton,
     handlers,
     mediaQuery,
     root,
@@ -80,4 +81,14 @@ test('el control sigue funcionando cuando el almacenamiento no está disponible'
   assert.doesNotThrow(() => harness.handlers.click());
   assert.equal(harness.root.dataset.theme, 'light');
   assert.equal(harness.attributes.get('aria-checked'), 'false');
+});
+
+test('sigue la preferencia del sistema aunque no haya control manual', () => {
+  const harness = createThemeHarness({ prefersDark: true, includeButton: false });
+
+  assert.equal(harness.root.dataset.theme, 'dark');
+  assert.equal(harness.button, null);
+
+  harness.handlers['media:change']({ matches: false });
+  assert.equal(harness.root.dataset.theme, 'light');
 });

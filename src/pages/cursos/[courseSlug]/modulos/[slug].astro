@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import CourseContentsNav from '../../../../components/CourseContentsNav.astro';
+import CourseReaderIcon from '../../../../components/CourseReaderIcon.astro';
+import PageContentsNav from '../../../../components/PageContentsNav.astro';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import { getCourseModulePaths } from '../../../../utils/course-modules.js';
 import { getCourseTopicDataBySlug } from '../../../../utils/course-topics.js';
@@ -39,10 +41,16 @@ const { title, category, technologyIcons } = course.data;
 const modulePart = course.data.parts?.find(({ title: partTitle }) => partTitle === module.part);
 const practice = module.practice ?? modulePart?.practice;
 const firstTopic = module.outline[0];
+const hasPracticeSection = Boolean(practice || module.deliverable || modulePart?.duration);
+const pageContents = [
+  { id: 'top', label: module.title },
+  { id: 'module-start-heading', label: 'Empieza por un subtema' },
+  ...(hasPracticeSection ? [{ id: 'module-practice-heading', label: modulePart?.practice ? 'Propuesta de estudio' : 'Llévalo a la práctica' }] : []),
+];
 ---
 
-<SiteLayout title={`${module.title} — ${title} — Cuaderno`} description={module.summary}>
-  <div class="course-reading-layout container">
+<SiteLayout title={`${module.title} — ${title} — DataCode Academy`} description={module.summary}>
+  <div class={`course-reading-layout container course-reading-layout--dual-panel course-reading-layout--technology-${technologyIcons[0].file}`}>
     <CourseContentsNav course={course} modules={modules} lessons={courseLessons} currentType="module" currentModuleSlug={module.slug} />
     <div class="course-reader-content">
       <header class={`lesson-hero course-reading-header module-reader-header module-hero--${moduleIndex % 4}`}>
@@ -50,15 +58,12 @@ const firstTopic = module.outline[0];
           <nav class="course-breadcrumb" aria-label="Ruta de navegación">
             <ol><li><a href="/">Inicio</a></li><li><a href="/cursos/">Cursos</a></li><li><a href={`/cursos/${course.data.slug}/`}>{title}</a></li><li aria-current="page">Módulo {moduleNumber}</li></ol>
           </nav>
-          <div class="lesson-hero__content">
-            <p class="eyebrow">MÓDULO {moduleNumber} · {category.toUpperCase()}</p>
+          <div class="course-reader-heading">
+            <CourseReaderIcon technologies={[technologyIcons[0]]} />
+            <p class="eyebrow">{category.toUpperCase()}</p>
             <span class="course-pill">{module.part}{module.duration && <><span aria-hidden="true">·</span>{module.duration}</>}{module.optional ? ' · Opcional' : ''}</span>
-            <h1>{module.title}<span class="heading-period">.</span></h1>
+            <h1 id="top">{module.title}<span class="heading-period">.</span></h1>
             <p class="lesson-hero__summary">{module.summary}</p>
-            <span class="lesson-hero__duration">Módulo {moduleNumber} de {modules.length}</span>
-          </div>
-          <div class="topic-reader-icon">
-            <img src={`/icon-cards/neobrutalist/${technologyIcons[0].file}.${technologyIcons[0].extension}`} alt={`Icono de ${technologyIcons[0].name}`} width="104" height="104" decoding="async" />
           </div>
         </div>
       </header>
@@ -71,7 +76,7 @@ const firstTopic = module.outline[0];
           {firstTopic && <a class="button button--primary" href={firstTopic.href}>Abrir {firstTopic.number ? `tema ${firstTopic.number}` : 'el primer tema'} <span aria-hidden="true">↗</span></a>}
         </section>
 
-        {(practice || module.deliverable || modulePart?.duration) && (
+        {hasPracticeSection && (
           <section class="module-practice" aria-labelledby="module-practice-heading">
             <p class="eyebrow">{modulePart?.practice ? 'RITMO Y PRÁCTICA DE LA PARTE' : 'PRÁCTICA SUGERIDA'}</p>
             <h2 id="module-practice-heading">{modulePart?.practice ? 'Propuesta de estudio' : 'Llévalo a la práctica'}<span class="heading-period">.</span></h2>
@@ -95,5 +100,6 @@ const firstTopic = module.outline[0];
         </nav>
       </div>
     </div>
+    <PageContentsNav items={pageContents} />
   </div>
 </SiteLayout>

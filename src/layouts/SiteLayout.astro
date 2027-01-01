@@ -3,7 +3,7 @@ import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 
-const { title = 'Cuaderno — aprende a tu ritmo', description = 'Lecciones abiertas para acompañar tus cursos y clases de programación.' } = Astro.props;
+const { title = 'DataCode Academy — aprende a tu ritmo', description = 'Lecciones abiertas para acompañar tus cursos y clases de programación.' } = Astro.props;
 ---
 
 <!doctype html>
@@ -11,29 +11,61 @@ const { title = 'Cuaderno — aprende a tu ritmo', description = 'Lecciones abie
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       (() => {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let savedTheme;
 
         try {
-          const savedTheme = window.localStorage.getItem('cuaderno-theme');
-          document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
-            ? savedTheme
-            : prefersDark ? 'dark' : 'light';
+          savedTheme = window.localStorage.getItem('cuaderno-theme');
         } catch {
-          document.documentElement.dataset.theme = prefersDark ? 'dark' : 'light';
+          savedTheme = null;
         }
+
+        const hasSavedTheme = savedTheme === 'dark' || savedTheme === 'light';
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          themeColor?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
+        };
+
+        applyTheme(hasSavedTheme ? savedTheme : systemPreference.matches ? 'dark' : 'light');
       })();
     </script>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fff8e8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
     <title>{title}</title>
+    <script>
+      import { initializeThemeToggle } from '../scripts/theme-toggle.js';
+
+      initializeThemeToggle();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
     <SiteNav />
     <main id="contenido" tabindex="-1">
+      <div class="layout-ornaments" aria-hidden="true">
+        <svg class="layout-ornaments__glyph layout-ornaments__glyph--code" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path class="layout-ornaments__line" d="M22 30 7 50l15 20M78 30l15 20-15 20M59 22 42 78M18 84h21l9-9h16" />
+          <circle class="layout-ornaments__node" cx="18" cy="84" r="4" />
+          <circle class="layout-ornaments__node" cx="64" cy="75" r="4" />
+        </svg>
+        <svg class="layout-ornaments__glyph layout-ornaments__glyph--data" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path class="layout-ornaments__line" d="M50 12v13m-22 8H14v42h72V33H72M50 75v13" />
+          <ellipse cx="50" cy="33" rx="22" ry="8" />
+          <path d="M28 33v27c0 5 10 9 22 9s22-4 22-9V33M28 46c0 5 10 9 22 9s22-4 22-9" />
+          <circle class="layout-ornaments__node" cx="14" cy="54" r="4" />
+          <circle class="layout-ornaments__node" cx="86" cy="54" r="4" />
+        </svg>
+        <svg class="layout-ornaments__glyph layout-ornaments__glyph--learning" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path class="layout-ornaments__line" d="M50 34v50M50 42c-11-10-25-10-37-6v39c13-4 26-4 37 6m0-39c11-10 25-10 37-6v39c-13-4-26-4-37 6" />
+          <path d="M22 48c7-2 14-1 20 2m-20 8c7-2 14-1 20 2m16-10c6-3 13-4 20-2m-20 10c6-3 13-4 20-2" />
+          <circle class="layout-ornaments__node" cx="50" cy="20" r="5" />
+        </svg>
+      </div>
       <slot />
     </main>
     <SiteFooter />

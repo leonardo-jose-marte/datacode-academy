@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "logDate": "2027-01-01",
+  "recordedAtLocal": "2027-01-01 03:02",
+  "repository": {
+    "name": "datacode-academy",
+    "branch": "master",
+    "localHeadAtCapture": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "remote": {
+      "name": "origin",
+      "url": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headAtCapture": null,
+      "verifiedAt": null,
+      "verification": "No se consultó el estado remoto en esta sesión."
+    }
+  },
+  "sessionAtCapture": {
+    "date": "2027-01-01",
+    "recordedAtLocal": "2027-01-01 03:02",
+    "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "commitCreatedThisSession": false,
+    "pushPerformedThisSession": false,
+    "note": "HEAD local y rama master comprobados; no se verificó origin. Se documentó que el usuario no aprobó la presentación visual de Playground y aplazó el rediseño para el 2 de enero; esta continuación solo actualizó documentos, sin commit ni push."
+  },
+  "sessionHistory": [
+    {
+      "date": "2027-01-01",
+      "recordedAtLocal": "2027-01-01 00:10",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se integraron tres motivos SVG decorativos en el layout, con movimiento CSS discreto y soporte de movimiento reducido.",
+      "verification": {
+        "focusedTests": "test/site-layout-animation.test.js pasó 2/2.",
+        "tests": "npm test pasó 30/31; course-reference-coverage falló por seis referencias de temario sin ficha integrada, discrepancia ya conocida.",
+        "build": "npm run build terminó correctamente y generó 3.075 páginas.",
+        "htmlReview": "El HTML generado de / contiene, en orden, los motivos de código, datos y aprendizaje.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se hizo revisión visual renderizada."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local y rama master: 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin."
+    },
+    {
+      "date": "2027-01-01",
+      "recordedAtLocal": "2027-01-01 00:41",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se añadió Home al inicio de la navegación, se retiró el CTA redundante del menú conservando el CTA del hero y el selector de tema, y se hicieron opacas las superficies del hero y del lector curricular.",
+      "verification": {
+        "focusedTests": "test/site-sections.test.js pasó 8/8.",
+        "tests": "npm test pasó 31/32; course-reference-coverage falló por seis referencias de temario adicionales sin ficha integrada.",
+        "build": "npm run build terminó correctamente y generó 3.075 páginas.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se hizo revisión visual renderizada."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local y rama master: 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin y se conservaron los cambios locales preexistentes."
+    },
+    {
+      "date": "2027-01-01",
+      "recordedAtLocal": "2027-01-01 03:02",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se documentó que el usuario no aprobó la presentación visual de Playground y aplazó su rediseño para el día siguiente; no se cambió la interfaz.",
+      "verification": {
+        "focusedTests": "No ejecutadas; actualización documental solamente.",
+        "tests": "No ejecutadas.",
+        "build": "No ejecutado.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se hizo una nueva revisión visual; el usuario pidió posponerla."
+      },
+      "note": "Rama master, HEAD local 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin. No hubo commit ni push y se preservaron los cambios locales preexistentes."
+    }
+  ],
+  "commits": [],
+  "rewrittenCommits": [],
+  "pushes": [],
+  "pulls": [],
+  "evidenceAndLimits": [
+    "La rama master y el HEAD local se verificaron con git; no se consultó el estado remoto.",
+    "La inspección HTML confirmó los tres motivos SVG en la página generada; no se revisó visualmente en navegador.",
+    "La única falla de npm test es la discrepancia conocida de seis referencias de temario adicionales sin ficha; no se modificaron esas fuentes ni cursos.",
+    "La corrección de navegación y superficies pasó sus pruebas focalizadas y el build; no se verificó visualmente en navegador.",
+    "El usuario no aprobó el resultado visual de Playground y pidió aplazar el rediseño; esta continuación solo documentó la pendiente, sin modificar la interfaz."
+  ]
+}

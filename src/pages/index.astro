@@ -2,9 +2,11 @@
 import { getCollection } from 'astro:content';
 import CourseCard from '../components/CourseCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { compareCourses } from '../utils/course-order.js';
+import { playgroundSections } from '../utils/playground-sections.js';
+import { compareCourses, getFeaturedCourses, homeFeaturedCourseSlugs } from '../utils/course-order.js';
 
 const courses = (await getCollection('courses')).sort(compareCourses);
+const featuredCourses = getFeaturedCourses(courses, homeFeaturedCourseSlugs);
 const categories = [...new Map(courses.map((course) => [course.data.categorySlug, course.data.category])).entries()];
 ---
 
@@ -14,28 +16,22 @@ const categories = [...new Map(courses.map((course) => [course.data.categorySlug
       <div class="home-hero__copy">
         <p class="eyebrow"><span class="eyebrow__dot"></span> TU ESPACIO PARA SEGUIR APRENDIENDO</p>
         <h1>Las ideas también<br />se <span>aprenden leyendo.</span></h1>
-        <p class="home-hero__intro">Apuntes claros, ejemplos y recursos para acompañar tus clases en video. Vuelve a cada concepto cuando lo necesites.</p>
+        <p class="home-hero__intro">Apuntes y ejemplos para acompañar tus clases en video. Consulta cada idea cuando la necesites.</p>
         <div class="home-hero__actions">
           <a class="button button--primary" href="/cursos/">Explorar cursos <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#como-funciona">Conoce el espacio <span aria-hidden="true">↓</span></a>
         </div>
         <div class="home-hero__trust"><span class="home-hero__spark" aria-hidden="true">✳</span> Abierto y disponible para aprender a tu ritmo</div>
       </div>
-      <div class="hero-art" role="img" aria-label="Vista previa de una lección con apuntes y un ejemplo de código">
-        <div class="hero-art__backdrop"></div>
-        <div class="hero-art__note hero-art__note--small"><span class="hero-art__note-dot"></span> IDEA CLAVE <span class="hero-art__note-line"></span></div>
-        <div class="hero-art__lesson">
-          <div class="hero-art__lesson-top"><span>CUADERNO&nbsp; / &nbsp;PYTHON</span><span>01 — 04</span></div>
-          <div class="hero-art__lesson-title">Empieza con<br /><strong>una variable.</strong></div>
-          <div class="hero-art__code">
-            <span class="hero-art__code-line"><i>01</i> <b>nombre</b> <em>=</em> <mark>"Ada"</mark></span>
-            <span class="hero-art__code-line"><i>02</i> <b>print</b><em>(</em>nombre<em>)</em></span>
-          </div>
-          <div class="hero-art__lesson-bottom"><span>Una idea a la vez.</span><span class="hero-art__play" aria-hidden="true">▶</span></div>
-        </div>
-        <div class="hero-art__sticker" aria-hidden="true">LEE<br />·<br />PRACTICA<br />·<br />VUELVE</div>
-        <span class="hero-art__star hero-art__star--one" aria-hidden="true">✳</span>
-        <span class="hero-art__star hero-art__star--two" aria-hidden="true">✴</span>
+      <div class="hero-art" aria-hidden="true">
+        <img
+          class="hero-art__mascot"
+          src="/branding-identity/header.png"
+          alt=""
+          width="1344"
+          height="768"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
@@ -50,8 +46,39 @@ const categories = [...new Map(courses.map((course) => [course.data.categorySlug
         <a class="text-link section-heading__link" href="/cursos/">Ver todos los cursos <span aria-hidden="true">↗</span></a>
       </div>
       <div class="course-grid">
-        {courses.slice(0, 3).map((course) => <CourseCard course={course} />)}
+        {featuredCourses.map((course) => (
+          <CourseCard
+            course={course}
+            variant="featured"
+          />
+        ))}
       </div>
+    </div>
+  </section>
+
+  <section class="home-playground" aria-labelledby="home-playground-title">
+    <div class="container home-playground__inner">
+      <div class="home-playground__heading">
+        <p class="eyebrow">EXPLORA Y EXPERIMENTA</p>
+        <h2 id="home-playground-title">Playground<span class="heading-period">.</span></h2>
+      </div>
+      <img
+        class="home-playground__art"
+        src="/branding-identity/playgroung-home.svg"
+        alt=""
+        aria-hidden="true"
+        width="1200"
+        height="400"
+        loading="lazy"
+        decoding="async"
+      />
+      <nav aria-label="Secciones de Playground">
+        <ul class="home-playground__links">
+          {playgroundSections.map((section) => (
+            <li><a href={`/playground/#${section.slug}`}>{section.label}<span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 

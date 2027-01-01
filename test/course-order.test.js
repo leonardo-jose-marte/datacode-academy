@@ -3,9 +3,28 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compareCourses } from '../src/utils/course-order.js';
+import { compareCourses, getFeaturedCourses, homeFeaturedCourseSlugs } from '../src/utils/course-order.js';
 
 const coursesDirectory = fileURLToPath(new URL('../content/courses/', import.meta.url));
+
+function readContentCourses() {
+  return readdirSync(coursesDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => {
+      const source = readFileSync(join(coursesDirectory, entry.name, 'course.md'), 'utf8');
+      const slug = source.match(/^slug: (.+)$/m)?.[1];
+
+      return {
+        slug,
+        data: {
+          slug,
+          categorySlug: source.match(/^categorySlug: (.+)$/m)?.[1],
+          title: source.match(/^title: "(.+)"$/m)?.[1],
+          order: Number(source.match(/^order: (\d+)$/m)?.[1]),
+        },
+      };
+    });
+}
 
 test('ordena las categorías de programación, desarrollo web, datos e ingeniería de datos y cloud', () => {
   const courses = [
@@ -22,25 +41,30 @@ test('ordena las categorías de programación, desarrollo web, datos e ingenier�
   assert.deepEqual(courses.map(({ data }) => data.title), ['PSeInt', 'Python', 'HTML', 'Datos', 'Ingeniería de datos y cloud', 'Aardvark']);
 });
 
+test('Home selecciona sus cuatro cursos en el orden acordado sin alterar la colección', () => {
+  const courses = readContentCourses();
+  const originalOrder = courses.map(({ slug }) => slug);
+  const featuredCourses = getFeaturedCourses(courses, homeFeaturedCourseSlugs);
+
+  assert.deepEqual(featuredCourses.map(({ slug }) => slug), [
+    'excel-completo',
+    'bases-de-datos-y-sql',
+    'microsoft-power-bi',
+    'python-desde-cero',
+  ]);
+  assert.deepEqual(courses.map(({ slug }) => slug), originalOrder);
+});
+
+test('avisa cuando falta un curso configurado como destacado', () => {
+  assert.throws(
+    () => getFeaturedCourses([{ data: { slug: 'excel-completo' } }], homeFeaturedCourseSlugs),
+    /El curso destacado "bases-de-datos-y-sql" no existe en la colección\./,
+  );
+});
+
 test('ordena los cursos de Datos según la secuencia editorial solicitada', () => {
-  const courses = readdirSync(coursesDirectory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => {
-      const source = readFileSync(join(coursesDirectory, entry.name, 'course.md'), 'utf8');
-      const categorySlug = source.match(/^categorySlug: (.+)$/m)?.[1];
-
-      if (categorySlug !== 'datos') return null;
-
-      return {
-        slug: source.match(/^slug: (.+)$/m)?.[1],
-        data: {
-          categorySlug,
-          title: source.match(/^title: "(.+)"$/m)?.[1],
-          order: Number(source.match(/^order: (\d+)$/m)?.[1]),
-        },
-      };
-    })
-    .filter(Boolean)
+  const courses = readContentCourses()
+    .filter(({ data }) => data.categorySlug === 'datos')
     .sort(compareCourses);
 
   assert.deepEqual(courses.map(({ slug }) => slug), [

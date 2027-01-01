@@ -1,29 +1,23 @@
 ---
-const { course } = Astro.props;
-const { title, description, category, level, duration, slug, accent, technologyIcons } = course.data;
+const { course, variant = 'full', displayTitle } = Astro.props;
+const { description, category, level, duration, slug, accent, technologyIcons } = course.data;
+const cardTitle = displayTitle ?? course.data.title;
 const primaryTechnology = technologyIcons[0];
+const isFeatured = variant === 'featured';
 ---
 
-<article class={`course-card course-card--${accent}`}>
-  <a class="course-card__link" href={`/cursos/${slug}/`} aria-label={`Ver curso: ${title}`}>
+<article class:list={['course-card', `course-card--${accent}`, `course-card--technology-${primaryTechnology.file}`, { 'course-card--featured': isFeatured }]}>
+  <a class="course-card__link" href={`/cursos/${slug}/`} aria-label={`Ver curso: ${cardTitle}`}>
     <div class="course-card__art" aria-hidden="true">
       <img class="course-card__art-icon" src={`/icon-cards/neobrutalist/${primaryTechnology.file}.${primaryTechnology.extension}`} alt="" loading="lazy" decoding="async" />
-      <span class="course-card__art-orbit course-card__art-orbit--one"></span>
-      <span class="course-card__art-orbit course-card__art-orbit--two"></span>
-      <span class="course-card__art-dot"></span>
-      <span class="course-card__art-label">Cuaderno de estudio</span>
+      {!isFeatured && <span class="course-card__art-dot"></span>}
+      {!isFeatured && <span class="course-card__art-label">DataCode Academy</span>}
     </div>
-    <div class="course-card__body">
-      <div class="course-card__eyebrow">
-        <span>{category}</span>
-        <span class="course-card__level">{level}</span>
-      </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
-      <div class="course-card__bottom">
-        <span>{duration}</span>
-        <span class="course-card__arrow" aria-hidden="true">↗</span>
-      </div>
+    <div class:list={['course-card__body', { 'course-card__body--featured': isFeatured }]}>
+      {!isFeatured && <div class="course-card__eyebrow"><span>{category}</span><span class="course-card__level">{level}</span></div>}
+      <h3>{cardTitle}</h3>
+      {!isFeatured && <p>{description}</p>}
+      {!isFeatured && <div class="course-card__bottom"><span>{duration}</span><span class="course-card__arrow" aria-hidden="true">↗</span></div>}
     </div>
   </a>
 </article>

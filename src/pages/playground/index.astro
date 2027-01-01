@@ -1,0 +1,52 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { playgroundSections } from '../../utils/playground-sections.js';
+---
+
+<SiteLayout title="Playground — DataCode Academy" description="Explora las categorías de Ingeniería, Informática y Diseño en DataCode Academy.">
+  <section class="playground-hero" aria-labelledby="playground-title">
+    <div class="container container--wide playground-hero__inner">
+      <div>
+        <p class="eyebrow">EXPLORACIÓN / CATEGORÍAS</p>
+        <h1 id="playground-title">Playground</h1>
+      </div>
+      <p class="playground-hero__intro">La planificación de herramientas interactivas propias queda pendiente para una fase futura.</p>
+    </div>
+  </section>
+
+  <nav class="playground-nav" aria-label="Categorías de Playground">
+    <div class="container container--wide playground-nav__inner">
+      <span class="playground-nav__label">IR A UNA CATEGORÍA</span>
+      <div class="playground-nav__links">
+        <a href="#ingenieria"><span aria-hidden="true">01</span>Ingeniería</a>
+        <a href="#informatica"><span aria-hidden="true">02</span>Informática</a>
+        <a href="#diseno"><span aria-hidden="true">03</span>Diseño</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container container--wide playground-category-list">
+    <section class="playground-category" id="ingenieria" aria-labelledby="ingenieria-title">
+      <span class="playground-category__number" aria-hidden="true">01</span>
+      <h2 id="ingenieria-title">Ingeniería</h2>
+      <span class="playground-category__mark" aria-hidden="true">↘</span>
+    </section>
+    <section class="playground-category" id="informatica" aria-labelledby="informatica-title">
+      <span class="playground-category__number" aria-hidden="true">02</span>
+      <h2 id="informatica-title">Informática</h2>
+      <span class="playground-category__mark" aria-hidden="true">↘</span>
+    </section>
+    <section class="playground-category" id="diseno" aria-labelledby="diseno-title">
+      <span class="playground-category__number" aria-hidden="true">03</span>
+      <h2 id="diseno-title">Diseño</h2>
+      <span class="playground-category__mark" aria-hidden="true">↘</span>
+    </section>
+    {playgroundSections.map((section, index) => (
+      <section class="playground-category" id={section.slug} aria-labelledby={`${section.slug}-title`}>
+        <span class="playground-category__number" aria-hidden="true">{String(index + 4).padStart(2, '0')}</span>
+        <h2 id={`${section.slug}-title`}>{section.label}</h2>
+        <span class="playground-category__mark" aria-hidden="true">↘</span>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

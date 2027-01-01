@@ -1,0 +1,19 @@
+---
+const { technologies = [] } = Astro.props;
+---
+
+<div
+  class:list={['course-reader-icon', { 'course-reader-icon--multiple': technologies.length > 1 }]}
+  role="img"
+  aria-label={`Tecnologías y habilidades: ${technologies.map(({ name }) => name).join(', ')}`}
+>
+  {technologies.map(({ file, extension }) => (
+    <img
+      src={`/icon-cards/neobrutalist/${file}.${extension}`}
+      alt=""
+      width="136"
+      height="136"
+      decoding="async"
+    />
+  ))}
+</div>

@@ -1,0 +1,61 @@
+---
+const { items = [] } = Astro.props;
+---
+
+<aside class="page-contents-aside" aria-label="Secciones de la página actual">
+  <details class="page-contents" open>
+    <summary class="page-contents__summary">
+      <span class="eyebrow">LECTURA ACTUAL</span>
+      <strong>En esta página</strong>
+    </summary>
+    <nav aria-label="Secciones de esta página">
+      <ol>
+        {items.map((item, index) => (
+          <li>
+            <a
+              class="page-contents__link"
+              href={`#${item.id}`}
+              aria-current={index === 0 ? 'location' : undefined}
+            >
+              <span aria-hidden="true">{(index + 1).toString().padStart(2, '0')}</span>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+</aside>
+
+<script>
+  document.querySelectorAll('.page-contents').forEach((navigation) => {
+    const links = [...navigation.querySelectorAll('.page-contents__link')];
+    const sections = links
+      .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+      .filter(({ heading }) => heading);
+
+    const updateCurrentLink = () => {
+      const isAtPageEnd = window.scrollY > 0
+        && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+      const currentSection = isAtPageEnd
+        ? sections.at(-1)
+        : [...sections].reverse().find(({ heading }) => heading.getBoundingClientRect().top <= 150) ?? sections[0];
+
+      sections.forEach(({ link, heading }) => {
+        if (link === currentSection?.link) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', updateCurrentLink, { passive: true });
+    window.addEventListener('hashchange', updateCurrentLink);
+    updateCurrentLink();
+  });
+
+  if (window.matchMedia('(max-width: 680px)').matches) {
+    document.querySelectorAll('.page-contents').forEach((navigation) => navigation.removeAttribute('open'));
+  }
+</script>

@@ -2,9 +2,7 @@ const THEME_STORAGE_KEY = 'cuaderno-theme';
 
 export function initializeThemeToggle({ root, button, storage, mediaQuery } = {}) {
   const themeRoot = root ?? document.documentElement;
-  const toggleButton = button ?? document.querySelector('[data-theme-toggle]');
-
-  if (!toggleButton) return;
+  const toggleButton = button === undefined ? document.querySelector('[data-theme-toggle]') : button;
 
   let themeStorage = storage;
   if (themeStorage === undefined) {
@@ -34,22 +32,24 @@ export function initializeThemeToggle({ root, button, storage, mediaQuery } = {}
     currentTheme = theme;
     themeRoot.dataset.theme = theme;
     themeRoot.style.colorScheme = theme;
-    toggleButton.setAttribute('aria-checked', String(theme === 'dark'));
-    themeColor?.setAttribute('content', theme === 'dark' ? '#181818' : '#fff8e8');
+    toggleButton?.setAttribute('aria-checked', String(theme === 'dark'));
+    themeColor?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
   };
 
   applyTheme(currentTheme);
 
-  toggleButton.addEventListener('click', () => {
-    hasUserPreference = true;
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  if (toggleButton) {
+    toggleButton.addEventListener('click', () => {
+      hasUserPreference = true;
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 
-    try {
-      themeStorage?.setItem(THEME_STORAGE_KEY, currentTheme);
-    } catch {
-      // The selected theme remains active for this page even if storage is blocked.
-    }
-  });
+      try {
+        themeStorage?.setItem(THEME_STORAGE_KEY, currentTheme);
+      } catch {
+        // The selected theme remains active for this page even if storage is blocked.
+      }
+    });
+  }
 
   systemPreference.addEventListener?.('change', (event) => {
     if (!hasUserPreference) applyTheme(event.matches ? 'dark' : 'light');

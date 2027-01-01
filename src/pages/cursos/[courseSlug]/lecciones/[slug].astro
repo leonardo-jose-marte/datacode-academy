@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import CodeCopyControls from '../../../../components/CodeCopyControls.astro';
 import CourseContentsNav from '../../../../components/CourseContentsNav.astro';
+import CourseReaderIcon from '../../../../components/CourseReaderIcon.astro';
 import LessonImage from '../../../../components/LessonImage.astro';
+import PageContentsNav from '../../../../components/PageContentsNav.astro';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import YouTubePlayer from '../../../../components/YouTubePlayer.astro';
 import { getCourseTopicDataBySlug } from '../../../../utils/course-topics.js';
@@ -39,12 +41,18 @@ export async function getStaticPaths() {
 }
 
 const { lesson, course, courseLessons, modules, previousLesson, nextLesson } = Astro.props;
-const { Content } = await render(lesson);
+const { Content, headings } = await render(lesson);
 const { title, summary, duration, heroImage, heroImageAlt, heroImageCaption, videoId, videoTitle } = lesson.data;
+const { technologyIcons } = course.data;
+const pageContents = [
+  { id: 'top', label: title },
+  ...headings.filter(({ depth }) => depth > 1).map(({ slug, text }) => ({ id: slug, label: text })),
+  { id: 'lesson-video-heading', label: 'Video relacionado' },
+];
 ---
 
-<SiteLayout title={`${title} — ${course.data.title} — Cuaderno`} description={summary}>
-  <div class="course-reading-layout container">
+<SiteLayout title={`${title} — ${course.data.title} — DataCode Academy`} description={summary}>
+  <div class={`course-reading-layout container course-reading-layout--dual-panel course-reading-layout--technology-${technologyIcons[0].file}`}>
     <CourseContentsNav course={course} modules={modules} lessons={courseLessons} currentType="lesson" currentSlug={lesson.data.slug} />
     <div class="course-reader-content">
       <header class="lesson-hero course-reading-header lesson-reader-header">
@@ -52,9 +60,10 @@ const { title, summary, duration, heroImage, heroImageAlt, heroImageCaption, vid
           <nav class="course-breadcrumb" aria-label="Ruta de navegación">
             <ol><li><a href="/">Inicio</a></li><li><a href="/cursos/">Cursos</a></li><li><a href={`/cursos/${course.data.slug}/`}>{course.data.title}</a></li><li aria-current="page">Lección {lesson.data.order.toString().padStart(2, '0')}</li></ol>
           </nav>
-          <div class="lesson-hero__content">
+          <div class="course-reader-heading">
+            <CourseReaderIcon technologies={[technologyIcons[0]]} />
             <span class="course-pill">{course.data.category} <span aria-hidden="true">·</span> Lección {lesson.data.order.toString().padStart(2, '0')}</span>
-            <h1>{title}<span class="heading-period">.</span></h1>
+            <h1 id="top">{title}<span class="heading-period">.</span></h1>
             <p class="lesson-hero__summary">{summary}</p>
             <span class="lesson-hero__duration">◷ &nbsp;{duration} de lectura</span>
           </div>
@@ -91,5 +100,6 @@ const { title, summary, duration, heroImage, heroImageAlt, heroImageCaption, vid
       </nav>
       </article>
     </div>
+    <PageContentsNav items={pageContents} />
   </div>
 </SiteLayout>

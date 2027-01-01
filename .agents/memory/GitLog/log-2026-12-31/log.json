@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "logDate": "2026-12-31",
+  "recordedAtLocal": "2026-12-31 21:11",
+  "repository": {
+    "name": "datacode-academy",
+    "branch": "master",
+    "localHeadAtCapture": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "remote": {
+      "name": "origin",
+      "url": "https://github.com/leonardo-jose-marte/datacode-academy.git",
+      "branch": "master",
+      "headAtCapture": null,
+      "verifiedAt": null,
+      "verification": "No se consultó el estado remoto en esta sesión."
+    }
+  },
+  "sessionAtCapture": {
+    "date": "2026-12-31",
+    "recordedAtLocal": "2026-12-31 21:11",
+    "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "commitCreatedThisSession": false,
+    "pushPerformedThisSession": false,
+    "note": "HEAD local y rama master comprobados; no se verificó origin. No se creó commit ni se hizo push. Se añadieron Playground, Recursos y CodeLab, se conservó el sistema de temas, y la landing usa tarjetas de icono y título con cuadrícula isométrica."
+  },
+  "sessionHistory": [
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 15:42",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se completó la revisión visual local de la Fase 1 y se corrigieron el contraste del encabezado naranja, el recorte de títulos, la densidad inicial del temario móvil y sus textos pequeños.",
+      "verification": {
+        "visualReview": "Páginas locales renderizadas en escritorio (1920 px) y móvil (393 px), en temas claro y oscuro; 960 px CSS como equivalente de zoom 200 %.",
+        "contrast": "Encabezado naranja: antes 2,83:1 claro y 5,00:1 oscuro; después 5,56:1 claro y 7,71:1 oscuro.",
+        "courseCardTitles": "13/13 títulos visibles completos con un máximo de cuatro líneas.",
+        "mobileNavigation": "Panel lateral inicialmente contraído y expandible; control Subtemas de 11 px y 25,4 px de altura.",
+        "responsive": "Sin overflow horizontal a 393 ni 960 px; no se observaron solapamientos accidentales en las vistas examinadas.",
+        "build": "npm run build terminó correctamente y generó 3.072 páginas; el primer intento agotó 360 segundos y el segundo tomó aproximadamente 4 minutos y 35 segundos.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "tests": "npm test no se ejecutó.",
+        "externalReference": "LuisLlamas.es no se inspeccionó; las fases 2–4 no se iniciaron."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local comprobado: 59e553a5fb73f49121298bb86b468f7e54fbc99c; el estado remoto no se verificó."
+    },
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 17:00",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se aplicó DataCode Academy como marca visible, se eliminó el cruce visual de las órbitas sobre iconos, y el índice del curso pasó al raíl derecho en escritorio con disposición plegable en móvil.",
+      "verification": {
+        "build": "npm run build terminó correctamente y generó 3.072 páginas.",
+        "tests": "npm test pasó 17/18; la prueba de cobertura encontró 18 referencias fuente frente a las 12 integradas, con seis archivos sin ficha. No se modificaron sus fuentes ni la aserción.",
+        "visualReview": "Catálogo en claro y oscuro; navegación de curso a 1920, 960, 393 y 320 px. No hubo overflow horizontal; el raíl queda a la derecha en escritorio y contraído/expandible en móvil.",
+        "courseCards": "Se retiraron las órbitas diagonales decorativas; las 13 tarjetas continúan mostrando iconos.",
+        "favicon": "public/favicon.png es 96×96 y respondió HTTP 200 con content-type image/png (1.003 bytes).",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "externalReference": "No se inspeccionó LuisLlamas.es ni se iniciaron las fases 2–4 de auditoría."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local y rama master: 59e553a5fb73f49121298bb86b468f7e54fbc99c; el estado remoto no se verificó."
+    },
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 18:01",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se inspeccionó la estructura de la página de Python de LuisLlamas.es y se aplicó currículo izquierdo, lectura central e índice derecho en las rutas de todos los cursos.",
+      "verification": {
+        "externalReference": "Se abrió la captura local y https://www.luisllamas.es/en/python-course-introduction/; ambas muestran el patrón de dos paneles laterales alrededor del artículo.",
+        "visualReview": "ego-browser revisó la ficha, módulo, tema y lección Python, una ficha Power BI y un módulo de Arquitecturas a 1440 px; tablet a 1024 px y móvil a 393 y 320 px. No hubo overflow ni anchors sin destino.",
+        "navigation": "Se verificaron los tokens de ambos temas, `aria-current=location` al inicio y al final de página, tablet con paneles antes del artículo y paneles móviles contraídos; los enlaces tienen 44 px de altura mínima.",
+        "build": "npm run build terminó correctamente y generó 3.072 páginas.",
+        "tests": "npm test pasó 17/18; `course-reference-coverage` sigue fallando porque encuentra 18 referencias frente a las 12 integradas, con seis fuentes sin ficha.",
+        "diffCheck": "git diff --check terminó sin errores."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local y rama master: 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin."
+    },
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 18:47",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se corrigió la jerarquía visual: cuadrícula detrás de superficies, color de herramienta en tarjetas y rutas, icono del lector ampliado y portada más compacta.",
+      "verification": {
+        "build": "npm run build terminó correctamente y generó 3.072 páginas.",
+        "tests": "npm test pasó 19/20; la cobertura de temarios sigue esperando 12 referencias y encuentra seis fuentes adicionales sin ficha.",
+        "contrast": "Las parejas de texto y fondo medidas pasan 4,5:1; mínimo 4,53:1 en icono Fabric y 5,60:1 en enlaces de herramienta.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se inspeccionó la versión renderizada tras este ajuste; la revisión visual final queda a cargo del usuario.",
+        "curriculum": "No se añadieron cursos ni se modificaron temarios."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local y rama master: 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin y se conservaron los cambios locales preexistentes."
+    },
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 20:16",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se igualó la composición de las tarjetas destacadas de la landing a las del catálogo y se cambió el acento general a violeta, con lima como detalle secundario.",
+      "verification": {
+        "build": "npm run build terminó correctamente y generó 3.072 páginas.",
+        "tests": "npm test pasó 19/20; la cobertura falla porque encuentra 18 referencias de temario frente a las 12 integradas, con seis fuentes sin ficha.",
+        "contrast": "Violeta #7E3BED con blanco: 5,62:1; variante de texto #B58AFF sobre superficie oscura #171717: 6,87:1; lima #C6FF34 con tinta negra: 17,75:1.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se hizo inspección renderizada; queda a cargo del usuario.",
+        "curriculum": "No se modificaron cursos ni temarios."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local 59e553a5fb73f49121298bb86b468f7e54fbc99c, rama master; se conservaron los cambios locales preexistentes y no se consultó el estado remoto."
+    },
+    {
+      "date": "2026-12-31",
+      "recordedAtLocal": "2026-12-31 21:11",
+      "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se añadieron Playground, Recursos y CodeLab, y se simplificaron las tarjetas destacadas de la landing con una cuadrícula isométrica confinada al arte.",
+      "verification": {
+        "build": "npm run build terminó correctamente y generó 3.075 páginas; se confirmaron las rutas /playground/, /recursos/ y /codelab/.",
+        "htmlReview": "El HTML generado mostró cuatro destacadas con icono y solo título; las 13 tarjetas del catálogo conservaron su ficha; Playground tiene tres categorías sin herramientas y Recursos/CodeLab muestran Coming soon.",
+        "tests": "npm test pasó 24/25. La única falla es course-reference-coverage: se esperaban 12 referencias y se encontraron 18, con las seis fuentes adicionales ya conocidas.",
+        "focusedTests": "test/site-sections.test.js pasó 4/4; test/theme-toggle.test.js pasó 4/4.",
+        "diffCheck": "git diff --check terminó sin errores.",
+        "visualReview": "No se hizo revisión renderizada; queda a cargo del usuario.",
+        "curriculum": "No se añadieron cursos ni se modificaron temarios."
+      },
+      "note": "No se creó commit ni se hizo push. HEAD local 59e553a5fb73f49121298bb86b468f7e54fbc99c, rama master; no se consultó origin."
+    }
+  ],
+  "commits": [],
+  "rewrittenCommits": [],
+  "pushes": [],
+  "pulls": [],
+  "evidenceAndLimits": [
+    "El hash local procede de git rev-parse HEAD y la rama de git branch --show-current; no se ejecutó git ls-remote ni se verificó el hash remoto.",
+    "El ancho de 960 px CSS se emuló como equivalente de zoom 200 %; no se usó el control nativo de zoom del navegador.",
+    "Las mediciones de contraste se tomaron de los colores renderizados en el encabezado naranja del curso JavaScript.",
+    "Se inspeccionó la página de referencia de LuisLlamas.es, pero no se completó la comparación editorial de todo su catálogo ni una prueba con lector de pantalla.",
+    "La carpeta sin seguimiento .agents/skills/3d-web-experience/ ya aparecía antes de los cambios y no se modificó.",
+    "El test de cobertura de temarios de esta sesión falla porque hay seis referencias sin ficha además de las doce integradas; no se tocaron.",
+    "La última corrección volvió a generar 3.072 páginas, pasó git diff --check y registró ratios de contraste medidos; no se hizo inspección renderizada. La suite dio 19/20 por la discrepancia conocida de 18 referencias fuente frente a 12 fichas.",
+    "La sesión de las 20:16 actualizó los acentos globales y la composición de tarjetas en portada; la compilación pasó, la suite mantuvo la falla conocida y no se hizo revisión renderizada.",
+    "La sesión de las 21:11 añadió las tres secciones y la variante de tarjeta de landing. El build pasó con 3.075 páginas, npm test quedó en 24/25 por las seis referencias de temario no integradas y la inspección renderizada final no se realizó."
+  ]
+}

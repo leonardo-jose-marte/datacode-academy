@@ -1,7 +1,7 @@
 ---
 slug: arquitecturas-de-datos
 referenceFile: temario_arquitecturas_de_datos.md
-title: "Arquitecturas de Datos: Data Warehouse Moderno, Data Fabric, Data Lakehouse y Data Mesh"
+title: "Fundamentos de Arquitectura de Datos desde Cero"
 description: "Un recorrido avanzado por los fundamentos, conceptos comunes, arquitecturas modernas y decisiones sobre personas, procesos y tecnología."
 category: Ingeniería de datos y cloud
 categorySlug: ingenieria-datos-cloud

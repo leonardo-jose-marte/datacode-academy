@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import CourseContentsNav from '../../../../components/CourseContentsNav.astro';
+import CourseReaderIcon from '../../../../components/CourseReaderIcon.astro';
+import PageContentsNav from '../../../../components/PageContentsNav.astro';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import { getCourseTopicDataBySlug, getCourseTopicPaths } from '../../../../utils/course-topics.js';
 
@@ -15,12 +17,17 @@ const { course, modules, topic, module, previousTopic, nextTopic, topicOrder, to
 const { technologyIcons, category } = course.data;
 const technology = technologyIcons[0];
 const moduleIndex = modules.findIndex(({ slug }) => slug === module.slug);
-const moduleNumber = (moduleIndex + 1).toString().padStart(2, '0');
 const parentTopics = topic.ancestors.slice(0, -1);
+const hasPracticeSection = Boolean(module.practice || module.deliverable);
+const pageContents = [
+  { id: 'top', label: topic.title },
+  { id: 'topic-context-heading', label: 'Contexto del módulo' },
+  ...(hasPracticeSection ? [{ id: 'topic-practice-heading', label: 'Llévalo a la práctica' }] : []),
+];
 ---
 
-<SiteLayout title={`${topic.title} — ${course.data.title} — Cuaderno`} description={`${topic.title}. ${module.summary}`}>
-  <div class="course-reading-layout container">
+<SiteLayout title={`${topic.title} — ${course.data.title} — DataCode Academy`} description={`${topic.title}. ${module.summary}`}>
+  <div class={`course-reading-layout container course-reading-layout--dual-panel course-reading-layout--technology-${technology.file}`}>
     <CourseContentsNav
       course={course}
       modules={modules}
@@ -40,17 +47,13 @@ const parentTopics = topic.ancestors.slice(0, -1);
               <li aria-current="page">{topic.title}</li>
             </ol>
           </nav>
-          <div class="topic-reader-heading">
-            <div class="topic-reader-icon">
-              <img src={`/icon-cards/neobrutalist/${technology.file}.${technology.extension}`} alt={`Icono de ${technology.name}`} width="104" height="104" decoding="async" />
-            </div>
-            <div class="topic-reader-copy">
-              <p class="eyebrow">MÓDULO {moduleNumber} · {category.toUpperCase()}</p>
-              <span class="course-pill">{topic.number ? `SUBTEMA ${topic.number}` : `TEMA ${topicOrder} DE ${topicCount}`}</span>
-              <h1>{topic.title}<span class="heading-period">.</span></h1>
-              {parentTopics.length > 0 && <p class="lesson-hero__summary">{parentTopics.join(' / ')}</p>}
-              <p class="lesson-hero__duration">{module.part}{module.duration && <> · {module.duration}</>}</p>
-            </div>
+          <div class="course-reader-heading">
+            <CourseReaderIcon technologies={[technology]} />
+            <p class="eyebrow">{category.toUpperCase()}</p>
+            <span class="course-pill">{topic.number ? `SUBTEMA ${topic.number}` : `TEMA ${topicOrder} DE ${topicCount}`}</span>
+            <h1 id="top">{topic.title}<span class="heading-period">.</span></h1>
+            {parentTopics.length > 0 && <p class="lesson-hero__summary">{parentTopics.join(' / ')}</p>}
+            <p class="lesson-hero__duration">{module.part}{module.duration && <> · {module.duration}</>}</p>
           </div>
         </div>
       </header>
@@ -58,11 +61,11 @@ const parentTopics = topic.ancestors.slice(0, -1);
       <article class="course-reading-body topic-reading-body">
         <section class="topic-reading-context" aria-labelledby="topic-context-heading">
           <p class="eyebrow">SUBTEMA SELECCIONADO</p>
-          <h2 id="topic-context-heading">{topic.number && <span>{topic.number} · </span>}{topic.title}</h2>
+          <h2 id="topic-context-heading">Contexto del módulo<span class="heading-period">.</span></h2>
           <p>{module.summary}</p>
         </section>
 
-        {(module.practice || module.deliverable) && (
+        {hasPracticeSection && (
           <section class="module-practice topic-module-practice" aria-labelledby="topic-practice-heading">
             <p class="eyebrow">PRÁCTICA DEL MÓDULO</p>
             <h2 id="topic-practice-heading">Llévalo a la práctica<span class="heading-period">.</span></h2>
@@ -85,5 +88,6 @@ const parentTopics = topic.ancestors.slice(0, -1);
         </nav>
       </article>
     </div>
+    <PageContentsNav items={pageContents} />
   </div>
 </SiteLayout>

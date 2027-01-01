@@ -1,23 +1,31 @@
-<script>
-  import { initializeThemeToggle } from '../scripts/theme-toggle.js';
-
-  initializeThemeToggle();
-</script>
+---
+import { playgroundSections } from '../utils/playground-sections.js';
+---
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/" aria-label="Cuaderno, inicio">
-      <span class="brand__mark" aria-hidden="true">c.</span>
-      <span>cuaderno<span class="brand__suffix">/</span></span>
+    <a class="brand" href="/" aria-label="DataCode Academy, inicio">
+      <span class="brand__mark" aria-hidden="true"><img src="/favicon.png" alt="" width="44" height="44" decoding="async" /></span>
+      <span>DataCode Academy</span>
     </a>
     <nav class="site-nav" aria-label="Navegación principal">
+      <a href="/">Home</a>
       <a href="/cursos/">Cursos</a>
-      <a href="/cursos/#temas">Temas</a>
-      <button class="theme-toggle" type="button" role="switch" aria-label="Modo oscuro" aria-checked="false" data-theme-toggle>
-        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" /></svg>
-        <span class="theme-toggle__label">Oscuro</span>
+      <details class="site-nav__dropdown">
+        <summary>Playground<span class="site-nav__dropdown-caret" aria-hidden="true">⌄</span></summary>
+        <div class="site-nav__menu">
+          {playgroundSections.map((section) => (
+            <a href={`/playground/#${section.slug}`}>{section.label}</a>
+          ))}
+        </div>
+      </details>
+      <a href="/recursos/">Recursos</a>
+      <a href="/codelab/">CodeLab</a>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Modo oscuro" aria-checked="false" title="Cambiar entre modo claro y oscuro" data-theme-toggle>
+        <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☼</span>
+        <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
+        <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">☾</span>
       </button>
-      <a class="site-nav__cta" href="/cursos/">Explorar cursos <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>

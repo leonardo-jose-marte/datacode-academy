@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import CourseContentsNav from '../../components/CourseContentsNav.astro';
+import CourseReaderIcon from '../../components/CourseReaderIcon.astro';
+import PageContentsNav from '../../components/PageContentsNav.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getCourseTopicDataBySlug } from '../../utils/course-topics.js';
 
@@ -26,10 +28,15 @@ const firstLesson = lessons[0];
 const countTopicPages = (items = []) => items.reduce((count, item) => count + 1 + countTopicPages(item.children), 0);
 const contentCount = modules.reduce((count, module) => count + countTopicPages(module.outline), 0) + lessons.length;
 const { title, description, category, level, duration, accent, technologyIcons } = course.data;
+const pageContents = [
+  { id: 'top', label: title },
+  { id: 'course-overview-heading', label: 'Aprende con calma. Vuelve cuando quieras.' },
+  { id: 'course-start-heading', label: 'Un tema a la vez.' },
+];
 ---
 
-<SiteLayout title={`${title} — Cuaderno`} description={description}>
-  <section class="course-reading-layout container" aria-label={`Contenido de ${title}`}>
+<SiteLayout title={`${title} — DataCode Academy`} description={description}>
+  <section class={`course-reading-layout container course-reading-layout--dual-panel course-reading-layout--technology-${technologyIcons[0].file}`} aria-label={`Contenido de ${title}`}>
     <CourseContentsNav course={course} modules={modules} lessons={lessons} currentType="course" />
     <div class="course-reader-content">
       <header class={`course-hero course-hero--${accent} course-reading-header`}>
@@ -37,19 +44,12 @@ const { title, description, category, level, duration, accent, technologyIcons }
           <nav class="course-breadcrumb" aria-label="Ruta de navegación">
             <ol><li><a href="/">Inicio</a></li><li><a href="/cursos/">Cursos</a></li><li aria-current="page">{category}</li></ol>
           </nav>
-          <div class="course-hero__content">
-            <div>
-              <span class="course-pill">{category} <span aria-hidden="true">·</span> {level}</span>
-              <h1>{title}<span class="heading-period">.</span></h1>
-              <p class="course-hero__description">{description}</p>
-              <div class="course-hero__meta"><span><i aria-hidden="true">◷</i> {duration}</span><span><i aria-hidden="true">◉</i> Acceso abierto</span></div>
-            </div>
-            <div class="course-hero__symbol" role="group" aria-label={`Tecnologías del curso: ${technologyIcons.map(({ name }) => name).join(', ')}`}>
-              <div class:list={['course-hero__technologies', { 'course-hero__technologies--single': technologyIcons.length === 1 }]}>
-                {technologyIcons.map(({ name, file, extension }) => <img src={`/icon-cards/neobrutalist/${file}.${extension}`} alt={name} width="144" height="144" decoding="async" />)}
-              </div>
-              <i aria-hidden="true"></i><b aria-hidden="true"></b>
-            </div>
+          <div class="course-reader-heading">
+            <CourseReaderIcon technologies={technologyIcons} />
+            <span class="course-pill">{category} <span aria-hidden="true">·</span> {level}</span>
+            <h1 id="top">{title}<span class="heading-period">.</span></h1>
+            <p class="course-hero__description">{description}</p>
+            <div class="course-hero__meta"><span><i aria-hidden="true">◷</i> {duration}</span><span><i aria-hidden="true">◉</i> Acceso abierto</span></div>
           </div>
         </div>
       </header>
@@ -75,5 +75,6 @@ const { title, description, category, level, duration, accent, technologyIcons }
         </section>
       </div>
     </div>
+    <PageContentsNav items={pageContents} />
   </section>
 </SiteLayout>
