@@ -1,6 +1,7 @@
 const indexHeading = '## 2. Índice Decimal Completo';
 const moduleHeadingPattern = /^### (.+)$/;
 const topicPattern = /^(\s*)\* \*\*([^*]+)\*\*(?:\s+(.*))?$/;
+const plainTopicPattern = /^(\s*)\* (?!\*\*)(.+)$/;
 
 export function parseCourseReference(markdown) {
   const indexStart = markdown.indexOf(indexHeading);
@@ -9,11 +10,13 @@ export function parseCourseReference(markdown) {
     throw new Error(`No se encontró el índice decimal: ${indexHeading}`);
   }
 
+  const nextSectionStart = markdown.indexOf('\n## ', indexStart + indexHeading.length);
+  const indexContent = markdown.slice(indexStart, nextSectionStart === -1 ? markdown.length : nextSectionStart);
   const modules = [];
   let currentModule;
   let topicLevels = [];
 
-  for (const line of markdown.slice(indexStart).split(/\r?\n/)) {
+  for (const line of indexContent.split(/\r?\n/)) {
     const headingMatch = line.match(moduleHeadingPattern);
 
     if (headingMatch) {
@@ -32,12 +35,14 @@ export function parseCourseReference(markdown) {
     if (!currentModule) continue;
 
     const topicMatch = line.match(topicPattern);
-    if (!topicMatch) continue;
+    const plainTopicMatch = topicMatch ? null : line.match(plainTopicPattern);
+    if (!topicMatch && !plainTopicMatch) continue;
 
-    const level = Math.floor(topicMatch[1].length / 2);
+    const indentation = topicMatch?.[1] ?? plainTopicMatch[1];
+    const level = Math.floor(indentation.length / 2);
     const topic = {
-      number: topicMatch[2],
-      title: (topicMatch[3] ?? '').trim(),
+      number: topicMatch?.[2] ?? '',
+      title: (topicMatch?.[3] ?? plainTopicMatch?.[2] ?? '').trim(),
       children: [],
     };
 
@@ -47,7 +52,7 @@ export function parseCourseReference(markdown) {
       const parent = topicLevels[level - 1];
 
       if (!parent) {
-        throw new Error(`La jerarquía del índice no tiene padre para ${topic.number}`);
+        throw new Error(`La jerarquía del índice no tiene padre para ${topic.number || topic.title}`);
       }
 
       parent.children.push(topic);

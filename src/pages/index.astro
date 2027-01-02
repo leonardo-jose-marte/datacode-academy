@@ -1,27 +1,55 @@
 ---
-import { getCollection } from 'astro:content';
-import CourseCard from '../components/CourseCard.astro';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { playgroundSections } from '../utils/playground-sections.js';
-import { compareCourses, getFeaturedCourses, homeFeaturedCourseSlugs } from '../utils/course-order.js';
+import { getCollection } from "astro:content";
+import CourseCard from "../components/CourseCard.astro";
+import PlaygroundSectionIcon from "../components/PlaygroundSectionIcon.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { playgroundSections } from "../utils/playground-sections.js";
+import { resourceSections } from "../utils/resource-sections.js";
+import {
+  compareCourses,
+  getFeaturedCourses,
+  homeFeaturedCourseSlugs,
+} from "../utils/course-order.js";
 
-const courses = (await getCollection('courses')).sort(compareCourses);
+const courses = (await getCollection("courses")).sort(compareCourses);
 const featuredCourses = getFeaturedCourses(courses, homeFeaturedCourseSlugs);
-const categories = [...new Map(courses.map((course) => [course.data.categorySlug, course.data.category])).entries()];
+const categories = [
+  ...new Map(
+    courses.map((course) => [course.data.categorySlug, course.data.category]),
+  ).entries(),
+];
 ---
 
 <SiteLayout>
   <section class="home-hero">
     <div class="container home-hero__grid">
       <div class="home-hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot"></span> TU ESPACIO PARA SEGUIR APRENDIENDO</p>
-        <h1>Las ideas también<br />se <span>aprenden leyendo.</span></h1>
-        <p class="home-hero__intro">Apuntes y ejemplos para acompañar tus clases en video. Consulta cada idea cuando la necesites.</p>
+        <p class="eyebrow">
+          <span class="eyebrow__dot"></span> TU ESPACIO PARA SEGUIR APRENDIENDO
+        </p>
+        <h1>
+          Las ideas también
+          <br />
+          se <span>aprenden leyendo.</span>
+        </h1>
+        <p class="home-hero__intro">
+          Apuntes y ejemplos para acompañar tus clases en video. Consulta cada
+          idea cuando la necesites.
+        </p>
         <div class="home-hero__actions">
-          <a class="button button--primary" href="/cursos/">Explorar cursos <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#como-funciona">Conoce el espacio <span aria-hidden="true">↓</span></a>
+          <a class="button button--primary" href="/cursos/">
+            Explorar cursos <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#como-funciona">
+            Conoce el espacio <span aria-hidden="true">↓</span>
+          </a>
         </div>
-        <div class="home-hero__trust"><span class="home-hero__spark" aria-hidden="true">✳</span> Abierto y disponible para aprender a tu ritmo</div>
+        <div class="home-hero__trust">
+          <span class="home-hero__spark" aria-hidden="true">
+            ✳
+          </span>{" "}
+          Abierto y disponible para aprender a tu ritmo
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img
@@ -36,46 +64,135 @@ const categories = [...new Map(courses.map((course) => [course.data.categorySlug
     </div>
   </section>
 
+  <br />
+  <br />
+
   <section class="home-courses section-space" aria-labelledby="courses-heading">
     <div class="container">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">EMPIEZA POR AQUÍ</p>
-          <h2 id="courses-heading">Una ruta para cada curiosidad<span class="heading-period">.</span></h2>
+          <h2 id="courses-heading">
+            CURSOS Y ROADMAPS<span class="heading-period">.</span>
+          </h2>
+          <p class="eyebrow">What do you want to learn today?</p>
         </div>
-        <a class="text-link section-heading__link" href="/cursos/">Ver todos los cursos <span aria-hidden="true">↗</span></a>
+        <a class="text-link section-heading__link" href="/cursos/">
+          Ver todos los cursos <span aria-hidden="true">↗</span>
+        </a>
       </div>
       <div class="course-grid">
         {featuredCourses.map((course) => (
-          <CourseCard
-            course={course}
-            variant="featured"
-          />
+          <CourseCard course={course} variant="featured" />
         ))}
       </div>
     </div>
   </section>
 
+  <br />
+  <br />
+
   <section class="home-playground" aria-labelledby="home-playground-title">
     <div class="container home-playground__inner">
-      <div class="home-playground__heading">
-        <p class="eyebrow">EXPLORA Y EXPERIMENTA</p>
-        <h2 id="home-playground-title">Playground<span class="heading-period">.</span></h2>
+      <div class="home-playground__hero">
+        <img
+          class="home-playground__art"
+          src="/branding-identity/playgroung-home.svg"
+          alt=""
+          aria-hidden="true"
+          width="1200"
+          height="400"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="home-playground__copy">
+          <p class="eyebrow">PLAYGROUND / APRENDE HACIENDO</p>
+          <h2 id="home-playground-title">
+            Aprende <span class="home-playground__typed">experimentando.</span>
+          </h2>
+          <p class="home-playground__intro">
+            Prueba ideas, explora herramientas y aprende jugando.
+          </p>
+          <a
+            class="button button--primary home-playground__cta"
+            href="/playground/"
+          >
+            Ir a Playground <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-      <img
-        class="home-playground__art"
-        src="/branding-identity/playgroung-home.svg"
-        alt=""
-        aria-hidden="true"
-        width="1200"
-        height="400"
-        loading="lazy"
-        decoding="async"
-      />
       <nav aria-label="Secciones de Playground">
         <ul class="home-playground__links">
           {playgroundSections.map((section) => (
-            <li><a href={`/playground/#${section.slug}`}>{section.label}<span aria-hidden="true">↗</span></a></li>
+            <li>
+              <a href={`/playground/#${section.slug}`}>
+                <PlaygroundSectionIcon icon={section.icon} />
+                <span class="home-playground__link-content">
+                  <span class="home-playground__link-heading">{section.label}</span>
+                  <span class="home-playground__link-description">
+                    {section.description}
+                  </span>
+                </span>
+                <span class="home-playground__link-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <br />
+  <br />
+
+  <section class="home-resources" aria-labelledby="home-resources-title">
+    <div class="container home-resources__inner">
+      <div class="home-resources__hero">
+        <div class="home-resources__copy">
+          <span class="home-resources__art-label" aria-hidden="true">RECURSOS / 01</span>
+          <p class="eyebrow">APRENDE · PRACTICA · CONSTRUYE</p>
+          <h2 id="home-resources-title">Recursos para estudiar, practicar y construir.</h2>
+          <p class="home-resources__intro">
+            Próximamente: guías, cheat sheets, roadmaps y datasets vinculados a
+            nuestros videos para recorrer repositorios y poner en práctica lo aprendido.
+          </p>
+        </div>
+        <div class="home-resources__art-wrap" aria-hidden="true">
+          <img
+            class="home-resources__art"
+            src="/branding-identity/cody-saludando.svg"
+            alt=""
+            width="500"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <nav class="home-resources__nav" aria-label="Apartados de Recursos">
+        <ul class="home-resources__links">
+          {resourceSections.map((section) => (
+            <li>
+              <a class="home-resources__link" href={`/recursos/#${section.slug}`}>
+                <span class="home-resources__icon-wrap" aria-hidden="true">
+                  <img
+                    class="home-resources__icon"
+                    src={section.icon}
+                    alt=""
+                    width="1024"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="home-resources__link-copy">
+                  <span class="home-resources__label">{section.label}</span>
+                  <span class="home-resources__status">Coming soon</span>
+                </span>
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
@@ -86,10 +203,20 @@ const categories = [...new Map(courses.map((course) => [course.data.categorySlug
     <div class="container home-method__inner">
       <div>
         <p class="eyebrow">APRENDE EN TU PROPIO RITMO</p>
-        <h2>La clase termina.<br /><span>El aprendizaje sigue.</span></h2>
+        <h2>
+          La clase termina.
+          <br />
+          <span>El aprendizaje sigue.</span>
+        </h2>
       </div>
-      <p>Usa cada guía como compañera de tus cursos: repasa las ideas importantes, consulta ejemplos y vuelve cuando quieras. Sin cuentas ni barreras.</p>
-      <a class="button button--light" href="/cursos/">Encuentra tu próximo tema <span aria-hidden="true">↗</span></a>
+      <p>
+        Usa cada guía como compañera de tus cursos: repasa las ideas
+        importantes, consulta ejemplos y vuelve cuando quieras. Sin cuentas ni
+        barreras.
+      </p>
+      <a class="button button--light" href="/cursos/">
+        Encuentra tu próximo tema <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
@@ -97,7 +224,12 @@ const categories = [...new Map(courses.map((course) => [course.data.categorySlug
     <div class="container topic-strip__inner">
       <span class="topic-strip__label">EXPLORA POR TEMA</span>
       <div class="topic-strip__links">
-        {categories.map(([slug, name]) => <a href={`/cursos/#${slug}`}>{name}<span aria-hidden="true">↗</span></a>)}
+        {categories.map(([slug, name]) => (
+          <a href={`/cursos/#${slug}`}>
+            {name}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block; width:100%; height:100%;">
+  <style>
+    /* Animación de pulso para el ojo y sonrisa de la mascota */
+    @keyframes eyePulse {
+      0%, 100% { transform: scale(1); opacity: 0.15; }
+      50% { transform: scale(1.12); opacity: 0.65; }
+    }
+
+    /* Burbujas subiendo desde los matraces y tubos */
+    @keyframes riseBubble {
+      0% { transform: translateY(0px) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-75px) scale(1.2); opacity: 0; }
+    }
+
+    /* Flujo de datos animado */
+    @keyframes dashFlow {
+      0% { stroke-dashoffset: 30; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Destello en estrellas */
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+    }
+
+    .bubble-fast { animation: riseBubble 2.2s ease-in infinite; }
+    .bubble-mid { animation: riseBubble 2.7s ease-in infinite 0.6s; }
+    .bubble-slow { animation: riseBubble 3.1s ease-in infinite 1.2s; }
+
+    .eye-glow { transform-box: fill-box; transform-origin: center; animation: eyePulse 2.4s ease-in-out infinite; }
+    .flow-line { stroke-dasharray: 8 7; animation: dashFlow 1.2s linear infinite; }
+    .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2s ease-in-out infinite; }
+    .spark-delay { transform-box: fill-box; transform-origin: center; animation: twinkle 2.5s ease-in-out infinite 0.8s; }
+  </style>
+
+  
+  <rect width="1200" height="400" fill="#FFFFFF" />
+
+  
+  <g id="base-illustration">
+    
+  </g>
+
+  
+  <g id="live-animations">
+    
+    <path d="M 645 235 Q 710 180 768 205" fill="none" stroke="#000000" stroke-width="4.5" class="flow-line" opacity="0.85" />
+    <path d="M 655 295 Q 720 320 770 275" fill="none" stroke="#7B2CBF" stroke-width="4.5" class="flow-line" opacity="0.9" />
+
+    
+    <g>
+      <circle cx="86" cy="302" r="6.5" fill="#C1FF00" stroke="#000000" stroke-width="2.5" class="bubble-fast" />
+      <circle cx="98" cy="294" r="4.5" fill="#C1FF00" stroke="#000000" stroke-width="2" class="bubble-mid" />
+      <circle cx="92" cy="308" r="4" fill="#FFFFFF" stroke="#000000" stroke-width="2" class="bubble-slow" />
+    </g>
+
+    
+    <g>
+      <circle cx="654" cy="298" r="7.5" fill="#7B2CBF" stroke="#000000" stroke-width="2.5" class="bubble-fast" />
+      <circle cx="668" cy="292" r="5" fill="#C1FF00" stroke="#000000" stroke-width="2" class="bubble-slow" />
+      <circle cx="660" cy="306" r="5.5" fill="#00D2FF" stroke="#000000" stroke-width="2" class="bubble-mid" />
+    </g>
+
+    
+    <g>
+      <circle cx="560" cy="190" r="6" fill="#C1FF00" stroke="#000000" stroke-width="2" class="bubble-mid" />
+      <circle cx="572" cy="182" r="7" fill="#00D2FF" stroke="#000000" stroke-width="2.5" class="bubble-slow" />
+      <circle cx="442" cy="62" r="4.5" fill="#00D2FF" stroke="#000000" stroke-width="2" class="bubble-fast" />
+      <circle cx="454" cy="54" r="4" fill="#C1FF00" stroke="#000000" stroke-width="2" class="bubble-mid" />
+    </g>
+
+    
+    <circle cx="946" cy="172" r="28" fill="#C1FF00" class="eye-glow" style="pointer-events: none;" />
+
+    
+    <g class="spark">
+      <path d="M 185 90 L 190 105 L 205 110 L 190 115 L 185 130 L 180 115 L 165 110 L 180 105 Z" fill="#C1FF00" stroke="#000000" stroke-width="2.5" />
+    </g>
+    <g class="spark-delay">
+      <path d="M 1100 110 L 1104 122 L 1116 126 L 1104 130 L 1100 142 L 1096 130 L 1084 126 L 1096 122 Z" fill="#FF6B00" stroke="#000000" stroke-width="2.5" />
+    </g>
+  </g>
+</svg>

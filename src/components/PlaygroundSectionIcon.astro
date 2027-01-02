@@ -1,0 +1,21 @@
+---
+const { icon } = Astro.props;
+const iconSources = {
+  interactivos: "/images/playground-button/pg-interactivos-icon.png",
+  proyectos: "/images/playground-button/pg-proyect-lab-icon.png",
+  "desde-cero": "/images/playground-button/desde-cero.png",
+  "cheat-sheets": "/images/playground-button/cheatsheets.png",
+  roadmaps: "/images/playground-button/roadmaps.png",
+};
+---
+
+<img
+  class="home-playground__icon"
+  src={iconSources[icon]}
+  alt=""
+  aria-hidden="true"
+  width="56"
+  height="56"
+  loading="lazy"
+  decoding="async"
+/>

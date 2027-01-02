@@ -1,4 +1,4 @@
-const categoryOrder = ['programacion', 'desarrollo-web', 'datos', 'ingenieria-datos-cloud'];
+const categoryOrder = ['programacion', 'desarrollo-web', 'datos', 'ingenieria-datos-cloud', 'inteligencia-artificial'];
 export const homeFeaturedCourseSlugs = [
   'excel-completo',
   'bases-de-datos-y-sql',

@@ -1,5 +1,7 @@
 ---
 import { playgroundSections } from '../utils/playground-sections.js';
+import { codelabSections } from '../utils/codelab-sections.js';
+import { resourceSections } from '../utils/resource-sections.js';
 ---
 
 <header class="site-header">
@@ -12,15 +14,29 @@ import { playgroundSections } from '../utils/playground-sections.js';
       <a href="/">Home</a>
       <a href="/cursos/">Cursos</a>
       <details class="site-nav__dropdown">
-        <summary>Playground<span class="site-nav__dropdown-caret" aria-hidden="true">⌄</span></summary>
+        <summary>Playground</summary>
         <div class="site-nav__menu">
           {playgroundSections.map((section) => (
             <a href={`/playground/#${section.slug}`}>{section.label}</a>
           ))}
         </div>
       </details>
-      <a href="/recursos/">Recursos</a>
-      <a href="/codelab/">CodeLab</a>
+      <details class="site-nav__dropdown">
+        <summary>Recursos</summary>
+        <div class="site-nav__menu">
+          {resourceSections.map((section) => (
+            <a href={`/recursos/#${section.slug}`}>{section.label}</a>
+          ))}
+        </div>
+      </details>
+      <details class="site-nav__dropdown">
+        <summary>CodeLab</summary>
+        <div class="site-nav__menu">
+          {codelabSections.map((section) => (
+            <a href={`/codelab/#${section.slug}`}>{section.label}</a>
+          ))}
+        </div>
+      </details>
       <button class="theme-toggle" type="button" role="switch" aria-label="Modo oscuro" aria-checked="false" title="Cambiar entre modo claro y oscuro" data-theme-toggle>
         <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☼</span>
         <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>

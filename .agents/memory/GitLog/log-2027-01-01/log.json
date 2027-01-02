@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "logDate": "2027-01-01",
-  "recordedAtLocal": "2027-01-01 03:02",
+  "recordedAtLocal": "2027-01-01 18:00",
   "repository": {
     "name": "datacode-academy",
     "branch": "master",
-    "localHeadAtCapture": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "localHeadAtCapture": "69a87c21096785f44253bb1941ff87d4f387d45d",
     "remote": {
       "name": "origin",
       "url": "https://github.com/leonardo-jose-marte/datacode-academy.git",
@@ -17,11 +17,11 @@
   },
   "sessionAtCapture": {
     "date": "2027-01-01",
-    "recordedAtLocal": "2027-01-01 03:02",
-    "lastKnownCommit": "59e553a5fb73f49121298bb86b468f7e54fbc99c",
+    "recordedAtLocal": "2027-01-01 18:00",
+    "lastKnownCommit": "69a87c21096785f44253bb1941ff87d4f387d45d",
     "commitCreatedThisSession": false,
     "pushPerformedThisSession": false,
-    "note": "HEAD local y rama master comprobados; no se verificó origin. Se documentó que el usuario no aprobó la presentación visual de Playground y aplazó el rediseño para el 2 de enero; esta continuación solo actualizó documentos, sin commit ni push."
+    "note": "Rama master y HEAD local comprobados; no se verificó origin. Se integraron seis cursos a partir de sus temarios, npm test pasó 43/43 y el build generó 5.003 páginas. No se creó commit ni se hizo push; se conservaron cambios locales preexistentes y los permisos de las nuevas fuentes quedan por verificar."
   },
   "sessionHistory": [
     {
@@ -72,6 +72,24 @@
         "visualReview": "No se hizo una nueva revisión visual; el usuario pidió posponerla."
       },
       "note": "Rama master, HEAD local 59e553a5fb73f49121298bb86b468f7e54fbc99c; no se consultó origin. No hubo commit ni push y se preservaron los cambios locales preexistentes."
+    },
+    {
+      "date": "2027-01-01",
+      "recordedAtLocal": "2027-01-01 18:00",
+      "lastKnownCommit": "69a87c21096785f44253bb1941ff87d4f387d45d",
+      "commitCreatedThisSession": false,
+      "pushPerformedThisSession": false,
+      "summary": "Se integraron como cursos los seis temarios restantes: Ingeniería de datos, Go, Java, TypeScript, T-SQL y Tableau, con iconos PNG únicos y rutas de módulos/temas generadas desde las referencias.",
+      "verification": {
+        "focusedTests": "Cobertura de referencias, orden de catálogo y colores: 11/11.",
+        "tests": "npm test pasó 43/43.",
+        "build": "npm run build generó 5.003 páginas.",
+        "generatedRoutes": "Las seis fichas, sus páginas de primer módulo y los seis PNG existen en dist.",
+        "diffCheck": "git diff --check terminó con código 0; Git mostró avisos LF/CRLF.",
+        "contrast": "Las combinaciones medidas superan 5,53:1 en claro y 8,56:1 en oscuro.",
+        "visualReview": "No se hizo revisión visual renderizada."
+      },
+      "note": "Rama master, HEAD local 69a87c21096785f44253bb1941ff87d4f387d45d; no se consultó origin. No hubo commit ni push. Se preservaron los cambios locales preexistentes; falta revisar licencias y atribuciones antes de publicar material derivado."
     }
   ],
   "commits": [],
@@ -83,6 +101,7 @@
     "La inspección HTML confirmó los tres motivos SVG en la página generada; no se revisó visualmente en navegador.",
     "La única falla de npm test es la discrepancia conocida de seis referencias de temario adicionales sin ficha; no se modificaron esas fuentes ni cursos.",
     "La corrección de navegación y superficies pasó sus pruebas focalizadas y el build; no se verificó visualmente en navegador.",
-    "El usuario no aprobó el resultado visual de Playground y pidió aplazar el rediseño; esta continuación solo documentó la pendiente, sin modificar la interfaz."
+    "El usuario no aprobó el resultado visual de Playground y pidió aplazar el rediseño; esta continuación solo documentó la pendiente, sin modificar la interfaz.",
+    "La sesión de las 18:00 integró las seis fichas pendientes, con un total de 18 referencias y 290 módulos; npm test pasó 43/43 y el build generó 5.003 páginas. Los derechos y atribuciones de las seis nuevas fuentes no se han verificado."
   ]
 }

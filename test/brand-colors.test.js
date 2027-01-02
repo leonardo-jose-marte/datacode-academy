@@ -17,3 +17,10 @@ test('la paleta de marca conecta violeta y lima con roles visibles en ambos tema
   assert.match(globalStyles, /\.home-hero h1 span[\s\S]*?color:\s*var\(--brand-lime-ink\);\s*background:\s*var\(--brand-lime\)/);
   assert.match(globalStyles, /\.playground-hero\s*\{[^}]*background:\s*var\(--brand-lime\)/);
 });
+
+test('las ocho tecnologías nuevas tienen colores de arte y acentos legibles en ambos temas', () => {
+  for (const technology of ['data-engineering', 'golang', 'java', 'typescript', 'sql-server', 'tableau', 'dbt', 'ai-engineering']) {
+    assert.match(globalStyles, new RegExp(`\\.course-card--technology-${technology}[\\s\\S]*?--technology-color:\\s*#[0-9a-f]{6};[\\s\\S]*?--technology-ink:\\s*#[0-9a-f]{6};[\\s\\S]*?--technology-accent:\\s*#[0-9a-f]{6};`));
+    assert.match(globalStyles, new RegExp(`\\[data-theme='dark'\\] \\.course-card--technology-${technology}[\\s\\S]*?--technology-accent:\\s*#[0-9a-f]{6};`));
+  }
+});

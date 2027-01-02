@@ -8,10 +8,13 @@ sessionId: session-261228-214519-mq0q
 Ampliar la portada y la navegación de DataCode Academy con secciones independientes para Playground, Recursos y CodeLab, conservando el estilo neobrutalista editorial y sin crear todavía herramientas ni contenido de recursos.
 
 ### Alcance
+- Integrar cada nuevo temario de `public/structure-course-reference/` como ficha navegable completa, conservando literalmente sus módulos, temas y subtemas e incorporando un icono propio existente en `public/icon-cards/`; el nuevo curso de aplicaciones de IA pertenece a `Inteligencia Artificial` y Databricks conserva su categoría `Ingeniería de datos y cloud`.
+- Mostrar en mayúsculas los títulos principales (`h1`) de todas las páginas sin alterar el texto fuente ni los títulos secundarios.
 - Añadir `Home` antes de `Cursos` y conservar `Playground`, `Recursos` y `CodeLab`; retirar `Temas` y el CTA redundante del encabezado, mantener el selector de tema y conservar «Explorar cursos» en el hero.
 - Mantener en `/playground/` las categorías Ingeniería, Informática y Diseño; añadir cinco secciones ancladas: Interactivos, Proyects_Labs, Desde_Cero, Cheat_Sheets y RoadMaps. Estas secciones solo presentan su título, sin tarjetas de herramientas, enlaces externos ni herramientas interactivas locales.
 - Dejar la planificación de herramientas interactivas propias para una fase futura; no integrar ahora las utilidades ni copiar títulos, textos o recursos de LuisLlamas.
-- Crear `/recursos/` y `/codelab/` como páginas independientes vacías, con una señal visible `Coming soon`. Recursos se reserva para futuras guías, cheat sheets, roadmaps y datasets relacionados con videos de YouTube sobre cómo recorrer los repositorios.
+- Crear `/recursos/` como página independiente con cuatro anclas-placeholder (`Programing`, `Web`, `Data`, `AI`) con señal `Coming soon`, sin añadir recursos todavía; CodeLab tiene cuatro anclas-placeholder (`Code_Translator`, `SQLoader`, `Sheets_Trainer`, `DAX_Builder`) con señal `Coming soon`, sin implementar herramientas. Recursos se reserva para futuras guías, cheat sheets, roadmaps y datasets relacionados con videos de YouTube sobre cómo recorrer los repositorios.
+- Añadir a Home, después de la sección de Playground, una presentación editorial de Recursos con `cody-saludando.svg` grande, sin fondo verde y a la derecha, y todo el texto a la izquierda; debajo, mostrar los cuatro enlaces a las anclas de Recursos como tarjetas independientes en dos columnas, alineadas exactamente al ancho del bloque introductorio y sin la tarjeta/título adicional «Explora por área». Usar los iconos de `public/images/recursos/` en grande al lado izquierdo de cada tarjeta, completos y sin recorte, con el texto agrupado y jerarquizado a la derecha. Separar las secciones con espaciado vertical equivalente a una línea en blanco.
 - En la landing, mostrar cuatro destacados en este orden: Excel, SQL, Power BI y Python. Mantener la lógica y el componente de tarjetas ya establecidos, sin cambiar el orden ni los metadatos del catálogo.
 - Añadir una cuadrícula isométrica detrás de los iconos en las tarjetas del catálogo y de la landing, restringida al área gráfica y sin cubrir iconos, texto ni superficies externas.
 - Mantener en el encabezado el control manual de tema claro/oscuro y la preferencia de sistema/guardada.
@@ -20,18 +23,24 @@ Ampliar la portada y la navegación de DataCode Academy con secciones independie
 - Añadir al layout compartido motivos SVG animados relacionados con código, datos y aprendizaje, como decoración discreta detrás del contenido y compatible con movimiento reducido.
 
 ### Fuera de alcance
-No implementar herramientas Playground, añadir contenidos o recursos, enlazar a utilidades de terceros, crear cursos o modificar temarios.
+No implementar herramientas Playground, añadir contenidos a Recursos, enlazar a utilidades de terceros ni inventar temas que no estén en las referencias. La integración de fichas y temarios fuente sí forma parte de este alcance.
 
 # Technical Design
 
 ### Implementación actual
-El proyecto usa Astro con páginas estáticas en `src/pages/` y `SiteLayout.astro` compartido. `SiteNav.astro` contiene Home, Cursos, Playground, Recursos y CodeLab, además del switch de tema persistente; «Explorar cursos» se mantiene una sola vez en el hero. `src/pages/index.astro` selecciona los destacados mediante utilidades de `src/utils/course-order.js`; la portada debe mostrar Excel, SQL, Power BI y Python en ese orden sin modificar el orden completo del catálogo. Debajo de destacados se integra `playgroung-home.svg` y cinco enlaces hacia anclas de `/playground/`; el mismo conjunto de enlaces aparece como desplegable nativo bajo Playground en el encabezado. La portada tiene límites horizontales específicos en `src/styles/global.css`; catálogo y secciones vacías/Playground usan `.container` y requieren una variante de ancho limitada a esas páginas.
+El proyecto usa Astro con páginas estáticas en `src/pages/` y `SiteLayout.astro` compartido. `SiteNav.astro` contiene Home, Cursos, Playground, Recursos y CodeLab, además del switch de tema persistente; Playground, Recursos y CodeLab tienen desplegables nativos con destinos de anclas compartidos desde utilidades. «Explorar cursos» se mantiene una sola vez en el hero. `src/pages/index.astro` selecciona los destacados mediante utilidades de `src/utils/course-order.js`; la portada debe mostrar Excel, SQL, Power BI y Python en ese orden sin modificar el orden completo del catálogo. Debajo de destacados se integra `playgroung-home.svg` y cinco enlaces hacia anclas de `/playground/`. Después de ese bloque se muestra una introducción de Recursos con `cody-saludando.svg` y cuatro tarjetas independientes obtenidas de `src/utils/resource-sections.js`, alineadas en dos columnas y enlazadas a `/recursos/`; no se presenta contenido de recursos aún. `/recursos/` presenta cuatro secciones categorizadas con `Coming soon` y sin recursos; `/codelab/` presenta cuatro secciones tituladas con `Coming soon`, sin herramientas. La portada tiene límites horizontales específicos en `src/styles/global.css`; catálogo y secciones independientes/Playground usan `.container` y requieren una variante de ancho limitada a esas páginas.
 
 ### Decisiones clave
+- Integrar solo referencias de curso que no tengan ficha; derivar módulos desde el índice formal y validar también las viñetas anidadas sin numeración. Asignar `Inteligencia Artificial` al temario de aplicaciones de IA solicitado y mantener Databricks en `Ingeniería de datos y cloud`, tal como indicó el usuario.
+- Aplicar `text-transform: uppercase` a los títulos principales mediante estilos compartidos, preservando el contenido semántico original y el orden/jerarquía tipográfica existente.
 - Mantener la ruta agrupada `/playground/` y sus tres categorías existentes; añadir cinco anclas con los nombres indicados por el usuario, enlazadas desde Home y un desplegable de encabezado. No añadir inventario, destinos externos ni herramientas locales.
+- En CodeLab, compartir los cuatro nombres e identificadores entre la página y el desplegable del encabezado; enlazar a anclas de `/codelab/` y mostrar solo título más `Coming soon`, sin implementar herramientas.
+- En Recursos, compartir los cuatro nombres e identificadores entre la página y el desplegable del encabezado; enlazar a anclas de `/recursos/` y mostrar solo título más `Coming soon`, sin añadir recursos.
 - Compartir los nombres e identificadores de las cinco opciones entre Home y SiteNav desde una fuente común; usar un `<details>/<summary>` nativo para abrir/cerrar el submenú de Playground con teclado y puntero.
+- Usar `src/utils/resource-sections.js` como única fuente de etiquetas y destinos para el menú, `/recursos/` y la vista previa de Home; las tarjetas nuevas llevan a anclas reales con estado `Coming soon`, no a rutas o contenidos inventados.
+- Dar a la vista previa una jerarquía editorial asimétrica: todo el mensaje introductorio a la izquierda y `cody-saludando.svg` grande, sobre fondo transparente, a la derecha; debajo, presentar los cuatro accesos como tarjetas independientes en dos columnas, sin una tarjeta/título «Explora por área» ni ilustración secundaria. Mantener el lenguaje visual neobrutalista existente, el contraste de ambos temas y el espacio vertical entre Playground y Recursos.
 - Colocar `/branding-identity/playgroung-home.svg` después de las tarjetas destacadas y antes de los enlaces flotantes; evitar copiar texto, marca o recursos de LuisLlamas.
-- Crear rutas Astro independientes `/recursos/` y `/codelab/`, ambas con un componente compartido de estado vacío; no modelar aún contenido futuro en una colección.
+- Crear `/recursos/` como página independiente con cuatro secciones ancladas que reutilizan el estado vacío compartido; en `/codelab/`, reutilizar ese estado en cuatro secciones ancladas sin modelar herramientas ni una colección de contenido.
 - En el encabezado, retirar el enlace Temas, conservar Cursos y el CTA, mantener Playground/Recursos/CodeLab y volver a exponer el switch accesible de tema usando los tokens e inicialización de preferencia existentes.
 - Ampliar mediante reglas específicas de portada los contenedores horizontales de la landing, manteniendo intactos los anchos del catálogo y del lector.
 - Aplicar una variante explícita de contenedor ancho solo a Cursos, Recursos, CodeLab y Playground; no cambiar el ancho base del sitio ni las páginas curriculares.
@@ -46,8 +55,10 @@ El proyecto usa Astro con páginas estáticas en `src/pages/` y `SiteLayout.astr
 - `src/components/ComingSoon.astro` (nuevo): estado vacío compartido y accesible.
 - `src/pages/playground/index.astro` (nuevo): una página agrupada con Ingeniería, Informática y Diseño.
 - `src/utils/playground-sections.js` (nuevo): nombres y destinos compartidos de las cinco secciones nuevas.
-- `src/pages/index.astro`, `src/components/SiteNav.astro` y `src/styles/global.css`: promo de Playground debajo de destacados, botones enlazados a anclas y menú desplegable responsive.
-- `src/pages/recursos/index.astro` y `src/pages/codelab/index.astro` (nuevos): páginas independientes que reutilizan `ComingSoon.astro`.
+- `src/utils/codelab-sections.js` (nuevo): nombres e identificadores compartidos de las cuatro opciones de CodeLab.
+- `src/utils/resource-sections.js` (nuevo): nombres e identificadores compartidos de las cuatro opciones de Recursos.
+- `src/pages/index.astro` y `src/styles/global.css`: promo de Playground debajo de destacados, botones enlazados a anclas y menú desplegable responsive; vista previa de Recursos con una introducción ilustrada y cuatro tarjetas enlazadas a anclas, sin un contenedor promocional adicional.
+- `src/pages/recursos/index.astro` y `src/pages/codelab/index.astro` (nuevos): Recursos presenta cuatro secciones-ancla y CodeLab sus cuatro secciones-ancla, ambas páginas reutilizan `ComingSoon.astro`.
 - `src/components/CourseCard.astro`, `src/pages/index.astro` y `src/styles/global.css`: variante destacada de landing, cuadrícula isométrica, imagen del hero y distribución responsive ampliada.
 - `src/layouts/SiteLayout.astro` y `src/styles/global.css`: motivos SVG compartidos de código, datos y aprendizaje, con animación CSS discreta y soporte de movimiento reducido.
 - `test/site-sections.test.js` (nuevo): pruebas de rutas, navegación y contenido esperado.
@@ -73,11 +84,16 @@ graph LR
 # Testing
 
 ### Validaciones
+- Comprobar que todas las referencias Markdown de cursos estén cubiertas exactamente una vez, que el índice formal de cada ficha se renderice completo con sus niveles y que cada icono exista y sea único.
+- Verificar que la categoría `Inteligencia Artificial` agrupe los cursos con foco explícito en IA, y que los títulos principales se transformen a mayúsculas sin cambiar texto fuente ni etiquetas secundarias.
 - Ejecutar `npm test` y `npm run build`; comprobar que se generan `/playground/`, `/recursos/` y `/codelab/`, que la navegación apunta a esas rutas y que el control de tema está disponible.
 - Verificar que Playground conserva Ingeniería, Informática y Diseño y añade los cinco encabezados nuevos, sin enlaces externos ni inventario de herramientas.
 - Verificar que los cinco enlaces de Home y del submenú coinciden con los cinco anclajes de Playground, conservan literalmente sus etiquetas y no introducen inventario ni destinos externos.
 - Confirmar que la sección promocional usa el SVG solicitado después de destacados y que el desplegable se puede activar por teclado y puntero, sin desbordarse en móvil.
 - Verificar que Recursos y CodeLab muestran `Coming soon` y no presentan recursos, herramientas ni contenido ficticio.
+- Verificar que el desplegable de Recursos y sus cuatro anclas coinciden literalmente: `Programing`, `Web`, `Data` y `AI`; no debe mostrar recursos implementados.
+- Verificar que la vista previa de Recursos aparece después de Playground en Home, usa `cody-saludando.svg` ampliado y sin fondo verde a la derecha del texto, presenta los cuatro accesos como tarjetas independientes en dos columnas sin tarjeta/título «Explora por área», enlaza exactamente a `Programing`, `Web`, `Data` y `AI`, y no incluye contenido inventado.
+- Verificar que el desplegable de CodeLab y sus cuatro anclas coinciden literalmente: `Code_Translator`, `SQLoader`, `Sheets_Trainer` y `DAX_Builder`; no debe mostrar herramientas implementadas.
 - Inspeccionar el HTML generado de las tarjetas: la variante de landing conserva solo icono y título; las tarjetas de `/cursos/` mantienen categoría, nivel, descripción y duración. Confirmar que la cuadrícula queda dentro del arte y bajo el icono.
 - Comprobar que Home muestra Excel, SQL, Power BI y Python en ese orden y que el catálogo conserva su orden e información.
 - Comprobar que los heroes de Home y Cursos tienen una superficie opaca por encima del patrón global, sin eliminar la cuadrícula del resto del sitio.
@@ -179,8 +195,114 @@ Home muestra `playgroung-home.svg` tras los destacados y cinco botones enlazan c
 - Convertir Playground en un desplegable accesible del encabezado que reutilice esos cinco destinos; mantener responsive, foco visible y uso por teclado.
 - Actualizar `AGENT.md` y `test/site-sections.test.js`; la prueba enfocada pasó 13/13, `npm run build` generó 3.075 páginas y `git diff --check` pasó. La revisión de navegador confirmó anclas, proporción 3:1 y ausencia de overflow en escritorio y 390 px; `npm test` dio 36/37 por las seis referencias de temario ya conocidas.
 
-###   Step 12: Revisar la presentación visual de Playground
-La implementación del Step 11 está hecha, pero el usuario no aprobó su presentación visual y pidió posponer el rediseño para mañana, 2 de enero de 2027.
+### ✓ Step 12: Rediseñar el bloque de Playground en Home
+El bloque promocional de Home adopta un hero editorial con el SVG animado a la izquierda, texto de escritura animada y CTA a la derecha; debajo, cinco accesos explican brevemente sus destinos existentes.
 
-- No cambiar la interfaz durante la pausa ni inferir una dirección de diseño nueva.
-- Reanudar la revisión cuando el usuario retome el tema y confirme qué aspecto quiere ajustar.
+- Reorganizar `src/pages/index.astro` y `src/styles/global.css` en una composición neobrutalista asimétrica, tomando el hero principal como referencia estructural sin duplicarlo literalmente.
+- Presentar `/branding-identity/playgroung-home.svg` a la izquierda; a la derecha, un mensaje breve de aprendizaje experimental con efecto de máquina de escribir, una descripción y el CTA «Ir a Playground» hacia `/playground/`.
+- Rediseñar los cinco accesos como botones amplios con iconos SVG propios, etiqueta y descripción breve; conservar sus anclas actuales, su fuente compartida y no insinuar que ya existen herramientas o recursos.
+- Mantener foco visible, objetivos táctiles de al menos 44 px, distribución responsive y una alternativa sin animación para `prefers-reduced-motion`.
+- Actualizar `test/site-sections.test.js` y `AGENT.md`; ejecutar prueba focalizada, `npm test`, `npm run build` y `git diff --check`, registrando por separado la discrepancia conocida de cobertura de temarios.
+
+### ✓ Step 13: Añadir el menú y las anclas de CodeLab
+El encabezado despliega cuatro opciones que llevan a secciones tituladas de `/codelab/`; cada sección conserva el estado `Coming soon` y no implementa herramientas.
+
+- Crear `src/utils/codelab-sections.js` como fuente compartida para etiquetas y slugs.
+- Convertir CodeLab en un desplegable nativo accesible de `SiteNav.astro` y enlazar sus opciones directamente a sus destinos de página.
+- Añadir a `/codelab/` las anclas `Code_Translator`, `SQLoader`, `Sheets_Trainer` y `DAX_Builder`, cada una con `Coming soon`.
+- Actualizar `test/site-sections.test.js` y `AGENT.md`; prueba enfocada: 15/15, build: 3.075 páginas, `git diff --check`: correcto.
+
+### ✓ Step 14: Añadir el menú y las anclas de Recursos
+El encabezado despliega `Programing`, `Web`, `Data` y `AI`, enlazados a secciones tituladas de `/recursos/`; cada sección conserva `Coming soon` sin añadir recursos.
+
+- Crear `src/utils/resource-sections.js` como fuente compartida para etiquetas y slugs.
+- Convertir Recursos en un desplegable nativo accesible de `SiteNav.astro` y enlazar sus opciones directamente a anclas de `/recursos/`.
+- Añadir a `/recursos/` las cuatro secciones tituladas `Programing`, `Web`, `Data` y `AI`, cada una con `Coming soon`.
+- Actualizar `test/site-sections.test.js` y `AGENT.md`; prueba enfocada: 15/15, `npm run build`: 3.075 páginas, HTML estático con cuatro destinos confirmados y `git diff --check`: correcto (avisos LF/CRLF).
+
+### ✓ Step 15: Cambiar los iconos y compactar los accesos de Playground en Home
+Los cinco botones usan los PNG de `public/images/playground-button` y ocupan un poco menos sin perder objetivos táctiles accesibles.
+
+- Sustituir los SVG inline de los cinco accesos en `src/pages/index.astro` por `pg-interactivos-icon.png`, `pg-proyect-lab-icon.png`, `desde-cero.png`, `cheatsheets.png` y `roadmaps.png`, en el orden de las secciones.
+- Ajustar el tamaño de los botones en `src/styles/global.css` de forma moderada y conservar una altura objetivo de al menos 44 px, también en móvil.
+- Actualizar `test/site-sections.test.js` y `AGENT.md` para comprobar los assets y el tamaño accesible.
+- Ejecutar la prueba enfocada, `npm run build` y `git diff --check`.
+
+### ✓ Step 16: Corregir contraste de textos en hover del tema oscuro
+Los textos interactivos siguen siendo legibles sobre sus superficies durante hover en todas las páginas, sin cambiar el tema claro ni combinaciones de marca que ya cumplen contraste.
+
+- Revisar en `src/styles/global.css` los estados hover y sus fondos/textos para la paleta oscura y corregir solo las parejas insuficientes.
+- Añadir regresiones que protejan los estados corregidos y sus contrastes mínimos de texto normal.
+- Actualizar `AGENT.md` y ejecutar pruebas focalizadas, `npm test`, `npm run build` y `git diff --check`; distinguir fallos previos de cobertura de cursos.
+
+### ✓ Step 17: Corregir la composición de los accesos de Playground en Home
+Los cinco PNG quedan sin placas lima propias, alineados a la izquierda dentro de sus botones y con una huella vertical más compacta.
+
+- Retirar el fondo lima, el borde y el padding que enmarcan cada PNG en `src/styles/global.css`, sin alterar los colores internos del recurso.
+- Mantener cada icono dentro de la tarjeta principal del enlace, alineado a la izquierda junto a la etiqueta; conservar descripción, flecha, foco y hover.
+- Reducir la altura vertical de los botones en escritorio y móvil sin bajar del objetivo táctil de 44 px.
+- Ajustar `test/site-sections.test.js` para proteger la composición, el tamaño y los cinco recursos.
+- Sincronizar `AGENT.md`; `test/site-sections.test.js`: 15/15; `npm run build`: 3.075 páginas; `git diff --check`: correcto (avisos LF/CRLF).
+
+### ✓ Step 18: Aumentar los iconos de los accesos de Playground en Home
+Los cinco PNG se muestran a 112 × 112 px, ocupando mejor el espacio disponible sin cambiar la estructura ni el contenido de los botones.
+
+- Ampliar `.home-playground__icon` y la columna correspondiente de `src/styles/global.css` a 112 px, conservando `object-fit: contain`, alineación izquierda y ausencia de placas individuales.
+- Actualizar `test/site-sections.test.js` para comprobar el nuevo tamaño y mantener la cobertura de los cinco PNG.
+- Sincronizar `AGENT.md`; `test/site-sections.test.js`: 15/15; `git diff --check`: correcto (avisos LF/CRLF).
+
+### ✓ Step 19: Resumir las descripciones de los accesos de Playground
+Los cinco botones de Home conservan mensajes descriptivos y muestran frases más breves para reducir los saltos de línea.
+
+- Acortar en `src/utils/playground-sections.js` las descripciones compartidas de los cinco destinos sin cambiar sus etiquetas, slugs ni iconos.
+- Ajustar `test/site-sections.test.js` para verificar el texto y su límite de longitud.
+- Sincronizar `AGENT.md`; `test/site-sections.test.js`: 15/15; `git diff --check`: correcto (avisos LF/CRLF).
+
+### ✓ Step 20: Integrar los nuevos temarios y la categoría de Inteligencia Artificial
+Las referencias nuevas tienen fichas e índices navegables completos, iconos dedicados y una categoría de Inteligencia Artificial para el curso nuevo de aplicaciones de IA; Databricks conserva Ingeniería de datos y cloud.
+
+- Revisar cada referencia Markdown sin ficha y determinar sus módulos a partir de su sección formal de índice, conservando temas, subtemas y orden.
+- Crear las fichas que falten con iconos únicos existentes; añadir la categoría `Inteligencia Artificial` al orden y presentación del catálogo cuando corresponda.
+- Extender la prueba de cobertura para exigir que cada referencia de curso tenga una ficha, comparar los temas y la jerarquía completos y validar iconos no duplicados.
+- Actualizar `AGENT.md`; ejecutar pruebas enfocadas, `npm test`, `npm run build` y `git diff --check`, separando cualquier deuda previa ajena al cambio.
+
+### ✓ Step 21: Mostrar los títulos principales en mayúsculas y corregir la ficha de IA
+Los títulos principales se presentan en mayúsculas en todas las rutas; Databricks permanece en Ingeniería de datos y cloud y la ficha de IA usa el título solicitado.
+
+- Aplicar la transformación visual de mayúsculas a los `h1` mediante una regla global compartida, sin cambiar texto fuente, títulos secundarios ni otros elementos.
+- Mantener Databricks en `Ingeniería de datos y cloud` y cambiar el título de la ficha nueva a `Fundamentos-en-ingenieria-en-Inteligencia-Artificial`.
+- Añadir una regresión que confirme el alcance global en las plantillas y páginas principales.
+- Actualizar `AGENT.md`; ejecutar pruebas enfocadas, `npm test`, `npm run build` y `git diff --check`.
+
+### ✓ Step 22: Añadir una vista previa de Recursos a Home
+Home presenta Recursos inmediatamente después de Playground, con una introducción visual y cuatro accesos a las anclas existentes de `/recursos/`, sin añadir contenido real todavía.
+
+- Revisar `src/pages/index.astro`, `src/styles/global.css`, `src/utils/resource-sections.js`, `src/pages/recursos/index.astro`, `test/site-sections.test.js` y `AGENT.md` antes de implementar.
+- Crear una composición editorial responsive con `cudy-recursos.png`, un título invitando a encontrar recursos para estudiar, practicar y construir, y `cody-welcome.png` como ilustración complementaria.
+- Renderizar cuatro tarjetas/enlaces desde `resource-sections.js` con los nombres y destinos exactos `Programing`, `Web`, `Data` y `AI`; cada destino mantiene su `Coming soon` actual.
+- Separar Playground y Recursos con un ritmo vertical claro equivalente al espacio solicitado; mantener el estilo neobrutalista, ambos temas, foco visible y objetivos táctiles de al menos 44 px.
+- Añadir regresiones de orden, assets, destinos y ausencia de recursos ficticios; actualizar `AGENT.md`; ejecutar prueba enfocada, `npm run build` y `git diff --check`.
+
+### ✓ Step 23: Reubicar la ilustración principal de Recursos en Home
+La tarjeta de introducción muestra `cody-saludando.svg` ampliado y sin fondo verde a la derecha, con todo el texto a la izquierda; `cody-welcome.png` y los cuatro accesos permanecen sin cambios.
+
+- Cambiar en `src/pages/index.astro` el asset de la tarjeta y ordenar el texto antes de la ilustración.
+- Ajustar `src/styles/global.css` para ubicar texto a la izquierda e ilustración ampliada, sin relleno verde, a la derecha en escritorio y conservar un apilado responsive claro sin desbordamientos.
+- Actualizar `test/site-sections.test.js` y `AGENT.md` para comprobar el asset y la distribución.
+- `test/site-sections.test.js`: 16/16; `npm run build`: 5.224 páginas y `cody-saludando.svg` presente en `dist`; `git diff --check`: sin errores de whitespace (avisos LF/CRLF).
+
+### ✓ Step 24: Simplificar la vista previa de Recursos en Home
+La tarjeta promocional «Explora por área» desaparece; los cuatro destinos de Recursos quedan como tarjetas independientes en dos columnas, debajo de la introducción y con una composición equivalente a `/recursos/`.
+
+- En `src/pages/index.astro`, retirar el bloque de encabezado «UN LUGAR PARA CADA IDEA / Explora por área», su ilustración `cody-welcome.png` y el contenedor que daba apariencia de tarjeta a toda la lista; mantener `cody-saludando.svg`, las cuatro etiquetas, estados y destinos.
+- En `src/styles/global.css`, presentar los cuatro enlaces como tarjetas independientes de dos columnas, alineadas a la izquierda y a la derecha, inspiradas en `.resource-section`; apilarlas en una columna en móvil y preservar foco, estados hover y márgenes.
+- Actualizar `test/site-sections.test.js` y `AGENT.md` para comprobar ausencia del contenedor promocional y la estructura responsive de tarjetas.
+- `test/site-sections.test.js`: 16/16; `npm run build`: 5.224 páginas; `git diff --check`: código 0, con avisos de conversión LF/CRLF.
+
+### ✓ Step 25: Añadir iconos grandes a las tarjetas de Recursos en Home
+Los cuatro accesos mantienen tarjetas más bajas que la versión inicial de 208 px, alineadas en conjunto al mismo ancho del bloque introductorio. Cada icono completo domina el lateral izquierdo sin clipping ni escala que lo corte; el nombre y `Coming soon` forman un grupo claro a la derecha.
+
+- Asignar `programacion.png`, `web.png`, `data.png` y `ai.png` a `Programing`, `Web`, `Data` y `AI`, respectivamente.
+- Actualizar `src/pages/index.astro` para renderizar los iconos dentro de cada tarjeta, mantener sus anclas y estados, ofrecer atributos accesibles adecuados y usar una clase de contenido propia que no altere el bloque introductorio con la mascota.
+- Ajustar `src/styles/global.css` para alinear la lista al ancho completo del bloque introductorio, mantener las tarjetas de menor altura, colocar el icono grande a la izquierda con `object-fit: contain` y sin transformaciones/recortes, y agrupar nombre/estado a la derecha con jerarquía legible; conservar móvil, ambos temas, hover y foco.
+- Actualizar `test/site-sections.test.js` y `AGENT.md`; `test/site-sections.test.js`: 16/16; `npm run build`: 5.224 páginas y cuatro PNG presentes en `dist/images/recursos/`; `git diff --check`: código 0, con avisos de conversión LF/CRLF.

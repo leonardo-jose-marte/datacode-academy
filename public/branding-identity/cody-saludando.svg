@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <style>
+    .stroke-main { stroke: #000000; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+    .stroke-mid { stroke: #000000; stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
+    .stroke-thin { stroke: #000000; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+    @keyframes bodyBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes headTilt {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes waveLeft {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes waveRight {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.55); opacity: 0.45; }
+    }
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+
+    .mascot-float {
+      animation: bodyBounce 2.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .head-group {
+      transform-origin: 250px 265px;
+      animation: headTilt 2.4s ease-in-out infinite;
+    }
+    .arm-left {
+      transform-origin: 175px 305px;
+      animation: waveLeft 1.2s ease-in-out infinite;
+    }
+    .arm-right {
+      transform-origin: 325px 305px;
+      animation: waveRight 1.2s ease-in-out infinite;
+    }
+    .eye-lime {
+      transform-origin: 300px 168px;
+      animation: blinkEye 4s ease-in-out infinite;
+    }
+    .spark-1 { transform-box: fill-box; transform-origin: center; animation: sparklePop 1.8s ease-in-out infinite; }
+    .spark-2 { transform-box: fill-box; transform-origin: center; animation: sparklePop 2.2s ease-in-out infinite 0.5s; }
+    .spark-3 { transform-box: fill-box; transform-origin: center; animation: sparklePop 1.6s ease-in-out infinite 0.9s; }
+  </style>
+
+  
+  <g>
+    
+    <path class="spark-1" d="M84 152 L89 164 L101 169 L89 174 L84 186 L79 174 L67 169 L79 164 Z" fill="#C1FF00" />
+    <path class="spark-2" d="M108 134 L111 141 L118 144 L111 147 L108 154 L105 147 L98 144 L105 141 Z" fill="#00D2FF" />
+    <path class="spark-3" d="M106 180 L109 187 L116 190 L109 193 L106 200 L103 193 L96 190 L103 187 Z" fill="#FF6B00" />
+
+    
+    <path class="spark-2" d="M410 132 L415 144 L427 149 L415 154 L410 166 L405 154 L393 149 L405 144 Z" fill="#FF6B00" />
+    <path class="spark-1" d="M394 176 L397 183 L404 186 L397 189 L394 196 L391 189 L384 186 L391 183 Z" fill="#00D2FF" />
+    <path class="spark-3" d="M419 160 L421 165 L426 167 L421 169 L419 174 L417 169 L412 167 L417 165 Z" fill="#C1FF00" />
+
+    
+    <path class="spark-3" d="M108 350 L113 362 L125 367 L113 372 L108 384 L103 372 L91 367 L103 362 Z" fill="#00D2FF" />
+    <path class="spark-1" d="M138 380 L141 386 L147 389 L141 392 L138 398 L135 392 L129 389 L135 386 Z" fill="#FF6B00" />
+
+    
+    <path class="spark-1" d="M362 346 L367 358 L379 363 L367 368 L362 380 L357 368 L345 363 L357 358 Z" fill="#C1FF00" />
+    <path class="spark-2" d="M380 326 L383 332 L389 335 L383 338 L380 344 L377 338 L371 335 L377 332 Z" fill="#FF6B00" />
+  </g>
+
+  
+  <g class="mascot-float">
+
+    
+    <g class="arm-left">
+      
+      <path d="M174 294 L118 264 L106 290 L166 322 Z" fill="#FFFFFF" class="stroke-mid" />
+      
+      <path d="M164 289 L154 316 L167 323 L177 296 Z" fill="#7B2CBF" class="stroke-mid" />
+      
+      <g transform="translate(86, 250) rotate(-25)">
+        <path d="M26 42 C10 42 0 32 0 18 C0 8 8 4 14 10 L18 20 C16 8 18 0 25 0 C32 0 34 8 33 18 C36 6 42 -2 49 2 C55 6 52 16 47 26 C52 16 60 12 65 18 C70 24 62 34 52 40 C58 38 66 42 62 49 C58 56 42 54 30 50 Z" fill="#FFFFFF" class="stroke-mid" />
+        <path d="M26 42 Q38 46 46 38" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g class="arm-right">
+      
+      <path d="M326 294 L382 264 L394 290 L334 322 Z" fill="#FFFFFF" class="stroke-mid" />
+      
+      <path d="M336 289 L346 316 L333 323 L323 296 Z" fill="#7B2CBF" class="stroke-mid" />
+      
+      <g transform="translate(414, 250) scale(-1, 1) rotate(-25)">
+        <path d="M26 42 C10 42 0 32 0 18 C0 8 8 4 14 10 L18 20 C16 8 18 0 25 0 C32 0 34 8 33 18 C36 6 42 -2 49 2 C55 6 52 16 47 26 C52 16 60 12 65 18 C70 24 62 34 52 40 C58 38 66 42 62 49 C58 56 42 54 30 50 Z" fill="#FFFFFF" class="stroke-mid" />
+        <path d="M26 42 Q38 46 46 38" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g>
+      
+      <path d="M178 408 C174 422 178 432 204 432 C226 432 238 424 236 410 C234 398 214 394 194 398 C184 400 180 403 178 408 Z" fill="#0A0A0D" class="stroke-mid" />
+      <path d="M179 422 Q206 430 235 418 L236 424 Q206 436 179 428 Z" fill="#C1FF00" class="stroke-thin" />
+      <path d="M192 404 Q204 399 216 404" fill="none" stroke="#C1FF00" stroke-width="5" stroke-linecap="round" />
+      <path d="M181 412 Q188 410 192 414" fill="none" stroke="#7B2CBF" stroke-width="4" stroke-linecap="round" />
+
+      
+      <path d="M322 408 C326 422 322 432 296 432 C274 432 262 424 264 410 C266 398 286 394 306 398 C316 400 320 403 322 408 Z" fill="#0A0A0D" class="stroke-mid" />
+      <path d="M321 422 Q294 430 265 418 L264 424 Q294 436 321 428 Z" fill="#C1FF00" class="stroke-thin" />
+      <path d="M308 404 Q296 399 284 404" fill="none" stroke="#C1FF00" stroke-width="5" stroke-linecap="round" />
+      <path d="M319 412 Q312 410 308 414" fill="none" stroke="#7B2CBF" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      <path d="M188 352 L312 352 L310 398 L268 398 L250 382 L232 398 L190 398 Z" fill="#FFFFFF" class="stroke-mid" />
+      
+      <path d="M190 368 Q206 368 206 353" fill="none" stroke="#000000" stroke-width="4" />
+      <path d="M310 368 Q294 368 294 353" fill="none" stroke="#000000" stroke-width="4" />
+      
+      <path d="M250 353 L250 374" fill="none" stroke="#000000" stroke-width="3.5" />
+    </g>
+
+    
+    <g>
+      <path d="M182 282 L318 282 L314 358 Q250 370 186 358 Z" fill="#0A0A0D" class="stroke-mid" />
+      
+      <path d="M184 294 L196 294 L192 346 L186 346 Z" fill="#7B2CBF" />
+      <path d="M316 294 L304 294 L308 346 L314 346 Z" fill="#7B2CBF" />
+      
+      <path d="M220 282 Q250 310 280 282" fill="none" stroke="#C1FF00" stroke-width="8" stroke-linecap="round" />
+      
+      <path d="M186 348 Q250 360 314 348 L314 358 Q250 370 186 358 Z" fill="#C1FF00" class="stroke-thin" />
+    </g>
+
+    
+    <g class="head-group">
+      
+      <rect x="142" y="84" width="216" height="198" rx="34" fill="#7B2CBF" class="stroke-main" />
+      
+      <path d="M176 92 L320 92" fill="none" stroke="#9D4EDD" stroke-width="6" stroke-linecap="round" />
+      <path d="M150 118 L150 246" fill="none" stroke="#9D4EDD" stroke-width="6" stroke-linecap="round" />
+      
+      <path d="M176 272 L324 272 Q348 272 348 248 L348 118" fill="none" stroke="#5A189A" stroke-width="8" stroke-linecap="round" />
+
+      
+      <path d="M186 138 L216 168 L186 198" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M186 138 L216 168 L186 198" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <g class="eye-lime">
+        <circle cx="300" cy="168" r="24" fill="#C1FF00" class="stroke-main" />
+      </g>
+
+      
+      <path d="M210 228 Q250 246 290 228" fill="none" stroke="#000000" stroke-width="17" stroke-linecap="round" />
+      <path d="M210 228 Q250 246 290 228" fill="none" stroke="#C1FF00" stroke-width="7.5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

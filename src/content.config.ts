@@ -5,11 +5,11 @@ const courses = defineCollection({
   loader: glob({ pattern: '**/course.md', base: './content/courses' }),
   schema: z.object({
     slug: z.string(),
-    referenceFile: z.string().regex(/^[a-z0-9_-]+\.md$/).optional(),
+    referenceFile: z.string().regex(/^[A-Za-z0-9_-]+\.md$/).optional(),
     title: z.string(),
     description: z.string(),
-    category: z.string(),
-    categorySlug: z.string(),
+    category: z.enum(['Programación', 'Desarrollo web', 'Datos', 'Ingeniería de datos y cloud', 'Inteligencia Artificial']),
+    categorySlug: z.enum(['programacion', 'desarrollo-web', 'datos', 'ingenieria-datos-cloud', 'inteligencia-artificial']),
     level: z.string(),
     duration: z.string(),
     order: z.number(),
@@ -17,7 +17,7 @@ const courses = defineCollection({
     icon: z.enum(['code', 'web', 'data']),
     technologyIcons: z.array(z.object({
       name: z.string(),
-      file: z.enum(['css', 'data-analysis-bi', 'data-architecture', 'databricks', 'excel', 'fabric', 'html', 'js', 'pbi', 'programing', 'python', 'python-data-analysis', 'sql', 'sql-da']),
+      file: z.enum(['ai-engineering', 'css', 'data-analysis-bi', 'data-architecture', 'data-engineering', 'databricks', 'dbt', 'excel', 'fabric', 'golang', 'html', 'java', 'js', 'pbi', 'programing', 'python', 'python-data-analysis', 'sql', 'sql-da', 'sql-server', 'tableau', 'typescript']),
       extension: z.literal('png'),
     })).min(1),
     parts: z.array(z.object({

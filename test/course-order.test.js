@@ -26,9 +26,10 @@ function readContentCourses() {
     });
 }
 
-test('ordena las categorías de programación, desarrollo web, datos e ingeniería de datos y cloud', () => {
+test('ordena las categorías de programación, desarrollo web, datos, ingeniería de datos y cloud e inteligencia artificial', () => {
   const courses = [
     { data: { categorySlug: 'ingenieria-datos-cloud', title: 'Ingeniería de datos y cloud', order: 1 } },
+    { data: { categorySlug: 'inteligencia-artificial', title: 'Inteligencia Artificial', order: 1 } },
     { data: { categorySlug: 'datos', title: 'Datos', order: 1 } },
     { data: { categorySlug: 'otra', title: 'Aardvark', order: 1 } },
     { data: { categorySlug: 'desarrollo-web', title: 'HTML', order: 2 } },
@@ -38,7 +39,7 @@ test('ordena las categorías de programación, desarrollo web, datos e ingenier�
 
   courses.sort(compareCourses);
 
-  assert.deepEqual(courses.map(({ data }) => data.title), ['PSeInt', 'Python', 'HTML', 'Datos', 'Ingeniería de datos y cloud', 'Aardvark']);
+  assert.deepEqual(courses.map(({ data }) => data.title), ['PSeInt', 'Python', 'HTML', 'Datos', 'Ingeniería de datos y cloud', 'Inteligencia Artificial', 'Aardvark']);
 });
 
 test('Home selecciona sus cuatro cursos en el orden acordado sin alterar la colección', () => {
@@ -74,6 +75,9 @@ test('ordena los cursos de Datos según la secuencia editorial solicitada', () =
     'sql-para-analisis-de-datos',
     'microsoft-power-bi',
     'analisis-de-datos-python',
+    't-sql-consultas-y-analisis',
+    'analytics-engineering-sql-dbt',
+    'visualizacion-datos-tableau',
   ]);
 });
 

@@ -1,13 +1,22 @@
 ---
 import ComingSoon from '../../components/ComingSoon.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { codelabSections } from '../../utils/codelab-sections.js';
 ---
 
 <SiteLayout title="CodeLab — DataCode Academy" description="CodeLab de DataCode Academy. Coming soon.">
   <section class="section-placeholder" aria-labelledby="codelab-title">
     <div class="container container--wide section-placeholder__inner">
       <h1 id="codelab-title">CodeLab</h1>
-      <ComingSoon />
     </div>
   </section>
+  <div class="container container--wide codelab-sections">
+    {codelabSections.map((section, index) => (
+      <section class="codelab-section" id={section.slug} aria-labelledby={`${section.slug}-title`}>
+        <span class="codelab-section__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h2 id={`${section.slug}-title`}>{section.label}</h2>
+        <ComingSoon />
+      </section>
+    ))}
+  </div>
 </SiteLayout>
